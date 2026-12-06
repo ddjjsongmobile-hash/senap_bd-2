@@ -54,12 +54,12 @@ main{perspective:1100px}
 <main>
   <div class="top">
     <div class="brnd"><div class="brandmark">S</div><div><h1>SENAP BD</h1><small>SMART HOME</small></div></div>
-    <button id="setBtn" class="gear" type="button" disabled>⚙ সেটিংস</button>
+    <button id="setBtn" class="gear" type="button">⚙ সেটিংস</button>
   </div>
   <section id="sensorPanel" class="sensor-panel" hidden aria-label="সেন্সর তথ্য">
     <div class="sensor-tile"><span class="sensor-icon">◉</span><small>মোশন</small><strong id="sensorMotion">--</strong></div>
-    <div class="sensor-tile"><span class="sensor-icon">☼</span><small>আলো</small><strong id="sensorLight">--%</strong></iv>
-    <div class="sensor-tile"><span class="sensor-icon">🌡</span><small>তাপমাত্রা</small><strong id="sensorTemp">--°</strong></div>
+    <div class="sensor-tile"><span class="sensor-icon">☼</span><small>আলো</small><strong id="sensorLight">--%</strong></div>
+    div class="sensor-tile"><span class="sensor-icon">🌡</span><small>তাপমাত্রা</small><strong id="sensorTemp">--°</strong></div>
   </section>
   <p id="stat" hidden>ESP32 খোঁজা হচ্ছে...</p>
   <p id="msg" role="status"></p>
@@ -70,7 +70,7 @@ main{perspective:1100px}
     <summary>সংযোগ ও লগইন</summary>
 
     <div id="loginForm">
-      <p class="mute">ঘরের Wi-Fi-তে থাকলে লগইন ছাড়াই চলবে। ঘরের বাইরে থেকে চালাতে RainMaker অ্যাপের ইমেইল ও পাসওয়ার্ড দি়ে একবার লগইন করুন।</p>
+      <p class="mute">ঘরের Wi-Fi-তে থাকলে লগইন ছাড়াই চলবে। ঘরের বাইরে থেকে চালাতে RainMaker অ্যাপের ইমেইল ও পাসওয়ার্ড দিয়ে একবারলগইন করুন।</p>
       <label for="email">ইমেইল</label>
       <input id="email" type="email" autocomplete="username" inputmode="email">
       <label for="pw">পাসওয়ার্ড</label>
@@ -79,7 +79,7 @@ main{perspective:1100px}
       <button id="loginBtn" class="primary" type="button">লগইন করুন</button>
     </div>
     <div id="loggedBox" hidden>
-      <p class="mute">লগইন করা আছে: span id="who"></span></p>
+      <p class="mute">লগইন করা আছে: <span id=who"></span></p>
       <button id="outBtn" class="second" type="button">লগআউট</button>
     </div>
 
@@ -91,7 +91,7 @@ main{perspective:1100px}
     </select>
 
     <label for="ip">নিজে থেকে না পেলে: ESP32-এর IP, অথবা নেটওয়ার্কের প্রথম তিন অংশ</label>
-    <input id="ip" type="text" inputmode="decimal" placeholde="192.168.1.50 বা 192.168.77">
+    <input id="ip" type="text" inputmode="decimal" placeholder="192.16.1.50 বা 192.168.77">
     <button id="ipBtn" class="second" type="button">সেভ করুন</button>
     <button id="scanBtn" class="second" type="button">ESP32 আবার খুঁজুন</button>
     <button id="wideBtn" class="second" type="button">সব নেটওয়ার্কে খুঁজুন (ধীর)</button>
@@ -99,7 +99,7 @@ main{perspective:1100px}
     <pre id="diag" hidden></pre>
   </details>
 
-  <p id="warn" class="bad" hidden>সতর্কতা: এই ফোনে লগইন ও IP মনে রাখা যাচ্ছে না। অ্যাপ প্রতিবার নিজে থেকে EP32 খুঁজে নেবে, তবে লগইন আবার দিতে হতে পারে।</p>
+  <p id="warn" class="bad" hidden>সতর্কতা: এই ফোনে লগইন ও IP মনে রাখা যাচ্ছে না। অ্যাপ প্রতিবার নিজে থেকে ESP32 খুঁজ নেবে, তবে লগইন আবার দিতে হতে পারে।</p>
 </main>
 
 <div id="dlg" hidden>
@@ -110,8 +110,8 @@ main{perspective:1100px}
     <div class="btns">
       <button id="dlgOk" class="primary" type="button" style="margin-top:0">সেভ</button>
       <button id="dlgReset" class="second" type="button" style="margin-top:0">আগের নাম</button>
-      <button id="dlgCancel" class="second" type="button" style="margin-top:0">বাদ<button>
-    </div>
+      <button id="dlgCancel" class="second" type="button" style="margin-top:0">বাদ</button>
+   </div>
   </div>
 </div>
 
@@ -128,7 +128,7 @@ main{perspective:1100px}
 <script>
 const API = 'https://api.rainmaker.espressif.com/v1';
 const NAMES = ['Relay 1', 'Relay 2', 'Relay 3', 'Relay 4', 'Auto Mode'];
-const DEFAULT_PREFIXES = ['192.168.1', '192.168.0', '192168.43', '192.168.100', '192.168.8',
+const DEFAULT_PREFIXES = ['192.168.1', '192.168.0', '192.168.43','192.168.100', '192.168.8',
   '192.168.2', '192.168.10', '192.168.31', '192.168.3', '192.168.137', '10.0.0', '10.0.1', '172.20.10'];
 const $ = id => document.getElementById(id);
 
@@ -138,7 +138,7 @@ let ipCache = {};             // ip -> {seen, manual}
 let cloudCache = {};          // নোড আইডি -> {name, ip}
 let localState = {};          // ip -> [1,0,0,0,1]
 let localSensors = {};
-let cloudList = null, loudOk = false;
+let cloudList = null, cloudOk =false;
 let lastCloud = 0, lastLoginTry = 0, lastScan = 0;
 let scanning = false, autoOpened = false, lastList = [], lastSig = '';
 let localBusy = false, cloudBusy = false;
@@ -147,7 +147,7 @@ let discovering = false, lastDisc = 0, discFails = 0, labels = {}, dlgKey = '';
 const hold = {};              // সুইচ চাপার পর কিছুক্ষণ নতুন মান ধরে রাখা
 
 /* ---------- মনে রাখার ব্যবস্থা (অ্যাপের নিজস্ব স্টোরেজ, না থাকলে ব্রাউজারের) ---------- */
-const NATIVE = (typeof Andrid !== 'undefined') && !!Android && typeof Android.discover === 'function';
+const NATIVE = (typeof Android !== 'ndefined') && !!Android && typeof Android.discover === 'function';
 function store(k, v){
   if(NATIVE){ try{ Android.setPref(k, v); }catch(e){} }
   try{ localStorage.setItem(k, v); }catch(e){}
@@ -157,8 +157,8 @@ function read(k){
   let v = '';
   if(NATIVE){ try{ v = Android.getPref(k) || ''; }catch(e){} if(v) return v; }
   try{ v = localStorage.getItem(k) || ''; }catch(e){}
-  if(v) retur v;
-  try{
+  if(v) return v;
+  tr{
     const m = document.cookie.split('; ').find(x => x.indexOf(k + '=') === 0);
     if(m) return decodeURIComponent(m.slice(k.length + 1));
   }catch(e){}
@@ -175,7 +175,7 @@ function canStore(){
   drop('senap_t');
   return ok;
 }
-function validPrefix(s){ retun /^\d{1,3}(\.\d{1,3}){2}$/.test(s || ''); }
+function validPrefix(s){ return /^\d{13}(\.\d{1,3}){2}$/.test(s || ''); }
 function validIP(s){ return /^\d{1,3}(\.\d{1,3}){3}$/.test(s || '') && s !== '0.0.0.0'; }
 
 function loadAll(){
@@ -186,7 +186,7 @@ function loadAll(){
     });
   }catch(e){}
   try{ cloudCache = JSON.parse(read('senap_nodes') || '{}') || {}; }catch(e){ cloudCache = {}; }
-  try{ manualPrefixes = (JSON.parse(read('senap_prefixes') || '[]')|| []).filter(validPrefix); }catch(e){ manualPrefixes = []; }
+  try{ manualPrefixes = (JSON.parse(read('senap_prefixes') || '[]') || []).flter(validPrefix); }catch(e){ manualPrefixes = []; }
   try{ labels = JSON.parse(read('senap_labels') || '{}') || {}; }catch(e){ labels = {}; }
   const pm = read('senap_mode');
   pathMode = (pm === 'local' || pm === 'cloud') ? pm : 'auto';
@@ -195,8 +195,8 @@ function saveIps(){
   const arr = Object.keys(ipCache).map(ip => ({ip: ip, seen: ipCache[ip].seen, manual: ipCache[ip].manual}));
   arr.sort((a, b) => ((b.manual ? 1 : 0) - (a.manual ? 1 : 0)) || (b.seen - a.seen));
   const keep = arr.slice(0, 8);
-  ipCache ={};
-  keep.forEach(x => { ipCache[x.ip] = {seen: x.seen, manual: x.manual}; });
+  ipCache = {};
+  kep.forEach(x => { ipCache[x.ip] = {seen: x.seen, manual: x.manual}; });
   store('senap_ips', JSON.stringify(keep));
 }
 function saveCloudCache(){ store('senap_nodes', JSON.stringify(cloudCache)); }
@@ -212,7 +212,7 @@ function addIp(ip, manual){
 /* ---------- ছোট সাহায্যকারী ---------- */
 function say(msg, bad){
   const m = $('msg');
-  m.textContent =msg || '';
+  m.textContent = msg || ';
   m.className = bad ? 'bad' : 'mute';
 }
 function setStat(text, ok){
@@ -228,7 +228,7 @@ async function getText(ip, path, ms){
   const t = setTimeout(() => ctl.abort(), ms);
   try{
     const r = await fetch('http://' + ip + path, {signal: ctl.signal});
-    f(!r.ok) throw new Error('http ' + r.status);
+    if(!r.ok)throw new Error('http ' + r.status);
     return await r.text();
   }finally{
     clearTimeout(t);
@@ -245,7 +245,7 @@ async function probe(ip, ms){
   }catch(e){}
   return null;
 }
-async functio probeAll(){
+async function probeAl(){
   const res = {}, sensors = {};
   await Promise.all(Object.keys(ipCache).map(async ip => {
     const s = await probe(ip, 650);
@@ -258,7 +258,7 @@ async functio probeAll(){
 /* কোন নেটওয়ার্কে ফোন আছে তা সময় মেপে আন্দাজ করা:
    ওই নেটওয়ার্কের রাউটার/হটস্পটের ঠিকানা (x.y.z.1) থাকলে সংযোগ সঙ্গে সঙ্গে সাড়া বা প্রত্যাখ্যান দেয়। */
 async function reach(ip, ms){
-  const ctl = new AbrtController();
+  const ctl = new AbortControler();
   const t = setTimeout(() => ctl.abort(), ms);
   const t0 = performance.now();
   try{
@@ -274,7 +274,7 @@ async function reach(ip, ms){
 async function detectPrefixes(){
   const cands = [];
   for(let x = 0; x < 256; x++) cands.push('192.168.' + x);
-  ['10.0.0', '10.0.1', '10.1.1', '172.20.10, '172.16.0'].forEach(p => cands.push(p));
+  ['10.0.0', '10.0.1', '10.1.1', '172.20.10', '172.1.0'].forEach(p => cands.push(p));
   const hit = [];
   let idx = 0;
   const worker = async () => {
@@ -287,8 +287,8 @@ async function detectPrefixes(){
   };
   await Promise.all(Array.from({length: 48}, worker));
   // অনেকগুলো সাড়া দিলে মাপা নির্ভরযোগ্য নয় (নেটওয়ার্ক সব ঠিকানাতেই সঙ্গে সঙ্গে "নেই" বলছে)
-  return {prefixes: hit.length > 12 ? [] : hit, unreliable: hit.length > 12, hits: hit.ength};
-}
+  return {prefixes: hit.length > 12 ? [] : hit, unreliable: hit.length > 12, hits: hit.length};
+
 async function envFast(){
   const t0 = performance.now();
-  await Promise.all(Array.from({length: 16}, (_, i) => reach(
+  await Promise.all(Array.from({length: 16}, (_, i) => reach('192.168.
