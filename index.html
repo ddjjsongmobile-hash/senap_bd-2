@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SENAP BD</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#8290a4;--line:#e8edf4;--blue:#2563eb;--bg:#f4f7fb;--shadow:0 8px 24px rgba(25,45,78,.07)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Roboto,"Noto Sans Bengali",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:auto;padding:16px 16px 34px}.top{height:54px;display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#2563eb,#1744a4);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:900;box-shadow:0 5px 12px #1d55bc35}.brand h1{font-size:16px;letter-spacing:.5px;margin:0;font-weight:850}.brand small{font-size:9px;letter-spacing:2px;color:#8b97aa;font-weight:800}
+.gear{border:1px solid #e3e9f2;background:#fff;color:#263b5b;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:750;box-shadow:0 2px 7px #243b5b0a}.gear:disabled{opacity:.45}
+.sensor-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 17px}.sensor-tile{min-height:104px;border:1px solid #e7edf5;background:linear-gradient(155deg,#fff,#f9fbff);border-radius:17px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 5px 15px #233c6010}.sensor-icon{width:29px;height:29px;border-radius:10px;background:#edf3ff;color:#2864d9;display:grid;place-items:center;font-size:17px;margin-bottom:8px}.sensor-tile:nth-child(2) .sensor-icon{background:#fff5e4;color:#d58a18}.sensor-tile:nth-child(3) .sensor-icon{background:#fff0ed;color:#e06a4e}.sensor-tile small{font-size:10px;color:#8995a7;font-weight:700}.sensor-tile strong{font-size:17px;margin-top:3px;font-weight:850;letter-spacing:-.3px}
+#msg{font-size:11px;color:#75839a;min-height:3px;margin:0 0 8px}#nodes>section{margin:0 0 17px}.nodehead{display:flex;align-items:center;justify-content:space-between;margin:0 1px 11px}.nodehead h2{font-size:14px;font-weight:800;margin:0}.nodebtns{display:flex;gap:6px;align-items:center}.st{display:none}.mini{font-size:10px;font-weight:750;padding:7px 10px;border:1px solid #e6eaf1;border-radius:20px;background:#fff;color:#52647c}
+.relay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.relay-card{min-height:119px;background:#fff;border:1px solid #e7edf5;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 17px rgba(25,45,78,.055);transition:border-color .18s,transform .18s}.relay-card.is-on{border-color:#b8cdfb;background:linear-gradient(145deg,#fff,#f5f8ff)}.relay-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.relay-icon{width:34px;height:34px;border-radius:12px;background:#eff4fc;color:#7185a5;display:grid;place-items:center;font-size:17px}.relay-card.is-on .relay-icon{background:#e7efff;color:#2864dc}.relay-name{font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;touch-action:pan-y}.relay-hint{font-size:9px;color:#9aa5b5;margin-top:3px}.sw{width:46px;height:27px;border-radius:30px;border:0;background:#dce2eb;position:relative;cursor:pointer;flex:none;transition:background .2s;box-shadow:inset 0 1px 2px #152c4612}.sw:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #1b2e482b;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.sw[aria-checked="true"]{background:#2866e8}.sw[aria-checked="true"]:after{transform:translateX(19px)}.sw:disabled{opacity:.38;cursor:not-allowed}.relay-card.auto-card{grid-column:1/-1;min-height:75px;flex-direction:row;align-items:center}.auto-card .relay-top{flex:1}
+.card{background:#fff;border:1px solid #e8ecf2;border-radius:17px;padding:15px;margin:18px 0;box-shadow:var(--shadow)}summary{cursor:pointer;font-weight:800;font-size:13px;list-style:none;display:flex;align-items:center;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:"⌄";font-size:19px;color:#8792a5}
+label{display:block;font-size:11px;color:#64738a;font-weight:700;margin:13px 0 5px}input[type=email],input[type=password],input[type=text],select{width:100%;font-size:14px;padding:12px 13px;border-radius:11px;border:1px solid #e0e6ef;background:#f8faff;color:var(--ink);outline:none}input:focus,select:focus{border-color:#7da5f2;box-shadow:0 0 0 3px #2563eb16}.check{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12px;color:#53657d}.check input{width:17px;height:17px;accent-color:var(--blue)}
+.primary,.second{width:100%;margin-top:10px;font-size:13px;font-weight:800;padding:12px 14px;border-radius:12px;cursor:pointer}.primary{border:0;background:linear-gradient(135deg,#3479f3,#2058cc);color:#fff;box-shadow:0 5px 12px #1769e025}.second{border:1px solid #e1e7f0;background:#f7f9fc;color:#354966}#diag{white-space:pre-wrap;word-break:break-word;font-size:11px;background:#f5f8fc;border:1px solid var(--line);border-radius:11px;padding:11px;margin:9px 0 0;color:#40516a}#warn{font-size:11px;background:#fff4e7;border-radius:11px;padding:10px 12px}
+#setview{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow:auto}.sbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line);background:#fff}.sbar b{flex:1;font-size:14px}#sframe{flex:none;width:100%;height:62vh;border:0;background:#111}#chooser{padding:16px}#settingsExtras{padding:0 14px 24px}
+#dlg{position:fixed;inset:0;background:rgba(11,24,43,.52);backdrop-filter:blur(5px);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}#dlg .box{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:380px;box-shadow:0 20px 60px #0b1b3433}#dlg .btns{display:flex;gap:7px;margin-top:12px}#dlg .btns button{flex:1}#chooser button{margin-bottom:9px}
+/* SENAP premium depth + restrained motion */
+body{background:radial-gradient(ellipse at 8% 0%,#dce9ff 0,transparent 38%),radial-gradient(ellipse at 100% 35%,#e8e4ff 0,transparent 34%),linear-gradient(155deg,#f5f8ff,#edf2fa 70%,#f8faff)}
+main{perspective:1100px}
+.top{margin-bottom:14px}
+.brandmark{position:relative;isolation:isolate;box-shadow:0 8px 18px #1744a455,inset 0 1px 0 #ffffff75}
+.brandmark:after{content:"";position:absolute;inset:3px;border:1px solid #ffffff65;border-radius:10px;pointer-events:none}
+.sensor-tile{position:relative;overflow:hidden;background:linear-gradient(145deg,#ffffff 0%,#f6f9ff 58%,#eaf1ff 100%);box-shadow:0 12px 25px #29456e13,inset 0 1px 0 #fff;transform:translateZ(0);transition:transform .28s,box-shadow .28s}
+.sensor-tile:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-42px;top:-45px;background:radial-gradient(circle,#4b83f51c,transparent 70%)}
+.sensor-icon{box-shadow:inset 0 1px 1px #fff,0 4px 10px #2864d91a}
+.relay-grid{perspective:900px;gap:13px}
+.relay-card{position:relative;isolation:isolate;overflow:hidden;min-height:132px;border:1px solid #e1e9f6;border-radius:21px;background:linear-gradient(145deg,#fff 0%,#fbfcff 48%,#f0f5ff 100%);box-shadow:0 13px 25px #1b355514,0 3px 7px #1b35550b,inset 0 1px 0 #fff;transform:translateY(0) rotateX(0);transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s,background .24s}
+.relay-card:before{content:"";position:absolute;z-index:-1;width:130px;height:130px;right:-62px;bottom:-80px;border-radius:50%;background:radial-gradient(circle,#6b9cff22,transparent 68%);transition:transform .35s}
+.relay-card:active{transform:scale(.975)}
+.relay-card.is-on{border-color:#8eb2ff;background:linear-gradient(145deg,#fff 0%,#f1f6ff 48%,#e2edff 100%);box-shadow:0 14px 28px #2864dc20,0 0 0 1px #8db1ff35,inset 0 1px 0 #fff}
+.relay-card.is-on:before{transform:scale(1.55);background:radial-gradient(circle,#3479f344,transparent 68%)}
+.relay-icon{width:39px;height:39px;border-radius:14px;background:linear-gradient(145deg,#f4f7fd,#e8eef9);box-shadow:inset 0 1px 0 #fff,0 5px 10px #273d5c13;font-size:19px;transition:transform .3s,box-shadow .3s}
+.relay-card.is-on .relay-icon{background:linear-gradient(145deg,#eaf2ff,#cddfff);box-shadow:inset 0 1px 0 #fff,0 5px 14px #2864dc25;transform:translateY(-2px)}
+.relay-name{font-size:13px;letter-spacing:.05px}
+.sw{width:50px;height:29px;background:linear-gradient(180deg,#dce3ed,#cbd5e3);box-shadow:inset 0 2px 4px #30415a22,0 2px 4px #fff}
+.sw:after{width:23px;height:23px;top:3px;left:3px;box-shadow:0 3px 7px #172b4a35,inset 0 1px 0 #fff}
+.sw[aria-checked="true"]{background:linear-gradient(135deg,#5790ff,#2058d5);box-shadow:inset 0 1px 3px #123f9a55,0 3px 9px #2864dc3a}
+.sw[aria-checked="true"]:after{transform:translateX(21px)}
+.relay-card.is-on .sw[aria-checked="true"]:after{animation:knobPop .32s ease-out}
+@keyframes knobPop{0%{transform:translateX(21px) scale(.86)}65%{transform:translateX(21px) scale(1.08)}100%{transform:translateX(21px) scale(1)}}
+.gear{box-shadow:0 5px 14px #233c6012,inset 0 1px 0 #fff;transition:transform .2s,box-shadow .2s}.gear:active,.primary:active,.second:active{transform:scale(.97)}
+.card{box-shadow:0 12px 25px #1b355511,inset 0 1px 0 #fff}
+@media(hover:hover){.relay-card:hover{transform:translateY(-3px) rotateX(1.5deg);box-shadow:0 17px 30px #1b35551d,0 4px 8px #1b35550b,inset 0 1px 0 #fff}.sensor-tile:hover{transform:translateY(-2px);box-shadow:0 16px 28px #29456e1b}}
+@media(prefers-reduced-motion:reduce){.relay-card,.sensor-tile,.relay-icon,.sw,.gear{transition:none!important;animation:none!important}}
+@media(max-width:360px){main{padding:12px}.relay-grid{gap:8px}.relay-card{padding:11px;min-height:112px}.sensor-panel{gap:7px}.sensor-tile{padding:9px;min-height:96px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#refBtn span{display:inline-block;font-size:15px;line-height:1}#refBtn.spin span{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+body{overscroll-behavior-y:contain}
+.nodehead h2 .ipt{display:block;font-size:10px;font-weight:500;color:var(--muted)}
+.sensors{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 11px;background:#17315f;color:#b9cbed;border-radius:16px;padding:11px 0;font-size:10px;text-align:center}
+.sensors div+div{border-left:1px solid #ffffff22}.sensors b{display:block;color:#fff;font-size:16px;margin-top:3px}
+#msg{position:fixed;left:16px;right:16px;bottom:18px;z-index:30;margin:0;padding:12px 15px;border-radius:13px;background:#17243a;color:#fff;text-align:center;font-size:12px}#msg:empty{display:none}
+#settingsExtras{padding-top:2px}#connBox summary{pointer-events:none}#connBox summary:after{content:none}#connBox{padding:17px}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;background:#e9eef7;border-radius:15px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:linear-gradient(135deg,#3479f3,#2058cc);box-shadow:0 4px 10px #2058cc40;transition:transform .25s}
+.seg button{position:relative;border:0;background:none;padding:11px 0;font-size:12px;font-weight:800;color:#52647c}.seg button[aria-checked="true"]{color:#fff}
+.iprow{display:flex;gap:6px;padding:5px;border:1px solid #dce4f0;border-radius:15px;background:#f8faff}.iprow:focus-within{border-color:#7da5f2}
+.iprow input[type=text]{flex:1;min-width:0;border:0;background:none;box-shadow:none;padding:8px 10px}.iprow button{border:0;border-radius:11px;background:#17315f;color:#fff;font-weight:800;padding:0 20px}
+.help{display:block;margin-top:6px;font-size:10px;color:var(--muted)}#connBox hr{border:0;border-top:1px solid var(--line);margin:16px 0 4px}
+.devbtn{flex:none;margin:0 14px 24px;padding:14px;border:1px solid #dce4f0;border-radius:14px;background:#fff;color:#354966;font-weight:800;font-size:12px}
+#connBox p.mute{font-size:11px;line-height:1.6;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><div class="brandmark">S</div><div><h1>SENAP BD</h1><small>SMART HOME</small></div></div>
+    <div class="nodebtns"><button id="refBtn" class="gear" type="button" aria-label="রিফ্রেশ"><span>↻</span></button><button id="setBtn" class="gear" type="button">⚙ সেটিংস</button></div>
+  </div>
+  <p id="stat" hidden>ESP32 খোঁজা হচ্ছে...</p>
+  <p id="msg" role="status"></p>
+
+  <section id="appBox"><div id="nodes"></div></section>
+
+  <details id="connBox" class="card">
+    <summary>সংযোগ ও লগইন</summary>
+
+    <label>সংযোগের ধরন</label>
+    <div id="seg" class="seg" role="radiogroup"><i></i>
+      <button type="button" role="radio" data-v="auto">অটো</button>
+      <button type="button" role="radio" data-v="cloud">অনলাইন</button>
+      <button type="button" role="radio" data-v="local">অফলাইন</button>
+    </div>
+    <select id="pm" hidden><option value="auto"></option><option value="local"></option><option value="cloud"></option></select>
+    <label for="ip">ডিভাইসের IP ঠিকানা</label>
+    <div class="iprow"><input id="ip" type="text" inputmode="decimal" placeholder="192.168.1.50"><button id="ipBtn" type="button">সেভ</button></div>
+    <small class="help">ডিভাইস নিজে থেকে না পাওয়া গেলে IP লিখুন।</small>
+    <hr>
+    <div id="loginForm">
+      <p class="mute">ঘরের Wi-Fi-তে থাকলে লগইন ছাড়াই চলবে। ঘরের বাইরে থেকে চালাতে RainMaker অ্যাপের ইমেইল ও পাসওয়ার্ড দিয়ে একবার লগইন করুন।</p>
+      <label for="email">ইমেইল</label>
+      <input id="email" type="email" autocomplete="username" inputmode="email">
+      <label for="pw">পাসওয়ার্ড</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <label class="check"><input id="remember" type="checkbox" checked> এই ফোনে মনে রাখুন</label>
+      <button id="loginBtn" class="primary" type="button">লগইন করুন</button>
+    </div>
+    <div id="loggedBox" hidden>
+      <p class="mute">লগইন করা আছে: <span id="who"></span></p>
+      <button id="outBtn" class="second" type="button">লগআউট</button>
+    </div>
+
+  </details>
+
+  <p id="warn" class="bad" hidden>সতর্কতা: এই ফোনে লগইন ও IP মনে রাখা যাচ্ছে না। অ্যাপ প্রতিবার নিজে থেকে ESP32 খুঁজে নেবে, তবে লগইন আবার দিতে হতে পারে।</p>
+</main>
+
+<div id="dlg" hidden>
+  <div class="box">
+    <h2>নাম বদলান</h2>
+    <label for="dlgIn" id="dlgOld"></label>
+    <input id="dlgIn" type="text" maxlength="30">
+    <div class="btns">
+      <button id="dlgOk" class="primary" type="button" style="margin-top:0">সেভ</button>
+      <button id="dlgReset" class="second" type="button" style="margin-top:0">আগের নাম</button>
+      <button id="dlgCancel" class="second" type="button" style="margin-top:0">বাদ</button>
+    </div>
+  </div>
+</div>
+
+<div id="setview" hidden>
+  <div class="sbar">
+    <button id="sback" class="gear" type="button">← ফিরুন</button>
+    <b id="sname">সেটিংস</b>
+  </div>
+  <div id="settingsExtras"></div>
+  <button id="devBtn" class="devbtn" type="button">ডিভাইসের নিজস্ব সেটিংস পেজ ›</button>
+  <div id="chooser" hidden></div>
+  <iframe id="sframe" title="ESP32 সেটিংস" hidden></iframe>
+</div>
+
+<script>
+const API = 'https://api.rainmaker.espressif.com/v1';
+const NAMES = ['Relay 1', 'Relay 2', 'Relay 3', 'Relay 4', 'Auto Mode'];
+const DEFAULT_PREFIXES = ['192.168.1', '192.168.0', '192.168.43', '192.168.100', '192.168.8',
+  '192.168.2', '192.168.10', '192.168.31', '192.168.3', '192.168.137', '10.0.0', '10.0.1', '172.20.10'];
+const $ = id => document.getElementById(id);
+
+let token = '', email = '', refresh = '', loggedIn = false;
+let pathMode = 'auto';        // auto | local | cloud
+let ipCache = {};             // ip -> {seen, manual}
+let cloudCache = {};          // নোড আইডি -> {name, ip}
+let localState = {};          // ip -> [1,0,0,0,1]
+let localSensors = {};
+let cloudList = null, cloudOk = false;
+let lastCloud = 0, lastLoginTry = 0, lastScan = 0;
+let scanning = false, autoOpened = false, lastList = [], lastSig = '';
+let localBusy = false, cloudBusy = false;
+let manualPrefixes = [], scanCur = '', scanInfo = '';
+let discovering = false, lastDisc = 0, discFails = 0, labels = {}, dlgKey = '';
+const hold = {};              // সুইচ চাপার পর কিছুক্ষণ নতুন মান ধরে রাখা
+
+/* ---------- মনে রাখার ব্যবস্থা (অ্যাপের নিজস্ব স্টোরেজ, না থাকলে ব্রাউজারের) ---------- */
+const NATIVE = (typeof Android !== 'undefined') && !!Android && typeof Android.discover === 'function';
+function store(k, v){
+  if(NATIVE){ try{ Android.setPref(k, v); }catch(e){} }
+  try{ localStorage.setItem(k, v); }catch(e){}
+  if(!NATIVE){ try{ document.cookie = k + '=' + encodeURIComponent(v) + ';max-age=31536000;path=/;SameSite=Lax'; }catch(e){} }
+}
+function read(k){
+  let v = '';
+  if(NATIVE){ try{ v = Android.getPref(k) || ''; }catch(e){} if(v) return v; }
+  try{ v = localStorage.getItem(k) || ''; }catch(e){}
+  if(v) return v;
+  try{
+    const m = document.cookie.split('; ').find(x => x.indexOf(k + '=') === 0);
+    if(m) return decodeURIComponent(m.slice(k.length + 1));
+  }catch(e){}
+  return '';
+}
+function drop(k){
+  if(NATIVE){ try{ Android.delPref(k); }catch(e){} }
+  try{ localStorage.removeItem(k); }catch(e){}
+  try{ document.cookie = k + '=;max-age=0;path=/'; }catch(e){}
+}
+function canStore(){
+  store('senap_t', '1');
+  const ok = read('senap_t') === '1';
+  drop('senap_t');
+  return ok;
+}
+function validPrefix(s){ return /^\d{1,3}(\.\d{1,3}){2}$/.test(s || ''); }
+function validIP(s){ return /^\d{1,3}(\.\d{1,3}){3}$/.test(s || '') && s !== '0.0.0.0'; }
+
+function loadAll(){
+  ipCache = {};
+  try{
+    JSON.parse(read('senap_ips') || '[]').forEach(x => {
+      if(x && validIP(x.ip)) ipCache[x.ip] = {seen: x.seen || 0, manual: !!x.manual};
+    });
+  }catch(e){}
+  try{ cloudCache = JSON.parse(read('senap_nodes') || '{}') || {}; }catch(e){ cloudCache = {}; }
+  try{ manualPrefixes = (JSON.parse(read('senap_prefixes') || '[]') || []).filter(validPrefix); }catch(e){ manualPrefixes = []; }
+  try{ labels = JSON.parse(read('senap_labels') || '{}') || {}; }catch(e){ labels = {}; }
+  const pm = read('senap_mode');
+  pathMode = (pm === 'local' || pm === 'cloud') ? pm : 'auto';
+}
+function saveIps(){
+  const arr = Object.keys(ipCache).map(ip => ({ip: ip, seen: ipCache[ip].seen, manual: ipCache[ip].manual}));
+  arr.sort((a, b) => ((b.manual ? 1 : 0) - (a.manual ? 1 : 0)) || (b.seen - a.seen));
+  const keep = arr.slice(0, 8);
+  ipCache = {};
+  keep.forEach(x => { ipCache[x.ip] = {seen: x.seen, manual: x.manual}; });
+  store('senap_ips', JSON.stringify(keep));
+}
+function saveCloudCache(){ store('senap_nodes', JSON.stringify(cloudCache)); }
+function addIp(ip, manual){
+  if(!validIP(ip)) return;
+  const c = ipCache[ip] || {seen: 0, manual: false};
+  c.seen = Date.now();
+  if(manual) c.manual = true;
+  ipCache[ip] = c;
+  saveIps();
+}
+
+/* ---------- ছোট সাহায্যকারী ---------- */
+function say(msg, bad){
+  const m = $('msg');
+  m.textContent = msg || '';
+  clearTimeout(say.t); say.t = setTimeout(() => { m.textContent = ''; }, 4500);
+  m.className = bad ? 'bad' : 'mute';
+}
+function setStat(text, ok){
+  const s = $('stat');
+  s.textContent = text;
+  s.className = ok ? 'ok' : '';
+}
+function nodeIp(n){ return n.ip || (cloudCache[n.id] && cloudCache[n.id].ip) || ''; }
+
+/* ---------- ঘরের Wi-Fi-তে ESP32 (সরাসরি) ---------- */
+async function getText(ip, path, ms){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try{
+    const r = await fetch('http://' + ip + path, {signal: ctl.signal});
+    if(!r.ok) throw new Error('http ' + r.status);
+    return await r.text();
+  }finally{
+    clearTimeout(t);
+  }
+}
+async function probe(ip, ms){
+  // একবারেই /data থেকে রিলে ও সেন্সর—আগে /state এবং /data দুইটি রিকোয়েস্ট লাগত
+  try{
+    const d = JSON.parse(await getText(ip, '/data', ms));
+    if(d && Array.isArray(d.r) && d.r.length >= 4){
+      localSensors[ip] = d;
+      return [Number(d.r[0]),Number(d.r[1]),Number(d.r[2]),Number(d.r[3]),Number(d.auto)];
+    }
+  }catch(e){}
+  return null;
+}
+async function probeAll(){
+  const res = {}, sensors = {};
+  await Promise.all(Object.keys(ipCache).map(async ip => {
+    const s = await probe(ip, 650);
+    if(s){ res[ip] = s; ipCache[ip].seen = Date.now(); if(localSensors[ip]) sensors[ip] = localSensors[ip]; }
+  }));
+  localSensors = sensors;
+  return res;
+}
+
+/* কোন নেটওয়ার্কে ফোন আছে তা সময় মেপে আন্দাজ করা:
+   ওই নেটওয়ার্কের রাউটার/হটস্পটের ঠিকানা (x.y.z.1) থাকলে সংযোগ সঙ্গে সঙ্গে সাড়া বা প্রত্যাখ্যান দেয়। */
+async function reach(ip, ms){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  const t0 = performance.now();
+  try{
+    await fetch('http://' + ip + '/', {mode: 'no-cors', signal: ctl.signal});
+    return 2;
+  }catch(e){
+    const dt = performance.now() - t0;
+    return (e && e.name !== 'AbortError' && dt < ms * 0.6) ? 1 : 0;
+  }finally{
+    clearTimeout(t);
+  }
+}
+async function detectPrefixes(){
+  const cands = [];
+  for(let x = 0; x < 256; x++) cands.push('192.168.' + x);
+  ['10.0.0', '10.0.1', '10.1.1', '172.20.10', '172.16.0'].forEach(p => cands.push(p));
+  const hit = [];
+  let idx = 0;
+  const worker = async () => {
+    while(idx < cands.length){
+      const p = cands[idx++];
+      if(!p) break;
+      const r = await reach(p + '.1', 450);
+      if(r > 0) hit.push(p);
+    }
+  };
+  await Promise.all(Array.from({length: 48}, worker));
+  // অনেকগুলো সাড়া দিলে মাপা নির্ভরযোগ্য নয় (নেটওয়ার্ক সব ঠিকানাতেই সঙ্গে সঙ্গে "নেই" বলছে)
+  return {prefixes: hit.length > 12 ? [] : hit, unreliable: hit.length > 12, hits: hit.length};
+}
+async function envFast(){
+  const t0 = performance.now();
+  await Promise.all(Array.from({length: 16}, (_, i) => reach('192.168.251.' + (20 + i), 400)));
+  return (performance.now() - t0) < 150;
+}
+function webrtcPrefix(){
+  return new Promise(resolve => {
+    try{
+      if(typeof RTCPeerConnection === 'undefined'){ resolve(''); return; }
+      const pc = new RTCPeerConnection({iceServers: []});
+      pc.createDataChannel('x');
+      pc.onicecandidate = e => {
+        if(!e.candidate) return;
+        const m = /(\d+\.\d+\.\d+)\.\d+/.exec(e.candidate.candidate || '');
+        if(m && m[1].indexOf('0.') !== 0){
+          resolve(m[1]);
+          try{ pc.close(); }catch(x){}
+        }
+      };
+      pc.createOffer().then(o => pc.setLocalDescription(o)).catch(() => resolve(''));
+      setTimeout(() => resolve(''), 1200);
+    }catch(e){ resolve(''); }
+  });
+}
+async function scanPrefix(pre, lo, hi, ms, conc){
+  const found = {};
+  let next = lo, firstAt = 0;
+  const worker = async () => {
+    while(next <= hi){
+      if(firstAt && Date.now() - firstAt > 1200) break;   // পেয়ে গেলে অল্প পরেই থামা
+      const n = next++;
+      if(n > hi) break;
+      const ip = pre + '.' + n;
+      const s = await probe(ip, ms);
+      if(s){ found[ip] = s; if(!firstAt) firstAt = Date.now(); }
+    }
+  };
+  await Promise.all(Array.from({length: conc}, worker));
+  return found;
+}
+async function runScan(wide){
+  if(scanning) return;
+  scanning = true;
+  lastScan = Date.now();
+  scanCur = '';
+  scanInfo = '';
+  render();
+  const tried = [];
+  let foundAny = false;
+  const done = f => {
+    const ips = Object.keys(f);
+    if(ips.length){ ips.forEach(ip => addIp(ip, false)); foundAny = true; }
+    return foundAny;
+  };
+  try{
+    const list = [];
+    const add = p => { if(p && list.indexOf(p) < 0) list.push(p); };
+    manualPrefixes.forEach(add);
+    add(await webrtcPrefix());
+    Object.keys(ipCache).forEach(ip => add(ip.split('.').slice(0, 3).join('.')));
+    const det = await detectPrefixes();
+    det.prefixes.forEach(add);
+    DEFAULT_PREFIXES.forEach(add);
+
+    for(const pre of list){
+      scanCur = pre; tried.push(pre);
+      if(done(await scanPrefix(pre, 2, 254, 700, 32))) break;
+    }
+    if(!foundAny){
+      // সব 192.168.x নেটওয়ার্ক দেখা: নেটওয়ার্ক দ্রুত "নেই" বললে পুরোটা, নইলে বোতাম চাপলে অল্প ঠিকানা
+      const fast = await envFast();
+      if(fast || wide){
+        for(let x = 0; x < 256 && !foundAny; x++){
+          const pre = '192.168.' + x;
+          if(list.indexOf(pre) >= 0) continue;
+          scanCur = pre; if(tried.length < 14) tried.push(pre);
+          done(await scanPrefix(pre, 2, fast ? 254 : 30, fast ? 400 : 700, 64));
+        }
+      }
+    }
+    scanInfo = foundAny ? '' : 'খোঁজা শেষ, ESP32 মেলেনি। দেখা নেটওয়ার্ক: ' + tried.slice(0, 12).join(', ') + (tried.length > 12 ? ' ...' : '');
+  }finally{
+    scanning = false;
+    scanCur = '';
+    lastScan = Date.now();
+    render();
+  }
+}
+
+/* ---------- ইন্টারনেটের মাধ্যমে (RainMaker ক্লাউড) ---------- */
+function post(path, body){
+  return fetch(API + path, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)
+  });
+}
+async function renew(){
+  if(!email || !refresh) return false;
+  try{
+    const r = await post('/login2', {user_name: email, refreshtoken: refresh});
+    const j = await r.json();
+    if(j.accesstoken){ token = j.accesstoken; return true; }
+  }catch(e){}
+  return false;
+}
+async function call(method, path, body){
+  const go = () => fetch(API + path, {
+    method: method,
+    headers: {'Content-Type': 'application/json', 'Authorization': token},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  let r = await go();
+  if(r.status === 401 || r.status === 403){
+    if(await renew()) r = await go();
+  }
+  return r;
+}
+async function doLogin(em, pw){
+  const r = await post('/login2', {user_name: em, password: pw});
+  const j = await r.json();
+  if(!j.accesstoken) return {ok: false, msg: j.description || 'ইমেইল বা পাসওয়ার্ড ভুল'};
+  token = j.accesstoken; refresh = j.refreshtoken || ''; email = em;
+  return {ok: true};
+}
+async function tryAutoLogin(){
+  email = read('senap_email'); refresh = read('senap_refresh');
+  const pw = read('senap_pw');
+  if(!email) return false;
+  try{
+    if(refresh && await renew()) return true;
+    if(pw){
+      const res = await doLogin(email, pw);
+      if(res.ok){ store('senap_refresh', refresh); return true; }
+    }
+  }catch(e){}
+  return false;
+}
+async function cloudRefresh(){
+  lastCloud = Date.now();
+  try{
+    const r = await call('GET', '/user/nodes?node_details=true');
+    const j = await r.json();
+    if(!r.ok){
+      cloudOk = false;
+      if(r.status === 401 || r.status === 403){ loggedIn = false; token = ''; }
+      return;
+    }
+    cloudList = (j.node_details || []).map(n => {
+      const online = !!(n.status && n.status.connectivity && n.status.connectivity.connected);
+      const devices = [];
+      ((n.config && n.config.devices) || []).forEach(d => {
+        const p = n.params && n.params[d.name];
+        if(p && typeof p.Power === 'boolean') devices.push({name: d.name, on: p.Power});
+      });
+      const ap = n.params && n.params['Auto Mode'];
+      const ip = ap && validIP(ap.LocalIP) ? ap.LocalIP : '';
+      return {
+        id: n.id,
+        name: (n.config && n.config.info && n.config.info.name) || n.id,
+        online: online,
+        devices: devices,
+        ip: ip
+      };
+    });
+    cloudOk = true;
+    cloudList.forEach(n => {
+      const old = cloudCache[n.id] || {};
+      cloudCache[n.id] = {name: n.name, ip: n.ip || old.ip || ''};
+      if(n.ip && !ipCache[n.ip]) addIp(n.ip, false);
+    });
+    saveCloudCache();
+  }catch(e){
+    cloudOk = false;
+  }
+}
+
+/* ---------- তালিকা বানানো ---------- */
+function localNode(cloudId, name, ip, s){
+  return {
+    id: cloudId || ('ip:' + ip), cloudId: cloudId, name: name, ip: ip,
+    online: true, local: true,
+    devices: NAMES.map((n, i) => ({name: n, on: s[i] === 1}))
+  };
+}
+function nameForIp(ip){
+  const ids = Object.keys(cloudCache);
+  for(let k = 0; k < ids.length; k++){
+    if(cloudCache[ids[k]].ip === ip) return cloudCache[ids[k]].name;
+  }
+  return Object.keys(localState).length > 1 ? 'SENAP BD (' + ip + ')' : 'SENAP BD';
+}
+function buildList(){
+  const list = [];
+  const used = {};
+  const localIps = pathMode === 'cloud' ? [] : Object.keys(localState);
+
+  if(pathMode !== 'local' && cloudList){
+    cloudList.forEach(n => {
+      const ip = nodeIp(n);
+      if(ip && localState[ip] && pathMode !== 'cloud'){
+        used[ip] = true;
+        list.push(localNode(n.id, n.name, ip, localState[ip]));
+      }else{
+        list.push({id: n.id, cloudId: n.id, name: n.name, ip: ip,
+          online: cloudOk && n.online, devices: cloudOk ? n.devices.map(d => ({name: d.name, on: d.on})) : []});
+      }
+    });
+    const unmatched = localIps.filter(ip => !used[ip]);
+    const cloudOnly = list.filter(x => !x.local);
+    if(unmatched.length === 1 && cloudOnly.length === 1){
+      const ip = unmatched[0];
+      const k = list.indexOf(cloudOnly[0]);
+      const node = localNode(cloudOnly[0].cloudId, cloudOnly[0].name, ip, localState[ip]);
+      list[k] = node;
+      used[ip] = true;
+      cloudCache[node.cloudId] = {name: node.name, ip: ip};
+      saveCloudCache();
+    }
+  }
+  localIps.forEach(ip => {
+    if(!used[ip]) list.push(localNode(null, nameForIp(ip), ip, localState[ip]));
+  });
+  return list;
+}
+function applyHold(list){
+  const now = Date.now();
+  list.forEach(n => n.devices.forEach(d => {
+    const key = n.id + '|' + d.name;
+    const h = hold[key];
+    if(!h) return;
+    if(d.on === h.val || now > h.until) delete hold[key];
+    else d.on = h.val;
+  }));
+}
+
+/* ---------- নাম বদলানো ---------- */
+function labelKeys(n, devName){
+  const ks = [n.id + '|' + devName];
+  if(n.ip) ks.push('ip:' + n.ip + '|' + devName);
+  return ks;
+}
+function labelOf(n, devName){
+  const ks = labelKeys(n, devName);
+  for(let i = 0; i < ks.length; i++){ if(labels[ks[i]]) return labels[ks[i]]; }
+  return devName;
+}
+function openRename(n, devName){
+  dlgKey = JSON.stringify({id: n.id, ip: n.ip || '', dev: devName});
+  $('dlgOld').textContent = 'আগের নাম: ' + devName;
+  $('dlgIn').value = labelOf(n, devName) === devName ? '' : labelOf(n, devName);
+  $('dlg').hidden = false;
+  try{ $('dlgIn').focus(); }catch(e){}
+}
+function closeDlg(){ $('dlg').hidden = true; dlgKey = ''; }
+function saveRename(reset){
+  if(!dlgKey) return;
+  const o = JSON.parse(dlgKey);
+  const val = reset ? '' : $('dlgIn').value.trim();
+  const ks = [o.id + '|' + o.dev];
+  if(o.ip) ks.push('ip:' + o.ip + '|' + o.dev);
+  ks.forEach(k => { if(val) labels[k] = val; else delete labels[k]; });
+  store('senap_labels', JSON.stringify(labels));
+  closeDlg();
+  lastSig = '';
+  render();
+}
+async function allOff(n){
+  const fake = {setAttribute(){}};
+  n = lastList.find(x => x.id === n.id) || n;
+  for(const d of n.devices){
+    if(d.name !== 'Auto Mode' && d.on) await toggle(n, d.name, false, fake);
+  }
+}
+
+/* ---------- দেখানো ---------- */
+function drawNodes(list){
+  const box = $('nodes'); box.innerHTML = '';
+  if(!list.length){
+    const p=document.createElement('p'); p.className='mute';
+    p.textContent='কোনো ডিভাইস পাওয়া যায়নি। ফোনটি ESP32-র Wi-Fi-তে যুক্ত রাখুন অথবা উপরের ↻ বোতাম চাপুন।';
+    box.appendChild(p); return;
+  }
+  list.forEach(n=>{
+    const sec=document.createElement('section'), head=document.createElement('div');
+    head.className='nodehead';
+    const title=document.createElement('h2'); title.textContent=n.name;
+    const right=document.createElement('div'); right.className='nodebtns';
+    if(n.online && n.devices.some(d=>d.name!=='Auto Mode')){
+      const off=document.createElement('button'); off.className='mini'; off.type='button'; off.textContent='সব বন্ধ';
+      off.addEventListener('click',()=>allOff(n)); right.appendChild(off);
+    }
+    head.append(title,right); sec.appendChild(head);
+    const grid=document.createElement('div'); grid.className='relay-grid';
+    n.devices.forEach((d,idx)=>{
+      const card=document.createElement('div');
+      card.dataset.dev=d.name;
+      card.className='relay-card'+(d.on?' is-on':'')+(d.name==='Auto Mode'?' auto-card':'');
+      const top=document.createElement('div'); top.className='relay-top';
+      const info=document.createElement('div'), icon=document.createElement('div');
+      icon.className='relay-icon'; icon.textContent=d.name==='Auto Mode'?'✧':['☼','◉','▣','⌂'][idx]||'⌁';
+      const nm=document.createElement('div'); nm.className='relay-name'; nm.textContent=labelOf(n,d.name);
+      const hint=document.createElement('div'); hint.className='relay-hint'; hint.textContent=d.name==='Auto Mode'?'স্বয়ংক্রিয় নিয়ন্ত্রণ':(d.on?'চালু আছে':'বন্ধ আছে');
+      info.append(nm,hint); top.append(icon,info);
+      const sw=document.createElement('button'); sw.className='sw'; sw.type='button'; sw.setAttribute('role','switch');
+      sw.setAttribute('aria-label',d.name); sw.setAttribute('aria-checked',d.on?'true':'false'); sw.disabled=!n.online;
+      sw.addEventListener('click',()=>{
+        const cur=sw.getAttribute('aria-checked')==='true'; toggle(n,d.name,!cur,sw);
+        card.classList.toggle('is-on',!cur); hint.textContent=!cur?'চালু আছে':'বন্ধ আছে';
+      });
+      top.appendChild(sw); card.appendChild(top);
+      if(d.name!=='Auto Mode'){
+        let timer=null;
+        const start=e=>{if(e.type==='contextmenu')e.preventDefault();clearTimeout(timer);timer=setTimeout(()=>openRename(n,d.name),3600);};
+        const end=()=>clearTimeout(timer);
+        nm.addEventListener('pointerdown',start); nm.addEventListener('pointerup',end);
+        nm.addEventListener('pointerleave',end); nm.addEventListener('pointercancel',end);
+        nm.addEventListener('contextmenu',e=>e.preventDefault());
+        nm.title='নাম পরিবর্তন করতে ৩–৪ সেকেন্ড চেপে ধরুন';
+      }
+      grid.appendChild(card);
+    });
+    sec.dataset.id=n.id;
+    if(n.local){
+      const p=document.createElement('div'); p.className='sensors';
+      p.innerHTML='<div>মোশন<b data-s="m">--</b></div><div>আলো<b data-s="l">--</b></div><div>তাপমাত্রা<b data-s="t">--</b></div>';
+      sec.appendChild(p);
+      const ipt=document.createElement('small'); ipt.className='ipt'; ipt.textContent=n.ip; if(!n.name.includes(n.ip)) title.appendChild(ipt);
+    }
+    sec.appendChild(grid); box.appendChild(sec);
+  });
+}
+function render(){
+  const list = buildList();
+  applyHold(list);
+  lastList = list;
+  list.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const sig = JSON.stringify([list.map(n => [n.id, n.name, n.ip, n.cloudId, n.online, !!n.local, n.devices.map(d => d.name)]), labels]);
+  if(sig !== lastSig){
+    lastSig = sig;
+    drawNodes(list);
+  }
+  list.forEach(n => {
+    const sec = [...$('nodes').children].find(x => x.dataset.id === n.id);
+    if(!sec) return;
+    n.devices.forEach(d => {
+      const card = [...sec.querySelectorAll('.relay-card')].find(c => c.dataset.dev === d.name);
+      const sw = card.querySelector('.sw');
+      if((sw.getAttribute('aria-checked') === 'true') === d.on) return;
+      sw.setAttribute('aria-checked', d.on ? 'true' : 'false');
+      card.classList.toggle('is-on', d.on);
+      if(d.name !== 'Auto Mode') card.querySelector('.relay-hint').textContent = d.on ? 'চালু আছে' : 'বন্ধ আছে';
+    });
+    const sd = localSensors[n.ip], box = sec.querySelector('.sensors');
+    if(!sd || !box) return;
+    const put = (k, v) => { box.querySelector('[data-s="' + k + '"]').textContent = v; };
+    put('m', sd.pir ? 'আছে' : 'নেই');
+    put('l', sd.light === null || sd.light === undefined ? '--' : Math.round(sd.light) + '%');
+    put('t', sd.temp === null || sd.temp === undefined ? '--' : Number(sd.temp).toFixed(1) + '°C');
+  });
+  $('setBtn').disabled = false;
+  $('loginForm').hidden = loggedIn;
+  $('loggedBox').hidden = !loggedIn;
+  $('who').textContent = loggedIn ? email : '';
+  if(!list.length && !scanning && !discovering && !loggedIn && !autoOpened && (!NATIVE || discFails >= 1)){
+    $('connBox').open = true;
+    autoOpened = true;
+  }
+}
+
+/* ---------- সুইচ চালানো: ঘরে থাকলে সরাসরি, নইলে সঙ্গে সঙ্গে ইন্টারনেট ---------- */
+async function toggle(node, dev, val, b){
+  b.setAttribute('aria-checked', val ? 'true' : 'false');
+  const key = node.id + '|' + dev;
+  hold[key] = {val: val, until: Date.now() + 4000};
+  const idx = NAMES.indexOf(dev);
+
+  if(pathMode !== 'cloud' && node.local && node.ip && idx >= 0){
+    try{
+      const path = idx < 4
+        ? '/set?i=' + idx + '&v=' + (val ? 1 : 0)
+        : '/setauto?v=' + (val ? 1 : 0);
+      await getText(node.ip, path, 650);
+      say('');
+      setTimeout(localLoop, 80);
+      return;
+    }catch(e){}
+  }
+  if(pathMode === 'local'){
+    delete hold[key];
+    say('ESP32-তে কমান্ড যায়নি। ঘরের Wi-Fi দেখুন।', true);
+    localLoop();
+    return;
+  }
+  if(!loggedIn || !node.cloudId){
+    delete hold[key];
+    say('এখন ডিভাইস পাওয়া যাচ্ছে না। ঘরের Wi-Fi বা লগইন ও ইন্টারনেট দেখুন।', true);
+    render();
+    return;
+  }
+  const payload = {};
+  payload[dev] = {Power: val};
+  try{
+    const r = await call('PUT', '/user/nodes/params', [{node_id: node.cloudId, payload: payload}]);
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok || j.status === 'failure'){
+      delete hold[key];
+      say('কমান্ড যায়নি: ' + (j.description || r.status), true);
+    }else{
+      say('');
+    }
+  }catch(e){
+    delete hold[key];
+    say('সংযোগ নেই: ' + e.message, true);
+  }
+  setTimeout(() => { lastCloud = 0; cloudLoop(); }, 700);
+  setTimeout(() => { lastCloud = 0; cloudLoop(); }, 2500);
+}
+
+/* ---------- দুটি আলাদা চক্র: ঘরের পথ ও ইন্টারনেটের পথ ---------- */
+function cloudKnowsIps(){
+  return cloudOk && !!cloudList && cloudList.length > 0 && cloudList.every(n => !!nodeIp(n));
+}
+function nativeDiscover(){
+  return new Promise(resolve => {
+    let done = false;
+    const fin = list => { if(!done){ done = true; resolve(list || []); } };
+    window.__disc = fin;
+    try{ Android.discover(); }catch(e){ fin([]); }
+    setTimeout(() => fin([]), 7000);
+  });
+}
+async function runDiscover(){
+  if(discovering) return 0;
+  discovering = true;
+  lastDisc = Date.now();
+  let n = 0;
+  try{
+    const list = await nativeDiscover();
+    list.forEach(x => { if(x && validIP(x.ip)){ addIp(x.ip, false); n++; } });
+  }finally{
+    discovering = false;
+  }
+  return n;
+}
+function maybeScan(){
+  if(NATIVE){
+    // অ্যাপ নিজেই নেটওয়ার্কে ডাক দিয়ে ESP32 চেনে (কয়েক সেকেন্ডে), ঠিকানা ধরে ধরে খোঁজা লাগে না
+    if(discovering || scanning || Date.now() - lastDisc < 5000) return;
+    runDiscover().then(n => {
+      discFails = n ? 0 : discFails + 1;
+      setTimeout(localLoop, 100);
+      if(!n && discFails >= 4 && !scanning && Date.now() - lastScan > 120000 && !cloudKnowsIps()){
+        runScan(false).then(() => setTimeout(localLoop, 200));   // শেষ ভরসা
+      }
+    });
+    return;
+  }
+  if(scanning) return;
+  const gap = cloudKnowsIps() ? 180000 : 60000;
+  if(Date.now() - lastScan < gap) return;
+  runScan(false).then(() => setTimeout(localLoop, 200));
+}
+async function localLoop(){
+  if(localBusy) return;
+  localBusy = true;
+  try{
+    localState = pathMode === 'cloud' ? {} : await probeAll();
+    if(pathMode !== 'cloud' && Object.keys(localState).length === 0) maybeScan();
+    render();
+  }finally{
+    localBusy = false;
+  }
+}
+async function cloudLoop(){
+  if(cloudBusy || pathMode === 'local') return;
+  cloudBusy = true;
+  try{
+    if(!loggedIn && Date.now() - lastLoginTry > 20000){
+      lastLoginTry = Date.now();
+      loggedIn = await tryAutoLogin();
+    }
+    if(loggedIn){
+      const covered = !!cloudList && cloudList.length > 0 && cloudList.every(n => {
+        const ip = nodeIp(n);
+        return ip && localState[ip];
+      });
+      if(!covered || Date.now() - lastCloud > 30000) await cloudRefresh();
+    }
+    render();
+  }finally{
+    cloudBusy = false;
+  }
+}
+
+/* ---------- সংযোগ পরীক্ষা ---------- */
+async function diagnose(){
+  const pre = $('diag');
+  pre.hidden = false;
+  pre.textContent = 'পরীক্ষা চলছে...';
+  const out = [];
+  out.push('অ্যাপের ধরন: ' + (NATIVE ? 'পূর্ণ অ্যাপ (স্বয়ংক্রিয় চেনা চালু)' : 'ব্রাউজার (স্বয়ংক্রিয় চেনা সীমিত)'));
+  if(NATIVE){ const nn = await runDiscover(); out.push('ডাক দিয়ে পাওয়া ESP32: ' + nn + ' টি'); }
+  const ips = Object.keys(ipCache);
+  out.push('জানা IP: ' + (ips.length ? ips.join(', ') : 'নেই'));
+  out.push('লগইন: ' + (loggedIn ? 'আছে' : 'নেই') + ' | ইন্টারনেট/ক্লাউড: ' + (cloudOk ? 'ঠিক আছে' : 'পাওয়া যায়নি'));
+  if(cloudList) cloudList.forEach(n => out.push('ক্লাউডে "' + n.name + '": ' + (nodeIp(n) || 'IP জানায়নি') + (n.online ? ' (অনলাইন)' : ' (অফলাইন)')));
+  for(const ip of ips){
+    const t0 = performance.now();
+    let res = 'সফল';
+    try{ await getText(ip, '/state', 1500); }
+    catch(e){ res = 'ব্যর্থ (' + ((e && e.name === 'AbortError') ? 'সাড়া নেই' : (e && e.message)) + ')'; }
+    const ms = Math.round(performance.now() - t0);
+    let extra = '';
+    if(res !== 'সফল'){
+      const r = await reach(ip, 800);
+      extra = r === 2 ? ' | ডিভাইস পৌঁছানো যায়, কিন্তু উত্তর পড়তে দিচ্ছে না' : (r === 1 ? ' | ডিভাইস সাড়া দিয়েছে কিন্তু বার্তা বুঝতে পারেনি' : ' | ডিভাইসে পৌঁছানো যায়নি');
+    }
+    out.push('সরাসরি ' + ip + ': ' + res + ' (' + ms + ' ms)' + extra);
+  }
+  out.push('দেখা নেটওয়ার্ক (ম্যানুয়াল): ' + (manualPrefixes.length ? manualPrefixes.join(', ') : 'নেই'));
+  if(scanInfo) out.push(scanInfo);
+  const fastEnv = await envFast();
+  out.push('অজানা ঠিকানায় সংযোগ: ' + (fastEnv ? 'সঙ্গে সঙ্গে ব্যর্থ হয় (দ্রুত নেটওয়ার্ক)' : 'সাড়া না এলে অপেক্ষা করে (সাধারণ)'));
+  const t1 = performance.now();
+  let blocked = false;
+  try{
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 600);
+    try{ await fetch('http://192.168.254.253/', {mode: 'no-cors', signal: ctl.signal}); }
+    finally{ clearTimeout(t); }
+  }catch(e){
+    blocked = (e && e.name !== 'AbortError') && (performance.now() - t1 < 40);
+  }
+  out.push(blocked
+    ? 'ঘরের নেটওয়ার্ক: অ্যাপ/ব্রাউজার বাধা দিচ্ছে (অথবা ফোনে Wi-Fi/হটস্পট নেই)'
+    : 'ঘরের নেটওয়ার্ক: বাধা নেই');
+  pre.textContent = out.join('\n');
+}
+
+/* ---------- সেটিংস (ESP32-এর নিজস্ব পেজ) ---------- */
+function showSettings(ip){
+  $('settingsExtras').hidden = true; $('devBtn').hidden = true;
+  $('chooser').hidden = true;
+  $('sframe').hidden = false;
+  $('sname').textContent = 'সেটিংস (' + ip + ')';
+  $('sframe').src = 'http://' + ip + '/';
+  $('setview').hidden = false;
+}
+function openSettings(){
+  $('sframe').hidden = true; $('chooser').hidden = true;
+  $('settingsExtras').hidden = false; $('devBtn').hidden = false;
+  $('sname').textContent = 'সেটিংস';
+  $('connBox').open = true; $('setview').hidden = false;
+}
+function openDevicePage(){
+  const ips = Object.keys(localState);
+  const ch = $('chooser');
+  ch.innerHTML = '';
+  $('settingsExtras').hidden = true; $('devBtn').hidden = true;
+  if(ips.length === 1){ showSettings(ips[0]); return; }
+  if(ips.length > 1){
+    $('sframe').hidden = true;
+    $('sname').textContent = 'কোন ডিভাইসের সেটিংস?';
+    const note = document.createElement('p');
+    note.className = 'mute';
+    note.textContent = 'ডিভাইসের সেটিংস খুলতে একটি ESP32 নির্বাচন করুন।';
+    ch.appendChild(note);
+    ips.forEach(ip => {
+      const b = document.createElement('button');
+      b.className = 'second';
+      b.type = 'button';
+      b.textContent = nameForIp(ip);
+      b.addEventListener('click', () => showSettings(ip));
+      ch.appendChild(b);
+    });
+    ch.hidden = false;
+    return;
+  }
+  $('sframe').src = 'about:blank';
+  $('sframe').hidden = true;
+  $('sname').textContent = 'সেটিংস';
+  const note = document.createElement('p');
+  note.className = 'mute';
+  note.textContent = 'ESP32-এর নিজস্ব সেটিংস দেখতে ঘরের Wi-Fi-তে সংযুক্ত হয়ে ডিভাইস খুঁজুন। আপাতত নিচের সংযোগ ও লগইন সেটিংস ব্যবহার করতে পারবেন।';
+  ch.appendChild(note);
+  ch.hidden = false;
+  if(!ips.length) { openSettings(); say('এই Wi-Fi-তে কোনো ডিভাইস পাওয়া যায়নি', true); }
+}
+function closeSettings(){
+  if($('settingsExtras').hidden){ $('sframe').src = 'about:blank'; openSettings(); return; }
+  $('sframe').src = 'about:blank';
+  $('setview').hidden = true;
+  localLoop();
+}
+
+/* ---------- বোতামের কাজ ---------- */
+async function login(){
+  const em = $('email').value.trim();
+  const pw = $('pw').value;
+  if(!em || !pw){ say('ইমেইল ও পাসওয়ার্ড লিখুন', true); return; }
+  say('লগইন হচ্ছে...');
+  try{
+    const res = await doLogin(em, pw);
+    if(!res.ok){ say('লগইন হয়নি: ' + res.msg, true); return; }
+    store('senap_email', em);
+    store('senap_refresh', refresh);
+    if($('remember').checked) store('senap_pw', pw); else drop('senap_pw');
+    $('pw').value = '';
+    loggedIn = true;
+    lastCloud = 0;
+    say('');
+    $('warn').hidden = canStore();
+    cloudLoop();
+  }catch(e){
+    say('সংযোগ হয়নি: ' + e.message, true);
+  }
+}
+function logout(){
+  token = ''; refresh = ''; loggedIn = false; cloudList = null; cloudOk = false;
+  drop('senap_refresh'); drop('senap_pw');
+  say('');
+  render();
+}
+function saveManualIp(){
+  const v = $('ip').value.trim();
+  if(validIP(v)){
+    addIp(v, true);
+    say('IP সেভ হয়েছে');
+    localLoop();
+    return;
+  }
+  if(validPrefix(v)){
+    if(manualPrefixes.indexOf(v) < 0) manualPrefixes.unshift(v);
+    store('senap_prefixes', JSON.stringify(manualPrefixes.slice(0, 5)));
+    say('নেটওয়ার্ক ' + v + '.x সেভ হয়েছে, খোঁজা হচ্ছে...');
+    runScan(false).then(() => setTimeout(localLoop, 200));
+    return;
+  }
+  say('পুরো IP (192.168.1.50) বা নেটওয়ার্কের প্রথম তিন অংশ (192.168.1) লিখুন', true);
+}
+function rescan(wide){
+  if(scanning || discovering) return;
+  say('');
+  if(NATIVE && !wide){
+    runDiscover().then(n => { say(n ? '' : 'ESP32 মেলেনি। ESP32 চালু ও একই Wi-Fi-তে আছে কিনা দেখুন।', !n); setTimeout(localLoop, 100); });
+    return;
+  }
+  runScan(!!wide).then(() => setTimeout(localLoop, 200));
+}
+
+let refreshing = false;
+async function doRefresh(){
+  if(refreshing) return;
+  refreshing = true; $('refBtn').classList.add('spin'); say('রিফ্রেশ হচ্ছে...');
+  try{
+    if(NATIVE) await runDiscover(); else await runScan(false);
+    lastCloud = 0;
+    await localLoop(); await cloudLoop();
+    lastSig = ''; render(); say('রিফ্রেশ হয়েছে');
+  }catch(e){ say('রিফ্রেশ হয়নি, আবার চেষ্টা করুন', true); }
+  refreshing = false; $('refBtn').classList.remove('spin');
+}
+let pullY = null;
+addEventListener('touchstart', e => { pullY = (scrollY <= 0 && $('setview').hidden && $('dlg').hidden) ? e.touches[0].clientY : null; }, {passive: true});
+addEventListener('touchend', e => { if(pullY !== null && e.changedTouches[0].clientY - pullY > 110) doRefresh(); pullY = null; }, {passive: true});
+function paintSeg(){
+  [...$('seg').querySelectorAll('button')].forEach((b, i) => {
+    const on = b.dataset.v === pathMode;
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    if(on) $('seg').firstElementChild.style.transform = 'translateX(' + i * 100 + '%)';
+  });
+}
+$('refBtn').addEventListener('click', doRefresh);
+$('devBtn').addEventListener('click', openDevicePage);
+$('ip').addEventListener('keydown', e => { if(e.key === 'Enter') saveManualIp(); });
+$('seg').addEventListener('click', e => {
+  const v = e.target.dataset.v;
+  if(!v) return;
+  $('pm').value = v; $('pm').dispatchEvent(new Event('change')); paintSeg();
+});
+
+window.senapBack = function(){
+  if(!$('dlg').hidden){ closeDlg(); return true; }
+  if(!$('setview').hidden){ closeSettings(); return true; }
+  return false;
+};
+$('dlgOk').addEventListener('click', () => saveRename(false));
+$('dlgReset').addEventListener('click', () => saveRename(true));
+$('dlgCancel').addEventListener('click', closeDlg);
+$('loginBtn').addEventListener('click', login);
+$('outBtn').addEventListener('click', logout);
+$('ipBtn').addEventListener('click', saveManualIp);
+$('setBtn').addEventListener('click', openSettings);
+$('sback').addEventListener('click', closeSettings);
+$('pw').addEventListener('keydown', e => { if(e.key === 'Enter') login(); });
+$('pm').addEventListener('change', () => {
+  pathMode = $('pm').value;
+  store('senap_mode', pathMode);
+  localLoop();
+  cloudLoop();
+});
+
+window.addEventListener('load', () => {
+  loadAll();
+  $('settingsExtras').appendChild($('connBox'));
+  $('settingsExtras').appendChild($('warn'));
+  email = read('senap_email');
+  if(email) $('email').value = email;
+  $('pm').value = pathMode;
+  paintSeg();
+  document.body.appendChild($('msg'));
+  $('warn').hidden = canStore();
+  localLoop();
+  cloudLoop();
+  setInterval(() => { if(!document.hidden) localLoop(); }, 900);
+  setInterval(() => { if(!document.hidden) cloudLoop(); }, 5000);
+});
+</script>
+</body>
+</html>
