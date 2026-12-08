@@ -44,10 +44,7 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setAllowFileAccessFromFileURLs(true);
         s.setAllowUniversalAccessFromFileURLs(true);
-        s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
-        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
-web.clearCache(true);
-
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW)
         
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
