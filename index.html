@@ -63,6 +63,12 @@ body{overscroll-behavior-y:contain}
 .help{display:block;margin-top:6px;font-size:10px;color:var(--muted)}#connBox hr{border:0;border-top:1px solid var(--line);margin:16px 0 4px}
 .devbtn{flex:none;margin:0 14px 24px;padding:14px;border:1px solid #dce4f0;border-radius:14px;background:#fff;color:#354966;font-weight:800;font-size:12px}
 #connBox p.mute{font-size:11px;line-height:1.6;margin:8px 0}
+.relay-card{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#dlg .box{max-height:88vh;overflow:auto}#dlg label{display:block;margin:12px 0 5px;font-size:11px;font-weight:700;color:#52647c}
+#dlg select,#dlg input[type=number]{width:100%}.rrow{display:flex;gap:7px;align-items:center}.rrow span{font-size:12px;color:#52647c}.rrow #rir{flex:1}.rrow input{flex:1;min-width:0}.rrow select{flex:2}
+.rrow button{border:0;border-radius:11px;background:#17315f;color:#fff;font-weight:800;font-size:12px;padding:10px 14px}
+#dlg input[type=number]{padding:12px;border:1px solid #dce4f0;border-radius:13px;background:#f8faff;font-size:14px;box-sizing:border-box}
+#dlg input[type=number]{padding:12px;border:1px solid #dce4f0;border-radius:13px;background:#f8faff;font-size:14px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -71,7 +77,7 @@ body{overscroll-behavior-y:contain}
     <div class="brand"><div class="brandmark">S</div><div><h1>SENAP BD</h1><small>SMART HOME</small></div></div>
     <div class="nodebtns"><button id="refBtn" class="gear" type="button" aria-label="রিফ্রেশ"><span>↻</span></button><button id="setBtn" class="gear" type="button">⚙ সেটিংস</button></div>
   </div>
-  <p id="stat" hidden>ESP32 খোঁজা হচ্ছে...</p>
+  <p id="stat" hidden>ডিভাইস খোঁজা হচ্ছে...</p>
   <p id="msg" role="status"></p>
 
   <section id="appBox"><div id="nodes"></div></section>
@@ -91,7 +97,6 @@ body{overscroll-behavior-y:contain}
     <small class="help">ডিভাইস নিজে থেকে না পাওয়া গেলে IP লিখুন।</small>
     <hr>
     <div id="loginForm">
-      <p class="mute">ঘরের Wi-Fi-তে থাকলে লগইন ছাড়াই চলবে। ঘরের বাইরে থেকে চালাতে RainMaker অ্যাপের ইমেইল ও পাসওয়ার্ড দিয়ে একবার লগইন করুন।</p>
       <label for="email">ইমেইল</label>
       <input id="email" type="email" autocomplete="username" inputmode="email">
       <label for="pw">পাসওয়ার্ড</label>
@@ -106,14 +111,26 @@ body{overscroll-behavior-y:contain}
 
   </details>
 
-  <p id="warn" class="bad" hidden>সতর্কতা: এই ফোনে লগইন ও IP মনে রাখা যাচ্ছে না। অ্যাপ প্রতিবার নিজে থেকে ESP32 খুঁজে নেবে, তবে লগইন আবার দিতে হতে পারে।</p>
+  <p id="warn" class="bad" hidden>সতর্কতা: এই ফোনে লগইন ও IP মনে রাখা যাচ্ছে না। অ্যাপ প্রতিবার নিজে থেকে ডিভাইস খুঁজে নেবে, তবে লগইন আবার দিতে হতে পারে।</p>
 </main>
 
 <div id="dlg" hidden>
   <div class="box">
-    <h2>নাম বদলান</h2>
+    <h2>রিলের সেটিংস</h2>
     <label for="dlgIn" id="dlgOld"></label>
     <input id="dlgIn" type="text" maxlength="30">
+    <div id="rsec" hidden>
+      <label>IR রিমোটের বোতাম</label>
+      <div class="rrow"><span id="rir">--</span><button id="rLearn" type="button">শেখান</button><button id="rUn" type="button">মুছুন</button></div>
+      <label>অটোমেশন</label>
+      <select id="rm"><option value="0">নেই</option><option value="1">মোশন পেলে</option><option value="2">আলো অনুযায়ী</option><option value="4">তাপমাত্রা অনুযায়ী</option><option value="3">মোশন + আলো</option></select>
+      <div id="rbox">
+        <label>শর্ত মিললে রিলে</label><select id="ra"><option value="0">চালু হবে</option><option value="1">বন্ধ হবে</option></select>
+        <div id="rlt"><label id="rcl">শর্ত ও সীমা</label><div class="rrow"><select id="rc"></select><input id="rp" type="number" min="0" max="100"><span id="ru">%</span></div></div>
+        <label>কতক্ষণ পর ফেরত যাবে (সেকেন্ড, ০ = ফেরত না)</label><input id="rs" type="number" min="0" max="65535">
+      </div>
+      <small class="help">অটোমেশন কাজ করতে ডিভাইসের অটো মোড চালু থাকতে হবে।</small>
+    </div>
     <div class="btns">
       <button id="dlgOk" class="primary" type="button" style="margin-top:0">সেভ</button>
       <button id="dlgReset" class="second" type="button" style="margin-top:0">আগের নাম</button>
@@ -128,9 +145,9 @@ body{overscroll-behavior-y:contain}
     <b id="sname">সেটিংস</b>
   </div>
   <div id="settingsExtras"></div>
-  <button id="devBtn" class="devbtn" type="button">ডিভাইসের নিজস্ব সেটিংস পেজ ›</button>
+  <button id="devBtn" class="devbtn" type="button">উন্নত সেটিংস (সেন্সর ও পিন) ›</button>
   <div id="chooser" hidden></div>
-  <iframe id="sframe" title="ESP32 সেটিংস" hidden></iframe>
+  <iframe id="sframe" title="ডিভাইস সেটিংস" hidden></iframe>
 </div>
 
 <script>
@@ -231,7 +248,7 @@ function setStat(text, ok){
 }
 function nodeIp(n){ return n.ip || (cloudCache[n.id] && cloudCache[n.id].ip) || ''; }
 
-/* ---------- ঘরের Wi-Fi-তে ESP32 (সরাসরি) ---------- */
+/* ---------- ঘরের Wi-Fi-তে ডিভাইস (সরাসরি) ---------- */
 async function getText(ip, path, ms){
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms);
@@ -378,7 +395,7 @@ async function runScan(wide){
         }
       }
     }
-    scanInfo = foundAny ? '' : 'খোঁজা শেষ, ESP32 মেলেনি। দেখা নেটওয়ার্ক: ' + tried.slice(0, 12).join(', ') + (tried.length > 12 ? ' ...' : '');
+    scanInfo = foundAny ? '' : 'খোঁজা শেষ, ডিভাইস মেলেনি। দেখা নেটওয়ার্ক: ' + tried.slice(0, 12).join(', ') + (tried.length > 12 ? ' ...' : '');
   }finally{
     scanning = false;
     scanCur = '';
@@ -545,16 +562,66 @@ function labelOf(n, devName){
   for(let i = 0; i < ks.length; i++){ if(labels[ks[i]]) return labels[ks[i]]; }
   return devName;
 }
-function openRename(n, devName){
+let dlgRule = null;
+function ruleUi(){
+  const m = $('rm').value;
+  $('rbox').hidden = m === '0';
+  $('rlt').hidden = !(m === '2' || m === '3' || m === '4');
+  const t = m === '4';
+  $('ru').textContent = t ? '°C' : '%';
+  $('rcl').textContent = t ? 'তাপমাত্রার শর্ত ও সীমা' : 'আলোর শর্ত ও সীমা';
+  const c = $('rc').value || '0';
+  $('rc').innerHTML = '<option value="0">' + (t ? 'তাপমাত্রা কম হলে' : 'আলো কম হলে') + '</option><option value="1">' + (t ? 'তাপমাত্রা বেশি হলে' : 'আলো বেশি হলে') + '</option>';
+  $('rc').value = c;
+}
+function fillRule(R){
+  $('rir').textContent = R.ir ? 'শেখানো আছে' : 'শেখানো নেই';
+  $('rm').value = R.m; $('ra').value = R.a; $('rp').value = R.p; $('rs').value = R.s;
+  ruleUi(); $('rc').value = R.c;
+}
+async function openRename(n, devName){
   dlgKey = JSON.stringify({id: n.id, ip: n.ip || '', dev: devName});
   $('dlgOld').textContent = 'আগের নাম: ' + devName;
   $('dlgIn').value = labelOf(n, devName) === devName ? '' : labelOf(n, devName);
+  const idx = NAMES.indexOf(devName);
+  dlgRule = null; $('rsec').hidden = true;
   $('dlg').hidden = false;
-  try{ $('dlgIn').focus(); }catch(e){}
+  if(n.local && n.ip && idx >= 0 && idx < 4){
+    try{
+      const D = JSON.parse(await getText(n.ip, '/data', 2000));
+      dlgRule = {ip: n.ip, i: idx};
+      fillRule(D.rules[idx]); $('rsec').hidden = false;
+    }catch(e){ say('ডিভাইসের অটোমেশন এখন খোলা যাচ্ছে না', true); }
+  }
 }
-function closeDlg(){ $('dlg').hidden = true; dlgKey = ''; }
-function saveRename(reset){
+async function learnIr(){
+  if(!dlgRule) return;
+  const r = dlgRule; $('rir').textContent = 'রিমোটের বোতাম চাপুন (২০ সেকেন্ড)...';
+  try{
+    await getText(r.ip, '/learn?i=' + r.i, 2000);
+    for(let k = 0; k < 22 && dlgRule === r; k++){
+      await new Promise(f => setTimeout(f, 1000));
+      const D = JSON.parse(await getText(r.ip, '/data', 2000));
+      if(D.learn === -1){ if(dlgRule === r) $('rir').textContent = D.rules[r.i].ir ? 'শেখানো আছে' : 'শেখানো নেই'; return; }
+    }
+    if(dlgRule === r) $('rir').textContent = 'শেখা হয়নি, আবার চেষ্টা করুন';
+  }catch(e){ if(dlgRule === r) $('rir').textContent = 'ডিভাইসের সাথে যোগ হয়নি'; }
+}
+async function unlearnIr(){
+  if(!dlgRule) return;
+  try{ const D = JSON.parse(await getText(dlgRule.ip, '/unlearn?i=' + dlgRule.i, 2000)); $('rir').textContent = D.rules[dlgRule.i].ir ? 'শেখানো আছে' : 'শেখানো নেই'; }catch(e){ say('মোছা যায়নি', true); }
+}
+async function saveRule(){
+  if(!dlgRule || $('rsec').hidden) return true;
+  const q = '/rule?i=' + dlgRule.i + '&m=' + $('rm').value + '&a=' + $('ra').value + '&c=' + $('rc').value +
+            '&p=' + (parseInt($('rp').value, 10) || 0) + '&s=' + (parseInt($('rs').value, 10) || 0);
+  try{ await getText(dlgRule.ip, q, 2500); return true; }
+  catch(e){ say('অটোমেশন সেভ হয়নি। ডিভাইস কাছে আছে কিনা দেখুন।', true); return false; }
+}
+function closeDlg(){ $('dlg').hidden = true; dlgKey = ''; dlgRule = null; }
+async function saveRename(reset){
   if(!dlgKey) return;
+  if(!reset && !(await saveRule())) return;
   const o = JSON.parse(dlgKey);
   const val = reset ? '' : $('dlgIn').value.trim();
   const ks = [o.id + '|' + o.dev];
@@ -578,7 +645,7 @@ function drawNodes(list){
   const box = $('nodes'); box.innerHTML = '';
   if(!list.length){
     const p=document.createElement('p'); p.className='mute';
-    p.textContent='কোনো ডিভাইস পাওয়া যায়নি। ফোনটি ESP32-র Wi-Fi-তে যুক্ত রাখুন অথবা উপরের ↻ বোতাম চাপুন।';
+    p.textContent='কোনো ডিভাইস পাওয়া যায়নি। ফোনটি ডিভাইসের Wi-Fi-তে যুক্ত রাখুন অথবা উপরের ↻ বোতাম চাপুন।';
     box.appendChild(p); return;
   }
   list.forEach(n=>{
@@ -610,13 +677,16 @@ function drawNodes(list){
       });
       top.appendChild(sw); card.appendChild(top);
       if(d.name!=='Auto Mode'){
-        let timer=null;
-        const start=e=>{if(e.type==='contextmenu')e.preventDefault();clearTimeout(timer);timer=setTimeout(()=>openRename(n,d.name),3600);};
+        let timer=null, sx=0, sy=0;
         const end=()=>clearTimeout(timer);
-        nm.addEventListener('pointerdown',start); nm.addEventListener('pointerup',end);
-        nm.addEventListener('pointerleave',end); nm.addEventListener('pointercancel',end);
-        nm.addEventListener('contextmenu',e=>e.preventDefault());
-        nm.title='নাম পরিবর্তন করতে ৩–৪ সেকেন্ড চেপে ধরুন';
+        card.addEventListener('pointerdown',e=>{
+          if(e.target.closest('.sw')) return;
+          sx=e.clientX; sy=e.clientY; clearTimeout(timer);
+          timer=setTimeout(()=>{ if(navigator.vibrate) navigator.vibrate(30); openRename(n,d.name); },2200);
+        });
+        card.addEventListener('pointermove',e=>{ if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>12) end(); });
+        ['pointerup','pointerleave','pointercancel'].forEach(t=>card.addEventListener(t,end));
+        card.addEventListener('contextmenu',e=>e.preventDefault());
       }
       grid.appendChild(card);
     });
@@ -688,7 +758,7 @@ async function toggle(node, dev, val, b){
   }
   if(pathMode === 'local'){
     delete hold[key];
-    say('ESP32-তে কমান্ড যায়নি। ঘরের Wi-Fi দেখুন।', true);
+    say('ডিভাইসে কমান্ড যায়নি। ঘরের Wi-Fi দেখুন।', true);
     localLoop();
     return;
   }
@@ -745,7 +815,7 @@ async function runDiscover(){
 }
 function maybeScan(){
   if(NATIVE){
-    // অ্যাপ নিজেই নেটওয়ার্কে ডাক দিয়ে ESP32 চেনে (কয়েক সেকেন্ডে), ঠিকানা ধরে ধরে খোঁজা লাগে না
+    // অ্যাপ নিজেই নেটওয়ার্কে ডাক দিয়ে ডিভাইস চেনে (কয়েক সেকেন্ডে), ঠিকানা ধরে ধরে খোঁজা লাগে না
     if(discovering || scanning || Date.now() - lastDisc < 5000) return;
     runDiscover().then(n => {
       discFails = n ? 0 : discFails + 1;
@@ -800,11 +870,11 @@ async function diagnose(){
   pre.textContent = 'পরীক্ষা চলছে...';
   const out = [];
   out.push('অ্যাপের ধরন: ' + (NATIVE ? 'পূর্ণ অ্যাপ (স্বয়ংক্রিয় চেনা চালু)' : 'ব্রাউজার (স্বয়ংক্রিয় চেনা সীমিত)'));
-  if(NATIVE){ const nn = await runDiscover(); out.push('ডাক দিয়ে পাওয়া ESP32: ' + nn + ' টি'); }
+  if(NATIVE){ const nn = await runDiscover(); out.push('ডাক দিয়ে পাওয়া ডিভাইস: ' + nn + ' টি'); }
   const ips = Object.keys(ipCache);
   out.push('জানা IP: ' + (ips.length ? ips.join(', ') : 'নেই'));
-  out.push('লগইন: ' + (loggedIn ? 'আছে' : 'নেই') + ' | ইন্টারনেট/ক্লাউড: ' + (cloudOk ? 'ঠিক আছে' : 'পাওয়া যায়নি'));
-  if(cloudList) cloudList.forEach(n => out.push('ক্লাউডে "' + n.name + '": ' + (nodeIp(n) || 'IP জানায়নি') + (n.online ? ' (অনলাইন)' : ' (অফলাইন)')));
+  out.push('লগইন: ' + (loggedIn ? 'আছে' : 'নেই') + ' | ইন্টারনেট: ' + (cloudOk ? 'ঠিক আছে' : 'পাওয়া যায়নি'));
+  if(cloudList) cloudList.forEach(n => out.push('অনলাইনে "' + n.name + '": ' + (nodeIp(n) || 'IP জানায়নি') + (n.online ? ' (অনলাইন)' : ' (অফলাইন)')));
   for(const ip of ips){
     const t0 = performance.now();
     let res = 'সফল';
@@ -838,7 +908,7 @@ async function diagnose(){
   pre.textContent = out.join('\n');
 }
 
-/* ---------- সেটিংস (ESP32-এর নিজস্ব পেজ) ---------- */
+/* ---------- সেটিংস (ডিভাইসের নিজস্ব পেজ) ---------- */
 function showSettings(ip){
   $('settingsExtras').hidden = true; $('devBtn').hidden = true;
   $('chooser').hidden = true;
@@ -864,7 +934,7 @@ function openDevicePage(){
     $('sname').textContent = 'কোন ডিভাইসের সেটিংস?';
     const note = document.createElement('p');
     note.className = 'mute';
-    note.textContent = 'ডিভাইসের সেটিংস খুলতে একটি ESP32 নির্বাচন করুন।';
+    note.textContent = 'ডিভাইসের সেটিংস খুলতে একটি ডিভাইস নির্বাচন করুন।';
     ch.appendChild(note);
     ips.forEach(ip => {
       const b = document.createElement('button');
@@ -882,7 +952,7 @@ function openDevicePage(){
   $('sname').textContent = 'সেটিংস';
   const note = document.createElement('p');
   note.className = 'mute';
-  note.textContent = 'ESP32-এর নিজস্ব সেটিংস দেখতে ঘরের Wi-Fi-তে সংযুক্ত হয়ে ডিভাইস খুঁজুন। আপাতত নিচের সংযোগ ও লগইন সেটিংস ব্যবহার করতে পারবেন।';
+  note.textContent = 'ডিভাইসের উন্নত সেটিংস দেখতে ঘরের Wi-Fi-তে সংযুক্ত হয়ে ডিভাইস খুঁজুন। আপাতত নিচের সংযোগ ও লগইন সেটিংস ব্যবহার করতে পারবেন।';
   ch.appendChild(note);
   ch.hidden = false;
   if(!ips.length) { openSettings(); say('এই Wi-Fi-তে কোনো ডিভাইস পাওয়া যায়নি', true); }
@@ -943,7 +1013,7 @@ function rescan(wide){
   if(scanning || discovering) return;
   say('');
   if(NATIVE && !wide){
-    runDiscover().then(n => { say(n ? '' : 'ESP32 মেলেনি। ESP32 চালু ও একই Wi-Fi-তে আছে কিনা দেখুন।', !n); setTimeout(localLoop, 100); });
+    runDiscover().then(n => { say(n ? '' : 'ডিভাইস মেলেনি। ডিভাইস চালু ও একই Wi-Fi-তে আছে কিনা দেখুন।', !n); setTimeout(localLoop, 100); });
     return;
   }
   runScan(!!wide).then(() => setTimeout(localLoop, 200));
@@ -972,6 +1042,7 @@ function paintSeg(){
   });
 }
 $('refBtn').addEventListener('click', doRefresh);
+$('rm').addEventListener('change', ruleUi); $('rLearn').addEventListener('click', learnIr); $('rUn').addEventListener('click', unlearnIr);
 $('devBtn').addEventListener('click', openDevicePage);
 $('ip').addEventListener('keydown', e => { if(e.key === 'Enter') saveManualIp(); });
 $('seg').addEventListener('click', e => {
