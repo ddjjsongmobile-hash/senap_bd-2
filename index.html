@@ -69,13 +69,19 @@ body{overscroll-behavior-y:contain}
 .rrow button{border:0;border-radius:11px;background:#17315f;color:#fff;font-weight:800;font-size:12px;padding:10px 14px}
 #dlg input[type=number]{padding:12px;border:1px solid #dce4f0;border-radius:13px;background:#f8faff;font-size:14px;box-sizing:border-box}
 #dlg input[type=number]{padding:12px;border:1px solid #dce4f0;border-radius:13px;background:#f8faff;font-size:14px;box-sizing:border-box}
+#pinDlg{position:fixed;inset:0;background:rgba(11,24,43,.52);backdrop-filter:blur(5px);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}#pinDlg[hidden]{display:none}
+#pinDlg .box{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:340px}#pinDlg h2{font-size:15px;margin:0 0 12px}#pinDlg input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #dce4f0;border-radius:13px;font-size:18px;text-align:center;letter-spacing:6px}
+#pinDlg .btns{display:flex;gap:8px;margin-top:12px}#pinDlg .btns button{flex:1}.sensors[hidden]{display:none}
+#setBtn[hidden],#instOff[hidden]{display:none}
+.card2{margin:0 14px 14px;padding:16px;background:#fff;border:1px solid #dce4f0;border-radius:18px;font-size:12px}.card2 b{font-size:12px}
+.srow{display:flex;gap:8px;align-items:center;margin-top:8px}.srow span{flex:1;font-size:12px;font-weight:700}.srow select{flex:1.3;padding:9px;border:1px solid #dce4f0;border-radius:11px;background:#f8faff}
 </style>
 </head>
 <body>
 <main>
   <div class="top">
     <div class="brand"><div class="brandmark">S</div><div><h1>SENAP BD</h1><small>SMART HOME</small></div></div>
-    <div class="nodebtns"><button id="refBtn" class="gear" type="button" aria-label="রিফ্রেশ"><span>↻</span></button><button id="setBtn" class="gear" type="button">⚙ সেটিংস</button></div>
+    <div class="nodebtns"><button id="refBtn" class="gear" type="button" aria-label="রিফ্রেশ"><span>↻</span></button><button id="setBtn" hidden class="gear" type="button">⚙ সেটিংস</button></div>
   </div>
   <p id="stat" hidden>ডিভাইস খোঁজা হচ্ছে...</p>
   <p id="msg" role="status"></p>
@@ -114,6 +120,12 @@ body{overscroll-behavior-y:contain}
   <p id="warn" class="bad" hidden>সতর্কতা: এই ফোনে লগইন ও IP মনে রাখা যাচ্ছে না। অ্যাপ প্রতিবার নিজে থেকে ডিভাইস খুঁজে নেবে, তবে লগইন আবার দিতে হতে পারে।</p>
 </main>
 
+<div id="pinDlg" hidden>
+  <div class="box"><h2 id="pinTitle">ইনস্টলার পিন</h2>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="12">
+    <div class="btns"><button id="pinOk" class="primary" type="button" style="margin-top:0">ঠিক আছে</button><button id="pinCancel" class="second" type="button" style="margin-top:0">বাদ</button></div>
+  </div>
+</div>
 <div id="dlg" hidden>
   <div class="box">
     <h2>রিলের সেটিংস</h2>
@@ -129,6 +141,9 @@ body{overscroll-behavior-y:contain}
         <div id="rlt"><label id="rcl">শর্ত ও সীমা</label><div class="rrow"><select id="rc"></select><input id="rp" type="number" min="0" max="100"><span id="ru">%</span></div></div>
         <label>কতক্ষণ পর ফেরত যাবে (সেকেন্ড, ০ = ফেরত না)</label><input id="rs" type="number" min="0" max="65535">
       </div>
+      <label>টাইমার (একবারের জন্য)</label>
+      <div class="rrow"><input id="tmM" type="number" min="1" max="1440" placeholder="মিনিট"><select id="tmV"><option value="1">পর চালু হবে</option><option value="0">পর বন্ধ হবে</option></select></div>
+      <div class="rrow" style="margin-top:7px"><span id="tmS">কোনো টাইমার নেই</span><button id="tmGo" type="button">শুরু</button><button id="tmNo" type="button">বাতিল</button></div>
       <small class="help">অটোমেশন কাজ করতে ডিভাইসের অটো মোড চালু থাকতে হবে।</small>
     </div>
     <div class="btns">
@@ -145,6 +160,14 @@ body{overscroll-behavior-y:contain}
     <b id="sname">সেটিংস</b>
   </div>
   <div id="settingsExtras"></div>
+  <div id="instBox" class="card2">
+    <b>নিরাপত্তা কী (সব বোর্ডের জন্য)</b>
+    <div class="iprow"><input id="keyIn" type="text" placeholder="কমপক্ষে ৪ অক্ষর"><button id="keyBtn" type="button">সেট</button></div>
+    <small class="help">কী সেট করলে কী ছাড়া কেউ বোর্ড চালাতে পারবে না। কাস্টমারের ফোনেও একই কী এখান থেকে দিতে হবে।</small>
+    <b style="display:block;margin-top:14px">কোন বোর্ড কার সেন্সর ব্যবহার করবে</b>
+    <div id="srcList"></div>
+  </div>
+  <button id="instOff" class="devbtn" type="button" hidden>ইনস্টলার মোড বন্ধ করুন</button>
   <button id="devBtn" class="devbtn" type="button">উন্নত সেটিংস (সেন্সর ও পিন) ›</button>
   <div id="chooser" hidden></div>
   <iframe id="sframe" title="ডিভাইস সেটিংস" hidden></iframe>
@@ -253,7 +276,9 @@ async function getText(ip, path, ms){
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms);
   try{
-    const r = await fetch('http://' + ip + path, {signal: ctl.signal});
+    const kk = read('senap_key') || '';
+    const full = path + (kk ? (path.indexOf('?') < 0 ? '?' : '&') + 'k=' + encodeURIComponent(kk) : '');
+    const r = await fetch('http://' + ip + full, {signal: ctl.signal});
     if(!r.ok) throw new Error('http ' + r.status);
     return await r.text();
   }finally{
@@ -500,12 +525,17 @@ function localNode(cloudId, name, ip, s){
     devices: NAMES.map((n, i) => ({name: n, on: s[i] === 1}))
   };
 }
+function boardName(ip, fb){
+  const d = localSensors[ip], b = (d && d.bn) ? d.bn : fb;
+  const same = Object.keys(localState).filter(x => x !== ip && ((localSensors[x] && localSensors[x].bn) || fb) === b).length;
+  return same ? b + ' (' + ip + ')' : b;
+}
 function nameForIp(ip){
   const ids = Object.keys(cloudCache);
   for(let k = 0; k < ids.length; k++){
-    if(cloudCache[ids[k]].ip === ip) return cloudCache[ids[k]].name;
+    if(cloudCache[ids[k]].ip === ip) return boardName(ip, cloudCache[ids[k]].name);
   }
-  return Object.keys(localState).length > 1 ? 'SENAP BD (' + ip + ')' : 'SENAP BD';
+  return boardName(ip, 'SENAP BD');
 }
 function buildList(){
   const list = [];
@@ -517,7 +547,7 @@ function buildList(){
       const ip = nodeIp(n);
       if(ip && localState[ip] && pathMode !== 'cloud'){
         used[ip] = true;
-        list.push(localNode(n.id, n.name, ip, localState[ip]));
+        list.push(localNode(n.id, boardName(ip, n.name), ip, localState[ip]));
       }else{
         list.push({id: n.id, cloudId: n.id, name: n.name, ip: ip,
           online: cloudOk && n.online, devices: cloudOk ? n.devices.map(d => ({name: d.name, on: d.on})) : []});
@@ -574,6 +604,14 @@ function ruleUi(){
   $('rc').innerHTML = '<option value="0">' + (t ? 'তাপমাত্রা কম হলে' : 'আলো কম হলে') + '</option><option value="1">' + (t ? 'তাপমাত্রা বেশি হলে' : 'আলো বেশি হলে') + '</option>';
   $('rc').value = c;
 }
+function setTm(sec){ $('tmS').textContent = sec > 0 ? 'বাকি: ' + Math.ceil(sec / 60) + ' মিনিট' : 'কোনো টাইমার নেই'; }
+async function timerSet(cancel){
+  if(!dlgRule) return;
+  const m = cancel ? 0 : (parseInt($('tmM').value, 10) || 0);
+  if(!cancel && m < 1){ say('কত মিনিট পর তা লিখুন', true); return; }
+  try{ const D = JSON.parse(await getText(dlgRule.ip, '/timer?i=' + dlgRule.i + '&m=' + m + '&v=' + $('tmV').value, 2000)); setTm(D.tm[dlgRule.i]); }
+  catch(e){ say('টাইমার সেট হয়নি', true); }
+}
 function fillRule(R){
   $('rir').textContent = R.ir ? 'শেখানো আছে' : 'শেখানো নেই';
   $('rm').value = R.m; $('ra').value = R.a; $('rp').value = R.p; $('rs').value = R.s;
@@ -590,7 +628,7 @@ async function openRename(n, devName){
     try{
       const D = JSON.parse(await getText(n.ip, '/data', 2000));
       dlgRule = {ip: n.ip, i: idx};
-      fillRule(D.rules[idx]); $('rsec').hidden = false;
+      fillRule(D.rules[idx]); setTm(D.tm ? D.tm[idx] : 0); $('rsec').hidden = false;
     }catch(e){ say('ডিভাইসের অটোমেশন এখন খোলা যাচ্ছে না', true); }
   }
 }
@@ -695,7 +733,6 @@ function drawNodes(list){
       const p=document.createElement('div'); p.className='sensors';
       p.innerHTML='<div>মোশন<b data-s="m">--</b></div><div>আলো<b data-s="l">--</b></div><div>তাপমাত্রা<b data-s="t">--</b></div>';
       sec.appendChild(p);
-      const ipt=document.createElement('small'); ipt.className='ipt'; ipt.textContent=n.ip; if(!n.name.includes(n.ip)) title.appendChild(ipt);
     }
     sec.appendChild(grid); box.appendChild(sec);
   });
@@ -722,6 +759,7 @@ function render(){
       if(d.name !== 'Auto Mode') card.querySelector('.relay-hint').textContent = d.on ? 'চালু আছে' : 'বন্ধ আছে';
     });
     const sd = localSensors[n.ip], box = sec.querySelector('.sensors');
+    if(box) box.hidden = !!sd && sd.sen === 0;
     if(!sd || !box) return;
     const put = (k, v) => { box.querySelector('[data-s="' + k + '"]').textContent = v; };
     put('m', sd.pir ? 'আছে' : 'নেই');
@@ -914,7 +952,7 @@ function showSettings(ip){
   $('chooser').hidden = true;
   $('sframe').hidden = false;
   $('sname').textContent = 'সেটিংস (' + ip + ')';
-  $('sframe').src = 'http://' + ip + '/';
+  $('sframe').src = 'http://' + ip + '/' + (read('senap_key') ? '?k=' + encodeURIComponent(read('senap_key')) : '');
   $('setview').hidden = false;
 }
 function openSettings(){
@@ -922,6 +960,7 @@ function openSettings(){
   $('settingsExtras').hidden = false; $('devBtn').hidden = false;
   $('sname').textContent = 'সেটিংস';
   $('connBox').open = true; $('setview').hidden = false;
+  buildSrc();
 }
 function openDevicePage(){
   const ips = Object.keys(localState);
@@ -1019,6 +1058,62 @@ function rescan(wide){
   runScan(!!wide).then(() => setTimeout(localLoop, 200));
 }
 
+let installer = false, taps = 0, tapT = 0;
+function pinHash(p){ let h = 5381; const t = 'senap#' + p; for(let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return String(h); }
+function buildSrc(){
+  const box = $('srcList'); box.innerHTML = '';
+  $('keyIn').value = read('senap_key') || '';
+  const ips = Object.keys(localState);
+  if(ips.length < 2){ box.innerHTML = '<small class="help">একাধিক বোর্ড পাওয়া গেলে এখানে দেখাবে।</small>'; return; }
+  ips.forEach(ip => {
+    const row = document.createElement('div'); row.className = 'srow';
+    const nm = document.createElement('span'); nm.textContent = boardName(ip, 'SENAP BD');
+    const sel = document.createElement('select');
+    sel.innerHTML = '<option value="">নিজের সেন্সর</option>' + ips.filter(x => x !== ip).map(x => '<option value="' + x + '">' + boardName(x, 'SENAP BD') + '-এর সেন্সর</option>').join('');
+    sel.value = (localSensors[ip] && localSensors[ip].src) || '';
+    sel.addEventListener('change', async () => {
+      try{ await getText(ip, '/cfg?src=' + encodeURIComponent(sel.value), 2500); say('সেভ হয়েছে'); }
+      catch(e){ say('সেভ হয়নি, বোর্ড চালু আছে কিনা দেখুন', true); }
+    });
+    row.append(nm, sel); box.appendChild(row);
+  });
+}
+async function setKey(){
+  const nk = $('keyIn').value.trim();
+  if(nk.length < 4){ say('কী কমপক্ষে ৪ অক্ষরের হতে হবে', true); return; }
+  const ips = Object.keys(localState), bad = [];
+  for(const ip of ips){
+    try{ const r = JSON.parse(await getText(ip, '/setkey?nk=' + encodeURIComponent(nk), 2500)); if(!r.ok) bad.push(ip); }
+    catch(e){ bad.push(ip); }
+  }
+  if(bad.length){ say(bad.length + ' টি বোর্ডে কী সেট হয়নি। সেগুলো চালু করে আবার চাপুন।', true); return; }
+  store('senap_key', nk); say('কী সেট হয়েছে (' + ips.length + ' টি বোর্ড)');
+}
+function setInstaller(on){
+  installer = on; $('setBtn').hidden = !on; $('instOff').hidden = !on;
+  if(!on && !$('setview').hidden){ $('sframe').src = 'about:blank'; $('setview').hidden = true; }
+}
+function askPin(){
+  const has = !!read('senap_pin');
+  $('pinTitle').textContent = has ? 'ইনস্টলার পিন' : 'নতুন ইনস্টলার পিন তৈরি করুন (কমপক্ষে ৪ অঙ্ক)';
+  $('pinIn').value = ''; $('pinDlg').hidden = false; try{ $('pinIn').focus(); }catch(e){}
+}
+function okPin(){
+  const v = $('pinIn').value.trim(), saved = read('senap_pin');
+  if(!saved){
+    if(v.length < 4){ say('পিন কমপক্ষে ৪ অঙ্কের হতে হবে', true); return; }
+    store('senap_pin', pinHash(v));
+  }else if(pinHash(v) !== saved){ say('পিন ভুল', true); return; }
+  $('pinDlg').hidden = true; setInstaller(true); say('ইনস্টলার মোড চালু');
+}
+document.querySelector('.brandmark').addEventListener('click', () => {
+  const now = Date.now(); taps = (now - tapT > 3000) ? 1 : taps + 1; tapT = now;
+  if(taps >= 7){ taps = 0; if(!installer) askPin(); }
+});
+$('pinOk').addEventListener('click', okPin); $('pinCancel').addEventListener('click', () => { $('pinDlg').hidden = true; });
+$('keyBtn').addEventListener('click', setKey);
+$('instOff').addEventListener('click', () => setInstaller(false));
+document.addEventListener('visibilitychange', () => { if(document.hidden) setInstaller(false); });
 let refreshing = false;
 async function doRefresh(){
   if(refreshing) return;
@@ -1042,6 +1137,7 @@ function paintSeg(){
   });
 }
 $('refBtn').addEventListener('click', doRefresh);
+$('tmGo').addEventListener('click', () => timerSet(false)); $('tmNo').addEventListener('click', () => timerSet(true));
 $('rm').addEventListener('change', ruleUi); $('rLearn').addEventListener('click', learnIr); $('rUn').addEventListener('click', unlearnIr);
 $('devBtn').addEventListener('click', openDevicePage);
 $('ip').addEventListener('keydown', e => { if(e.key === 'Enter') saveManualIp(); });
