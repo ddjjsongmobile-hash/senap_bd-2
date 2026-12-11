@@ -1,1188 +1,1186 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>SENAP BD</title>
-<style>
-:root{color-scheme:light;--ink:#17243a;--muted:#8290a4;--line:#e8edf4;--blue:#2563eb;--bg:#f4f7fb;--shadow:0 8px 24px rgba(25,45,78,.07)}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Roboto,"Noto Sans Bengali",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:680px;margin:auto;padding:16px 16px 34px}.top{height:54px;display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
-.brand{display:flex;align-items:center;gap:10px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#2563eb,#1744a4);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:900;box-shadow:0 5px 12px #1d55bc35}.brand h1{font-size:16px;letter-spacing:.5px;margin:0;font-weight:850}.brand small{font-size:9px;letter-spacing:2px;color:#8b97aa;font-weight:800}
-.gear{border:1px solid #e3e9f2;background:#fff;color:#263b5b;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:750;box-shadow:0 2px 7px #243b5b0a}.gear:disabled{opacity:.45}
-.sensor-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 17px}.sensor-tile{min-height:104px;border:1px solid #e7edf5;background:linear-gradient(155deg,#fff,#f9fbff);border-radius:17px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 5px 15px #233c6010}.sensor-icon{width:29px;height:29px;border-radius:10px;background:#edf3ff;color:#2864d9;display:grid;place-items:center;font-size:17px;margin-bottom:8px}.sensor-tile:nth-child(2) .sensor-icon{background:#fff5e4;color:#d58a18}.sensor-tile:nth-child(3) .sensor-icon{background:#fff0ed;color:#e06a4e}.sensor-tile small{font-size:10px;color:#8995a7;font-weight:700}.sensor-tile strong{font-size:17px;margin-top:3px;font-weight:850;letter-spacing:-.3px}
-#msg{font-size:11px;color:#75839a;min-height:3px;margin:0 0 8px}#nodes>section{margin:0 0 17px}.nodehead{display:flex;align-items:center;justify-content:space-between;margin:0 1px 11px}.nodehead h2{font-size:14px;font-weight:800;margin:0}.nodebtns{display:flex;gap:6px;align-items:center}.st{display:none}.mini{font-size:10px;font-weight:750;padding:7px 10px;border:1px solid #e6eaf1;border-radius:20px;background:#fff;color:#52647c}
-.relay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.relay-card{min-height:119px;background:#fff;border:1px solid #e7edf5;border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 17px rgba(25,45,78,.055);transition:border-color .18s,transform .18s}.relay-card.is-on{border-color:#b8cdfb;background:linear-gradient(145deg,#fff,#f5f8ff)}.relay-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.relay-icon{width:34px;height:34px;border-radius:12px;background:#eff4fc;color:#7185a5;display:grid;place-items:center;font-size:17px}.relay-card.is-on .relay-icon{background:#e7efff;color:#2864dc}.relay-name{font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;touch-action:pan-y}.relay-hint{font-size:9px;color:#9aa5b5;margin-top:3px}.sw{width:46px;height:27px;border-radius:30px;border:0;background:#dce2eb;position:relative;cursor:pointer;flex:none;transition:background .2s;box-shadow:inset 0 1px 2px #152c4612}.sw:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #1b2e482b;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.sw[aria-checked="true"]{background:#2866e8}.sw[aria-checked="true"]:after{transform:translateX(19px)}.sw:disabled{opacity:.38;cursor:not-allowed}.relay-card.auto-card{grid-column:1/-1;min-height:75px;flex-direction:row;align-items:center}.auto-card .relay-top{flex:1}
-.card{background:#fff;border:1px solid #e8ecf2;border-radius:17px;padding:15px;margin:18px 0;box-shadow:var(--shadow)}summary{cursor:pointer;font-weight:800;font-size:13px;list-style:none;display:flex;align-items:center;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:"⌄";font-size:19px;color:#8792a5}
-label{display:block;font-size:11px;color:#64738a;font-weight:700;margin:13px 0 5px}input[type=email],input[type=password],input[type=text],select{width:100%;font-size:14px;padding:12px 13px;border-radius:11px;border:1px solid #e0e6ef;background:#f8faff;color:var(--ink);outline:none}input:focus,select:focus{border-color:#7da5f2;box-shadow:0 0 0 3px #2563eb16}.check{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12px;color:#53657d}.check input{width:17px;height:17px;accent-color:var(--blue)}
-.primary,.second{width:100%;margin-top:10px;font-size:13px;font-weight:800;padding:12px 14px;border-radius:12px;cursor:pointer}.primary{border:0;background:linear-gradient(135deg,#3479f3,#2058cc);color:#fff;box-shadow:0 5px 12px #1769e025}.second{border:1px solid #e1e7f0;background:#f7f9fc;color:#354966}#diag{white-space:pre-wrap;word-break:break-word;font-size:11px;background:#f5f8fc;border:1px solid var(--line);border-radius:11px;padding:11px;margin:9px 0 0;color:#40516a}#warn{font-size:11px;background:#fff4e7;border-radius:11px;padding:10px 12px}
-#setview{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow:auto}.sbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line);background:#fff}.sbar b{flex:1;font-size:14px}#sframe{flex:none;width:100%;height:62vh;border:0;background:#111}#chooser{padding:16px}#settingsExtras{padding:0 14px 24px}
-#dlg{position:fixed;inset:0;background:rgba(11,24,43,.52);backdrop-filter:blur(5px);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}#dlg .box{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:380px;box-shadow:0 20px 60px #0b1b3433}#dlg .btns{display:flex;gap:7px;margin-top:12px}#dlg .btns button{flex:1}#chooser button{margin-bottom:9px}
-/* SENAP premium depth + restrained motion */
-body{background:radial-gradient(ellipse at 8% 0%,#dce9ff 0,transparent 38%),radial-gradient(ellipse at 100% 35%,#e8e4ff 0,transparent 34%),linear-gradient(155deg,#f5f8ff,#edf2fa 70%,#f8faff)}
-main{perspective:1100px}
-.top{margin-bottom:14px}
-.brandmark{position:relative;isolation:isolate;box-shadow:0 8px 18px #1744a455,inset 0 1px 0 #ffffff75}
-.brandmark:after{content:"";position:absolute;inset:3px;border:1px solid #ffffff65;border-radius:10px;pointer-events:none}
-.sensor-tile{position:relative;overflow:hidden;background:linear-gradient(145deg,#ffffff 0%,#f6f9ff 58%,#eaf1ff 100%);box-shadow:0 12px 25px #29456e13,inset 0 1px 0 #fff;transform:translateZ(0);transition:transform .28s,box-shadow .28s}
-.sensor-tile:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-42px;top:-45px;background:radial-gradient(circle,#4b83f51c,transparent 70%)}
-.sensor-icon{box-shadow:inset 0 1px 1px #fff,0 4px 10px #2864d91a}
-.relay-grid{perspective:900px;gap:13px}
-.relay-card{position:relative;isolation:isolate;overflow:hidden;min-height:132px;border:1px solid #e1e9f6;border-radius:21px;background:linear-gradient(145deg,#fff 0%,#fbfcff 48%,#f0f5ff 100%);box-shadow:0 13px 25px #1b355514,0 3px 7px #1b35550b,inset 0 1px 0 #fff;transform:translateY(0) rotateX(0);transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s,background .24s}
-.relay-card:before{content:"";position:absolute;z-index:-1;width:130px;height:130px;right:-62px;bottom:-80px;border-radius:50%;background:radial-gradient(circle,#6b9cff22,transparent 68%);transition:transform .35s}
-.relay-card:active{transform:scale(.975)}
-.relay-card.is-on{border-color:#8eb2ff;background:linear-gradient(145deg,#fff 0%,#f1f6ff 48%,#e2edff 100%);box-shadow:0 14px 28px #2864dc20,0 0 0 1px #8db1ff35,inset 0 1px 0 #fff}
-.relay-card.is-on:before{transform:scale(1.55);background:radial-gradient(circle,#3479f344,transparent 68%)}
-.relay-icon{width:39px;height:39px;border-radius:14px;background:linear-gradient(145deg,#f4f7fd,#e8eef9);box-shadow:inset 0 1px 0 #fff,0 5px 10px #273d5c13;font-size:19px;transition:transform .3s,box-shadow .3s}
-.relay-card.is-on .relay-icon{background:linear-gradient(145deg,#eaf2ff,#cddfff);box-shadow:inset 0 1px 0 #fff,0 5px 14px #2864dc25;transform:translateY(-2px)}
-.relay-name{font-size:13px;letter-spacing:.05px}
-.sw{width:50px;height:29px;background:linear-gradient(180deg,#dce3ed,#cbd5e3);box-shadow:inset 0 2px 4px #30415a22,0 2px 4px #fff}
-.sw:after{width:23px;height:23px;top:3px;left:3px;box-shadow:0 3px 7px #172b4a35,inset 0 1px 0 #fff}
-.sw[aria-checked="true"]{background:linear-gradient(135deg,#5790ff,#2058d5);box-shadow:inset 0 1px 3px #123f9a55,0 3px 9px #2864dc3a}
-.sw[aria-checked="true"]:after{transform:translateX(21px)}
-.relay-card.is-on .sw[aria-checked="true"]:after{animation:knobPop .32s ease-out}
-@keyframes knobPop{0%{transform:translateX(21px) scale(.86)}65%{transform:translateX(21px) scale(1.08)}100%{transform:translateX(21px) scale(1)}}
-.gear{box-shadow:0 5px 14px #233c6012,inset 0 1px 0 #fff;transition:transform .2s,box-shadow .2s}.gear:active,.primary:active,.second:active{transform:scale(.97)}
-.card{box-shadow:0 12px 25px #1b355511,inset 0 1px 0 #fff}
-@media(hover:hover){.relay-card:hover{transform:translateY(-3px) rotateX(1.5deg);box-shadow:0 17px 30px #1b35551d,0 4px 8px #1b35550b,inset 0 1px 0 #fff}.sensor-tile:hover{transform:translateY(-2px);box-shadow:0 16px 28px #29456e1b}}
-@media(prefers-reduced-motion:reduce){.relay-card,.sensor-tile,.relay-icon,.sw,.gear{transition:none!important;animation:none!important}}
-@media(max-width:360px){main{padding:12px}.relay-grid{gap:8px}.relay-card{padding:11px;min-height:112px}.sensor-panel{gap:7px}.sensor-tile{padding:9px;min-height:96px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#refBtn span{display:inline-block;font-size:15px;line-height:1}#refBtn.spin span{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-body{overscroll-behavior-y:contain}
-.nodehead h2 .ipt{display:block;font-size:10px;font-weight:500;color:var(--muted)}
-.sensors{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 11px;background:#17315f;color:#b9cbed;border-radius:16px;padding:11px 0;font-size:10px;text-align:center}
-.sensors div+div{border-left:1px solid #ffffff22}.sensors b{display:block;color:#fff;font-size:16px;margin-top:3px}
-#msg{position:fixed;left:16px;right:16px;bottom:18px;z-index:30;margin:0;padding:12px 15px;border-radius:13px;background:#17243a;color:#fff;text-align:center;font-size:12px}#msg:empty{display:none}
-#settingsExtras{padding-top:2px}#connBox summary{pointer-events:none}#connBox summary:after{content:none}#connBox{padding:17px}
-.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;background:#e9eef7;border-radius:15px}
-.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:linear-gradient(135deg,#3479f3,#2058cc);box-shadow:0 4px 10px #2058cc40;transition:transform .25s}
-.seg button{position:relative;border:0;background:none;padding:11px 0;font-size:12px;font-weight:800;color:#52647c}.seg button[aria-checked="true"]{color:#fff}
-.iprow{display:flex;gap:6px;padding:5px;border:1px solid #dce4f0;border-radius:15px;background:#f8faff}.iprow:focus-within{border-color:#7da5f2}
-.iprow input[type=text]{flex:1;min-width:0;border:0;background:none;box-shadow:none;padding:8px 10px}.iprow button{border:0;border-radius:11px;background:#17315f;color:#fff;font-weight:800;padding:0 20px}
-.help{display:block;margin-top:6px;font-size:10px;color:var(--muted)}#connBox hr{border:0;border-top:1px solid var(--line);margin:16px 0 4px}
-.devbtn{flex:none;margin:0 14px 24px;padding:14px;border:1px solid #dce4f0;border-radius:14px;background:#fff;color:#354966;font-weight:800;font-size:12px}
-#connBox p.mute{font-size:11px;line-height:1.6;margin:8px 0}
-.relay-card{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#dlg .box{max-height:88vh;overflow:auto}#dlg label{display:block;margin:12px 0 5px;font-size:11px;font-weight:700;color:#52647c}
-#dlg select,#dlg input[type=number]{width:100%}.rrow{display:flex;gap:7px;align-items:center}.rrow span{font-size:12px;color:#52647c}.rrow #rir{flex:1}.rrow input{flex:1;min-width:0}.rrow select{flex:2}
-.rrow button{border:0;border-radius:11px;background:#17315f;color:#fff;font-weight:800;font-size:12px;padding:10px 14px}
-#dlg input[type=number]{padding:12px;border:1px solid #dce4f0;border-radius:13px;background:#f8faff;font-size:14px;box-sizing:border-box}
-#dlg input[type=number]{padding:12px;border:1px solid #dce4f0;border-radius:13px;background:#f8faff;font-size:14px;box-sizing:border-box}
-#pinDlg{position:fixed;inset:0;background:rgba(11,24,43,.52);backdrop-filter:blur(5px);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}#pinDlg[hidden]{display:none}
-#pinDlg .box{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:340px}#pinDlg h2{font-size:15px;margin:0 0 12px}#pinDlg input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #dce4f0;border-radius:13px;font-size:18px;text-align:center;letter-spacing:6px}
-#pinDlg .btns{display:flex;gap:8px;margin-top:12px}#pinDlg .btns button{flex:1}.sensors[hidden]{display:none}
-#setBtn[hidden],#instOff[hidden]{display:none}
-.card2{margin:0 14px 14px;padding:16px;background:#fff;border:1px solid #dce4f0;border-radius:18px;font-size:12px}.card2 b{font-size:12px}
-.srow{display:flex;gap:8px;align-items:center;margin-top:8px}.srow span{flex:1;font-size:12px;font-weight:700}.srow select{flex:1.3;padding:9px;border:1px solid #dce4f0;border-radius:11px;background:#f8faff}
-</style>
-</head>
-<body>
-<main>
-  <div class="top">
-    <div class="brand"><div class="brandmark">S</div><div><h1>SENAP BD</h1><small>SMART HOME</small></div></div>
-    <div class="nodebtns"><button id="refBtn" class="gear" type="button" aria-label="রিফ্রেশ"><span>↻</span></button><button id="setBtn" hidden class="gear" type="button">⚙ সেটিংস</button></div>
-  </div>
-  <p id="stat" hidden>ডিভাইস খোঁজা হচ্ছে...</p>
-  <p id="msg" role="status"></p>
+// SENAP BD - ধাপ ১০: সেন্সর অটোমেশন + অ্যাপের জন্য স্বয়ংক্রিয় ডিভাইস চেনা (UDP)
+#include <Arduino.h>
+#include "RMaker.h"
+#include "WiFi.h"
+#include "WiFiProv.h"
+#include <WebServer.h>
+#include <Preferences.h>
+#include <WiFiUdp.h>
+#include <functional>
+#include <time.h>
+#include <sys/time.h>
 
-  <section id="appBox"><div id="nodes"></div></section>
+// Arduino ESP32 core ৩.x এবং ২.x দুটোতেই কম্পাইল হওয়ার জন্য
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+#define PROV_SCHEME_BLE NETWORK_PROV_SCHEME_BLE
+#define PROV_HANDLER_FREE NETWORK_PROV_SCHEME_HANDLER_FREE_BTDM
+#define PROV_SECURITY_1 NETWORK_PROV_SECURITY_1
+#else
+#define PROV_SCHEME_BLE WIFI_PROV_SCHEME_BLE
+#define PROV_HANDLER_FREE WIFI_PROV_SCHEME_HANDLER_FREE_BTDM
+#define PROV_SECURITY_1 WIFI_PROV_SECURITY_1
+#endif
 
-  <details id="connBox" class="card">
-    <summary>সংযোগ ও লগইন</summary>
+const char *service_name = "PROV_SENAP";
+const char *pop = "abcd1234";
 
-    <label>সংযোগের ধরন</label>
-    <div id="seg" class="seg" role="radiogroup"><i></i>
-      <button type="button" role="radio" data-v="auto">অটো</button>
-      <button type="button" role="radio" data-v="cloud">অনলাইন</button>
-      <button type="button" role="radio" data-v="local">অফলাইন</button>
-    </div>
-    <select id="pm" hidden><option value="auto"></option><option value="local"></option><option value="cloud"></option></select>
-    <label for="ip">ডিভাইসের IP ঠিকানা</label>
-    <div class="iprow"><input id="ip" type="text" inputmode="decimal" placeholder="192.168.1.50"><button id="ipBtn" type="button">সেভ</button></div>
-    <small class="help">ডিভাইস নিজে থেকে না পাওয়া গেলে IP লিখুন।</small>
-    <hr>
-    <div id="loginForm">
-      <label for="email">ইমেইল</label>
-      <input id="email" type="email" autocomplete="username" inputmode="email">
-      <label for="pw">পাসওয়ার্ড</label>
-      <input id="pw" type="password" autocomplete="current-password">
-      <label class="check"><input id="remember" type="checkbox" checked> এই ফোনে মনে রাখুন</label>
-      <button id="loginBtn" class="primary" type="button">লগইন করুন</button>
-    </div>
-    <div id="loggedBox" hidden>
-      <p class="mute">লগইন করা আছে: <span id="who"></span></p>
-      <button id="outBtn" class="second" type="button">লগআউট</button>
-    </div>
+#define RELAY_ACTIVE_LOW true
+#define NRELAY 4
 
-  </details>
+// সেন্সরের পিন (ওয়েব পেজ থেকে বদলানো যায়)
+int pirPin = 34;
+int ldrPin = 35;
+int irPin = 33;
+int tempPin = 32;
+bool pinErr = false;
+const int OKD[] = {4, 5, 16, 17, 18, 25, 32, 33, 34, 35, 36, 39};
+const int OKA[] = {32, 33, 34, 35, 36, 39};
+static uint8_t gpio_reset = 0;  // বোর্ডের BOOT বাটন
 
-  <p id="warn" class="bad" hidden>সতর্কতা: এই ফোনে লগইন ও IP মনে রাখা যাচ্ছে না। অ্যাপ প্রতিবার নিজে থেকে ডিভাইস খুঁজে নেবে, তবে লগইন আবার দিতে হতে পারে।</p>
-</main>
+const int relayPins[NRELAY]  = {23, 22, 21, 19};
+const int buttonPins[NRELAY] = {13, 14, 27, 26};
+const char *names[5] = {"Relay 1", "Relay 2", "Relay 3", "Relay 4", "Auto Mode"};
+Switch *sw[5] = {NULL, NULL, NULL, NULL, NULL};
+Param *ipParam = NULL;
 
-<div id="pinDlg" hidden>
-  <div class="box"><h2 id="pinTitle">ইনস্টলার পিন</h2>
-    <input id="pinIn" type="password" inputmode="numeric" maxlength="12">
-    <div class="btns"><button id="pinOk" class="primary" type="button" style="margin-top:0">ঠিক আছে</button><button id="pinCancel" class="second" type="button" style="margin-top:0">বাদ</button></div>
-  </div>
-</div>
-<div id="dlg" hidden>
-  <div class="box">
-    <h2>রিলের সেটিংস</h2>
-    <label for="dlgIn" id="dlgOld"></label>
-    <input id="dlgIn" type="text" maxlength="30">
-    <div id="rsec" hidden>
-      <label>IR রিমোটের বোতাম</label>
-      <div class="rrow"><span id="rir">--</span><button id="rLearn" type="button">শেখান</button><button id="rUn" type="button">মুছুন</button></div>
-      <label>অটোমেশন</label>
-      <select id="rm"><option value="0">নেই</option><option value="1">মোশন পেলে</option><option value="2">আলো অনুযায়ী</option><option value="4">তাপমাত্রা অনুযায়ী</option><option value="3">মোশন + আলো</option></select>
-      <div id="rbox">
-        <label>শর্ত মিললে রিলে</label><select id="ra"><option value="0">চালু হবে</option><option value="1">বন্ধ হবে</option></select>
-        <div id="rlt"><label id="rcl">শর্ত ও সীমা</label><div class="rrow"><select id="rc"></select><input id="rp" type="number" min="0" max="100"><span id="ru">%</span></div></div>
-        <label>কতক্ষণ পর ফেরত যাবে (সেকেন্ড, ০ = ফেরত না)</label><input id="rs" type="number" min="0" max="65535">
-      </div>
-      <label>টাইমার (একবারের জন্য)</label>
-      <div class="rrow"><input id="tmM" type="number" min="1" max="1440" placeholder="মিনিট"><select id="tmV"><option value="1">পর চালু হবে</option><option value="0">পর বন্ধ হবে</option></select></div>
-      <div class="rrow" style="margin-top:7px"><span id="tmS">কোনো টাইমার নেই</span><button id="tmGo" type="button">শুরু</button><button id="tmNo" type="button">বাতিল</button></div>
-      <small class="help">অটোমেশন কাজ করতে ডিভাইসের অটো মোড চালু থাকতে হবে।</small>
-    </div>
-    <div class="btns">
-      <button id="dlgOk" class="primary" type="button" style="margin-top:0">সেভ</button>
-      <button id="dlgReset" class="second" type="button" style="margin-top:0">আগের নাম</button>
-      <button id="dlgCancel" class="second" type="button" style="margin-top:0">বাদ</button>
-    </div>
-  </div>
-</div>
+bool relayState[NRELAY];
+bool lastBtn[NRELAY];
+unsigned long lastPress[NRELAY];
+bool autoMode = false;
+bool ipShown = false;
+char ipBuf[20] = "0.0.0.0";
+unsigned long nextIpReport = 15000;
+int ipReports = 0;
+unsigned long lastPrint = 0;
+Preferences prefs;
+WebServer server(80);
+WiFiUDP udp;
+bool udpOn = false;
 
-<div id="setview" hidden>
-  <div class="sbar">
-    <button id="sback" class="gear" type="button">← ফিরুন</button>
-    <b id="sname">সেটিংস</b>
-  </div>
-  <div id="settingsExtras"></div>
-  <div id="instBox" class="card2">
-    <b>নিরাপত্তা কী (সব বোর্ডের জন্য)</b>
-    <div class="iprow"><input id="keyIn" type="text" placeholder="কমপক্ষে ৪ অক্ষর"><button id="keyBtn" type="button">সেট</button></div>
-    <small class="help">কী সেট করলে কী ছাড়া কেউ বোর্ড চালাতে পারবে না। কাস্টমারের ফোনেও একই কী এখান থেকে দিতে হবে।</small>
-    <b style="display:block;margin-top:14px">কোন বোর্ড কার সেন্সর ব্যবহার করবে</b>
-    <div id="srcList"></div>
-  </div>
-  <button id="instOff" class="devbtn" type="button" hidden>ইনস্টলার মোড বন্ধ করুন</button>
-  <button id="devBtn" class="devbtn" type="button">উন্নত সেটিংস (সেন্সর ও পিন) ›</button>
-  <div id="chooser" hidden></div>
-  <iframe id="sframe" title="ডিভাইস সেটিংস" hidden></iframe>
-</div>
+// ---------- সেন্সরের মান ----------
+float ldrMvF = -1;
+float ldrR = 0;
+float ldrDarkR = 150000;
+float ldrBrightR = 800;
+float tempMv = 0;
+int lightPct = 0;
+bool motionNow = false;
+unsigned long lastSense = 0;
+bool senOn = true;
+// ---------- বক্স ৫ ও ৬ (রিলে অথবা ৩ ধাপের ফ্যান) ----------
+// প্রতিটি বক্সের ৩টি আউটপুট পিন: ফ্যান হলে ধাপ ১/২/৩, রিলে হলে শুধু প্রথম পিন।
+// আপনার বোর্ডে অন্য পিন লাগালে শুধু এই সংখ্যাগুলো বদলান।
+#define NFAN 2
+const int fanPins[NFAN][3] = {{16, 17, 18}, {4, 5, 25}};
+uint8_t fanMode[NFAN] = {0, 0};   // 0 = নেই, 1 = রিলে, 2 = ফ্যান
+uint8_t fanSpeed[NFAN] = {0, 0};  // 0 = বন্ধ, ১-৩ = ধাপ
+uint8_t fanLast[NFAN] = {1, 1};
+Switch *fsw[NFAN] = {NULL, NULL};
+unsigned long restartAt = 0;
+// ---------- প্রতিদিনের সময়সূচি (ঘরের নেটওয়ার্কেই চলে, ইন্টারনেট লাগে না) ----------
+struct Sched { uint8_t h, m, d, a, e; };   // ঘণ্টা, মিনিট, দিনের বিট (০=রবি ... ৬=শনি), ১=চালু/০=বন্ধ, ১=সক্রিয়
+Sched sched[NRELAY][3];
+long tzOffset = 21600;                      // বাংলাদেশ UTC+6
+int lastSchedKey = -1;
+String apiKey = "";
+String srcIp = "";
+unsigned long srcNext = 0, srcOkAt = 0;
+unsigned long tmAt[NRELAY];
+bool tmOn[NRELAY];
+bool tmVal[NRELAY];
+String boardName = "SENAP BD";
+uint8_t tempType = 0;      // 0 = LM35, 1 = NTC থার্মিস্টর
+float tempOffset = 0;
+float tempC = 0;
+bool tempOk = false;
+unsigned long lastTemp = 0;
 
-<script>
-const API = 'https://api.rainmaker.espressif.com/v1';
-const NAMES = ['Relay 1', 'Relay 2', 'Relay 3', 'Relay 4', 'Auto Mode'];
-const DEFAULT_PREFIXES = ['192.168.1', '192.168.0', '192.168.43', '192.168.100', '192.168.8',
-  '192.168.2', '192.168.10', '192.168.31', '192.168.3', '192.168.137', '10.0.0', '10.0.1', '172.20.10'];
-const $ = id => document.getElementById(id);
+// ---------- অটোমেশনের নিয়ম (প্রতি রিলের জন্য) ----------
+struct Rule {
+  uint8_t mode;   // 0 নেই, 1 PIR, 2 আলো(LDR), 3 PIR + আলোর শর্ত
+  uint8_t act;    // 0 = শর্ত মিললে চালু করবে, 1 = বন্ধ করবে
+  uint16_t sec;   // কতক্ষণ (সেকেন্ড), 0 = ফেরত যাবে না
+  uint8_t pct;    // আলোর সীমা (শতাংশ)
+  uint8_t cond;   // 0 = আলো কম হলে, 1 = আলো বেশি হলে
+};
+struct RunState {
+  bool active;
+  unsigned long t;
+  bool lastC;
+  unsigned long since;
+  bool stable;
+  bool done;
+};
+Rule rules[NRELAY];
+RunState rs[NRELAY];
+uint32_t irCode[NRELAY];
 
-let token = '', email = '', refresh = '', loggedIn = false;
-let pathMode = 'auto';        // auto | local | cloud
-let ipCache = {};             // ip -> {seen, manual}
-let cloudCache = {};          // নোড আইডি -> {name, ip}
-let localState = {};          // ip -> [1,0,0,0,1]
-let localSensors = {};
-let cloudList = null, cloudOk = false;
-let lastCloud = 0, lastLoginTry = 0, lastScan = 0;
-let scanning = false, autoOpened = false, lastList = [], lastSig = '';
-let localBusy = false, cloudBusy = false;
-let manualPrefixes = [], scanCur = '', scanInfo = '';
-let discovering = false, lastDisc = 0, discFails = 0, labels = {}, dlgKey = '';
-const hold = {};              // সুইচ চাপার পর কিছুক্ষণ নতুন মান ধরে রাখা
+// ---------- IR রিমোট ----------
+volatile uint32_t irEdges[100];
+volatile uint8_t irN = 0;
+volatile uint32_t irLastUs = 0;
+volatile uint32_t irTotal = 0;
+uint32_t lastIr = 0;
+unsigned long lastIrMs = 0;
+int learnIdx = -1;
+unsigned long learnUntil = 0;
 
-/* ---------- মনে রাখার ব্যবস্থা (অ্যাপের নিজস্ব স্টোরেজ, না থাকলে ব্রাউজারের) ---------- */
-const NATIVE = (typeof Android !== 'undefined') && !!Android && typeof Android.discover === 'function';
-function store(k, v){
-  if(NATIVE){ try{ Android.setPref(k, v); }catch(e){} }
-  try{ localStorage.setItem(k, v); }catch(e){}
-  if(!NATIVE){ try{ document.cookie = k + '=' + encodeURIComponent(v) + ';max-age=31536000;path=/;SameSite=Lax'; }catch(e){} }
-}
-function read(k){
-  let v = '';
-  if(NATIVE){ try{ v = Android.getPref(k) || ''; }catch(e){} if(v) return v; }
-  try{ v = localStorage.getItem(k) || ''; }catch(e){}
-  if(v) return v;
-  try{
-    const m = document.cookie.split('; ').find(x => x.indexOf(k + '=') === 0);
-    if(m) return decodeURIComponent(m.slice(k.length + 1));
-  }catch(e){}
-  return '';
-}
-function drop(k){
-  if(NATIVE){ try{ Android.delPref(k); }catch(e){} }
-  try{ localStorage.removeItem(k); }catch(e){}
-  try{ document.cookie = k + '=;max-age=0;path=/'; }catch(e){}
-}
-function canStore(){
-  store('senap_t', '1');
-  const ok = read('senap_t') === '1';
-  drop('senap_t');
-  return ok;
-}
-function validPrefix(s){ return /^\d{1,3}(\.\d{1,3}){2}$/.test(s || ''); }
-function validIP(s){ return /^\d{1,3}(\.\d{1,3}){3}$/.test(s || '') && s !== '0.0.0.0'; }
-
-function loadAll(){
-  ipCache = {};
-  try{
-    JSON.parse(read('senap_ips') || '[]').forEach(x => {
-      if(x && validIP(x.ip)) ipCache[x.ip] = {seen: x.seen || 0, manual: !!x.manual};
-    });
-  }catch(e){}
-  try{ cloudCache = JSON.parse(read('senap_nodes') || '{}') || {}; }catch(e){ cloudCache = {}; }
-  try{ manualPrefixes = (JSON.parse(read('senap_prefixes') || '[]') || []).filter(validPrefix); }catch(e){ manualPrefixes = []; }
-  try{ labels = JSON.parse(read('senap_labels') || '{}') || {}; }catch(e){ labels = {}; }
-  const pm = read('senap_mode');
-  pathMode = (pm === 'local' || pm === 'cloud') ? pm : 'auto';
-}
-function saveIps(){
-  const arr = Object.keys(ipCache).map(ip => ({ip: ip, seen: ipCache[ip].seen, manual: ipCache[ip].manual}));
-  arr.sort((a, b) => ((b.manual ? 1 : 0) - (a.manual ? 1 : 0)) || (b.seen - a.seen));
-  const keep = arr.slice(0, 8);
-  ipCache = {};
-  keep.forEach(x => { ipCache[x.ip] = {seen: x.seen, manual: x.manual}; });
-  store('senap_ips', JSON.stringify(keep));
-}
-function saveCloudCache(){ store('senap_nodes', JSON.stringify(cloudCache)); }
-function addIp(ip, manual){
-  if(!validIP(ip)) return;
-  const c = ipCache[ip] || {seen: 0, manual: false};
-  c.seen = Date.now();
-  if(manual) c.manual = true;
-  ipCache[ip] = c;
-  saveIps();
-}
-
-/* ---------- ছোট সাহায্যকারী ---------- */
-function say(msg, bad){
-  const m = $('msg');
-  m.textContent = msg || '';
-  clearTimeout(say.t); say.t = setTimeout(() => { m.textContent = ''; }, 4500);
-  m.className = bad ? 'bad' : 'mute';
-}
-function setStat(text, ok){
-  const s = $('stat');
-  s.textContent = text;
-  s.className = ok ? 'ok' : '';
-}
-function nodeIp(n){ return n.ip || (cloudCache[n.id] && cloudCache[n.id].ip) || ''; }
-
-/* ---------- ঘরের Wi-Fi-তে ডিভাইস (সরাসরি) ---------- */
-async function getText(ip, path, ms){
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), ms);
-  try{
-    const kk = read('senap_key') || '';
-    const full = path + (kk ? (path.indexOf('?') < 0 ? '?' : '&') + 'k=' + encodeURIComponent(kk) : '');
-    const r = await fetch('http://' + ip + full, {signal: ctl.signal});
-    if(!r.ok) throw new Error('http ' + r.status);
-    return await r.text();
-  }finally{
-    clearTimeout(t);
+void IRAM_ATTR irISR() {
+  uint32_t now = micros();
+  if (irN < 100) {
+    irEdges[irN] = now;
+    irN = irN + 1;
   }
-}
-async function probe(ip, ms){
-  // একবারেই /data থেকে রিলে ও সেন্সর—আগে /state এবং /data দুইটি রিকোয়েস্ট লাগত
-  try{
-    const d = JSON.parse(await getText(ip, '/data', ms));
-    if(d && Array.isArray(d.r) && d.r.length >= 4){
-      localSensors[ip] = d;
-      return [Number(d.r[0]),Number(d.r[1]),Number(d.r[2]),Number(d.r[3]),Number(d.auto)];
-    }
-  }catch(e){}
-  return null;
-}
-async function probeAll(){
-  const res = {}, sensors = {};
-  await Promise.all(Object.keys(ipCache).map(async ip => {
-    const s = await probe(ip, 650);
-    if(s){ res[ip] = s; ipCache[ip].seen = Date.now(); if(localSensors[ip]) sensors[ip] = localSensors[ip]; }
-  }));
-  localSensors = sensors;
-  return res;
+  irLastUs = now;
+  irTotal = irTotal + 1;
 }
 
-/* কোন নেটওয়ার্কে ফোন আছে তা সময় মেপে আন্দাজ করা:
-   ওই নেটওয়ার্কের রাউটার/হটস্পটের ঠিকানা (x.y.z.1) থাকলে সংযোগ সঙ্গে সঙ্গে সাড়া বা প্রত্যাখ্যান দেয়। */
-async function reach(ip, ms){
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), ms);
-  const t0 = performance.now();
-  try{
-    await fetch('http://' + ip + '/', {mode: 'no-cors', signal: ctl.signal});
-    return 2;
-  }catch(e){
-    const dt = performance.now() - t0;
-    return (e && e.name !== 'AbortError' && dt < ms * 0.6) ? 1 : 0;
-  }finally{
-    clearTimeout(t);
-  }
+void applyRelay(int i) {
+  bool level = RELAY_ACTIVE_LOW ? !relayState[i] : relayState[i];
+  digitalWrite(relayPins[i], level ? HIGH : LOW);
 }
-async function detectPrefixes(){
-  const cands = [];
-  for(let x = 0; x < 256; x++) cands.push('192.168.' + x);
-  ['10.0.0', '10.0.1', '10.1.1', '172.20.10', '172.16.0'].forEach(p => cands.push(p));
-  const hit = [];
-  let idx = 0;
-  const worker = async () => {
-    while(idx < cands.length){
-      const p = cands[idx++];
-      if(!p) break;
-      const r = await reach(p + '.1', 450);
-      if(r > 0) hit.push(p);
-    }
-  };
-  await Promise.all(Array.from({length: 48}, worker));
-  // অনেকগুলো সাড়া দিলে মাপা নির্ভরযোগ্য নয় (নেটওয়ার্ক সব ঠিকানাতেই সঙ্গে সঙ্গে "নেই" বলছে)
-  return {prefixes: hit.length > 12 ? [] : hit, unreliable: hit.length > 12, hits: hit.length};
-}
-async function envFast(){
-  const t0 = performance.now();
-  await Promise.all(Array.from({length: 16}, (_, i) => reach('192.168.251.' + (20 + i), 400)));
-  return (performance.now() - t0) < 150;
-}
-function webrtcPrefix(){
-  return new Promise(resolve => {
-    try{
-      if(typeof RTCPeerConnection === 'undefined'){ resolve(''); return; }
-      const pc = new RTCPeerConnection({iceServers: []});
-      pc.createDataChannel('x');
-      pc.onicecandidate = e => {
-        if(!e.candidate) return;
-        const m = /(\d+\.\d+\.\d+)\.\d+/.exec(e.candidate.candidate || '');
-        if(m && m[1].indexOf('0.') !== 0){
-          resolve(m[1]);
-          try{ pc.close(); }catch(x){}
-        }
-      };
-      pc.createOffer().then(o => pc.setLocalDescription(o)).catch(() => resolve(''));
-      setTimeout(() => resolve(''), 1200);
-    }catch(e){ resolve(''); }
-  });
-}
-async function scanPrefix(pre, lo, hi, ms, conc){
-  const found = {};
-  let next = lo, firstAt = 0;
-  const worker = async () => {
-    while(next <= hi){
-      if(firstAt && Date.now() - firstAt > 1200) break;   // পেয়ে গেলে অল্প পরেই থামা
-      const n = next++;
-      if(n > hi) break;
-      const ip = pre + '.' + n;
-      const s = await probe(ip, ms);
-      if(s){ found[ip] = s; if(!firstAt) firstAt = Date.now(); }
-    }
-  };
-  await Promise.all(Array.from({length: conc}, worker));
-  return found;
-}
-async function runScan(wide){
-  if(scanning) return;
-  scanning = true;
-  lastScan = Date.now();
-  scanCur = '';
-  scanInfo = '';
-  render();
-  const tried = [];
-  let foundAny = false;
-  const done = f => {
-    const ips = Object.keys(f);
-    if(ips.length){ ips.forEach(ip => addIp(ip, false)); foundAny = true; }
-    return foundAny;
-  };
-  try{
-    const list = [];
-    const add = p => { if(p && list.indexOf(p) < 0) list.push(p); };
-    manualPrefixes.forEach(add);
-    add(await webrtcPrefix());
-    Object.keys(ipCache).forEach(ip => add(ip.split('.').slice(0, 3).join('.')));
-    const det = await detectPrefixes();
-    det.prefixes.forEach(add);
-    DEFAULT_PREFIXES.forEach(add);
 
-    for(const pre of list){
-      scanCur = pre; tried.push(pre);
-      if(done(await scanPrefix(pre, 2, 254, 700, 32))) break;
-    }
-    if(!foundAny){
-      // সব 192.168.x নেটওয়ার্ক দেখা: নেটওয়ার্ক দ্রুত "নেই" বললে পুরোটা, নইলে বোতাম চাপলে অল্প ঠিকানা
-      const fast = await envFast();
-      if(fast || wide){
-        for(let x = 0; x < 256 && !foundAny; x++){
-          const pre = '192.168.' + x;
-          if(list.indexOf(pre) >= 0) continue;
-          scanCur = pre; if(tried.length < 14) tried.push(pre);
-          done(await scanPrefix(pre, 2, fast ? 254 : 30, fast ? 400 : 700, 64));
-        }
-      }
-    }
-    scanInfo = foundAny ? '' : 'খোঁজা শেষ, ডিভাইস মেলেনি। দেখা নেটওয়ার্ক: ' + tried.slice(0, 12).join(', ') + (tried.length > 12 ? ' ...' : '');
-  }finally{
-    scanning = false;
-    scanCur = '';
-    lastScan = Date.now();
-    render();
+void reportParam(int idx, bool v) {
+  if (sw[idx]) sw[idx]->updateAndReportParam(ESP_RMAKER_DEF_POWER_NAME, v);
+}
+
+void updateLocalIp() {
+  if (WiFi.status() != WL_CONNECTED) return;
+  String ip = WiFi.localIP().toString();
+  ip.toCharArray(ipBuf, sizeof(ipBuf));
+  if (ipParam) {
+    ipParam->updateAndReport(value(ipBuf));
   }
 }
 
-/* ---------- ইন্টারনেটের মাধ্যমে (RainMaker ক্লাউড) ---------- */
-function post(path, body){
-  return fetch(API + path, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(body)
-  });
+void setRelayCore(int i, bool on) {
+  relayState[i] = on;
+  applyRelay(i);
+  prefs.putBool(("r" + String(i)).c_str(), on);
+  Serial.printf("Relay %d = %s\n", i + 1, on ? "ON" : "OFF");
 }
-async function renew(){
-  if(!email || !refresh) return false;
-  try{
-    const r = await post('/login2', {user_name: email, refreshtoken: refresh});
-    const j = await r.json();
-    if(j.accesstoken){ token = j.accesstoken; return true; }
-  }catch(e){}
-  return false;
+
+void setRelay(int i, bool on) {
+  setRelayCore(i, on);
+  reportParam(i, on);
 }
-async function call(method, path, body){
-  const go = () => fetch(API + path, {
-    method: method,
-    headers: {'Content-Type': 'application/json', 'Authorization': token},
-    body: body ? JSON.stringify(body) : undefined
-  });
-  let r = await go();
-  if(r.status === 401 || r.status === 403){
-    if(await renew()) r = await go();
+
+void resetRuntime() {
+  for (int i = 0; i < NRELAY; i++) {
+    rs[i].active = false;
+    rs[i].t = 0;
+    rs[i].lastC = false;
+    rs[i].since = millis();
+    rs[i].stable = false;
+    rs[i].done = false;
   }
+}
+
+void setAutoCore(bool on) {
+  autoMode = on;
+  prefs.putBool("auto", on);
+  resetRuntime();
+  Serial.printf("Auto mode = %s\n", on ? "ON" : "OFF");
+}
+
+void toggleRelay(int i) {
+  rs[i].active = false;
+  setRelay(i, !relayState[i]);
+}
+
+String stateStr() {
+  String r = "";
+  for (int i = 0; i < NRELAY; i++) {
+    r += relayState[i] ? "1" : "0";
+    r += ",";
+  }
+  r += autoMode ? "1" : "0";
   return r;
 }
-async function doLogin(em, pw){
-  const r = await post('/login2', {user_name: em, password: pw});
-  const j = await r.json();
-  if(!j.accesstoken) return {ok: false, msg: j.description || 'ইমেইল বা পাসওয়ার্ড ভুল'};
-  token = j.accesstoken; refresh = j.refreshtoken || ''; email = em;
-  return {ok: true};
+
+// ---------- সংরক্ষণ ----------
+void loadRules() {
+  for (int i = 0; i < NRELAY; i++) {
+    String k = String(i);
+    rules[i].mode = prefs.getUChar(("m" + k).c_str(), 0);
+    rules[i].act = prefs.getUChar(("a" + k).c_str(), 0);
+    rules[i].sec = prefs.getUShort(("s" + k).c_str(), 60);
+    rules[i].pct = prefs.getUChar(("p" + k).c_str(), 30);
+    rules[i].cond = prefs.getUChar(("c" + k).c_str(), 0);
+    irCode[i] = prefs.getUInt(("ir" + k).c_str(), 0);
+  }
+  senOn = prefs.getBool("sen", true);
+  boardName = prefs.getString("bn", "SENAP BD");
+  apiKey = prefs.getString("key", "");
+  tzOffset = prefs.getLong("tzo", 21600);
+  if (prefs.getBytesLength("sc") == sizeof(sched)) prefs.getBytes("sc", sched, sizeof(sched));
+  else memset(sched, 0, sizeof(sched));
+  fanMode[0] = prefs.getUChar("fm0", 0);
+  fanMode[1] = prefs.getUChar("fm1", 0);
+  srcIp = prefs.getString("src", "");
+  tempType = prefs.getUChar("tt", 0);
+  tempOffset = prefs.getFloat("to", 0.0);
+  pirPin = prefs.getUChar("pp", 34);
+  ldrPin = prefs.getUChar("lp", 35);
+  irPin = prefs.getUChar("ip", 33);
+  tempPin = prefs.getUChar("tp", 32);
+  ldrDarkR = prefs.getFloat("ld", 150000);
+  ldrBrightR = prefs.getFloat("lb", 800);
 }
-async function tryAutoLogin(){
-  email = read('senap_email'); refresh = read('senap_refresh');
-  const pw = read('senap_pw');
-  if(!email) return false;
-  try{
-    if(refresh && await renew()) return true;
-    if(pw){
-      const res = await doLogin(email, pw);
-      if(res.ok){ store('senap_refresh', refresh); return true; }
-    }
-  }catch(e){}
+
+void saveRule(int i) {
+  String k = String(i);
+  prefs.putUChar(("m" + k).c_str(), rules[i].mode);
+  prefs.putUChar(("a" + k).c_str(), rules[i].act);
+  prefs.putUShort(("s" + k).c_str(), rules[i].sec);
+  prefs.putUChar(("p" + k).c_str(), rules[i].pct);
+  prefs.putUChar(("c" + k).c_str(), rules[i].cond);
+}
+
+void saveIr(int i) {
+  prefs.putUInt(("ir" + String(i)).c_str(), irCode[i]);
+}
+
+// ---------- সেন্সর পড়া ----------
+bool inList(const int *a, int n, int v) {
+  for (int k = 0; k < n; k++) {
+    if (a[k] == v) return true;
+  }
   return false;
 }
-async function cloudRefresh(){
-  lastCloud = Date.now();
-  try{
-    const r = await call('GET', '/user/nodes?node_details=true');
-    const j = await r.json();
-    if(!r.ok){
-      cloudOk = false;
-      if(r.status === 401 || r.status === 403){ loggedIn = false; token = ''; }
+
+void applyTempAtten() {
+  analogSetPinAttenuation(tempPin, tempType == 0 ? ADC_0db : ADC_11db);
+}
+
+void applyPins() {
+  pinMode(pirPin, INPUT);
+  analogSetPinAttenuation(ldrPin, ADC_11db);
+  applyTempAtten();
+  pinMode(irPin, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(irPin), irISR, CHANGE);
+}
+
+void readTemp() {
+  float mv = 0;
+  for (int k = 0; k < 16; k++) mv += analogReadMilliVolts(tempPin);
+  mv /= 16.0;
+  tempMv = mv;
+  float t;
+  if (tempType == 0) {
+    t = mv / 10.0;  // LM35: প্রতি ১০ mV = ১°C
+  } else {
+    if (mv < 30 || mv > 3270) { tempOk = false; return; }
+    float r = 10000.0 * (3300.0 - mv) / mv;  // NTC: ১০k, B=3950
+    t = 1.0 / (1.0 / 298.15 + log(r / 10000.0) / 3950.0) - 273.15;
+  }
+  t += tempOffset;
+  if (t < -40 || t > 150) { tempOk = false; return; }
+  tempC = tempOk ? (tempC * 0.7 + t * 0.3) : t;
+  tempOk = true;
+}
+
+void readSensors() {
+  float mv = 0;
+  for (int k = 0; k < 16; k++) mv += analogReadMilliVolts(ldrPin);
+  mv /= 16.0;
+  if (ldrMvF < 0) ldrMvF = mv;
+  ldrMvF = ldrMvF * 0.85 + mv * 0.15;
+  float m = ldrMvF;
+  if (m < 30) m = 30;
+  if (m > 3250) m = 3250;
+  ldrR = 10000.0 * (3300.0 - m) / m;  // LDR-এর রোধ (১০k রেজিস্টর সহ)
+  float p = 100.0 * log(ldrDarkR / ldrR) / log(ldrDarkR / ldrBrightR);
+  if (p < 0) p = 0;
+  if (p > 100) p = 100;
+  lightPct = (int)(p + 0.5);
+  motionNow = digitalRead(pirPin);
+}
+
+// ---------- নিয়ম চালানো ----------
+bool rawCond(int i) {
+  Rule &r = rules[i];
+  int thr = r.pct;
+  bool was = rs[i].stable;
+  if (r.mode == 4) {
+    if (!tempOk) return was;
+    if (r.cond == 0) return was ? (tempC <= thr + 1) : (tempC < thr);
+    return was ? (tempC >= thr - 1) : (tempC > thr);
+  }
+  if (r.cond == 0) return was ? (lightPct <= thr + 5) : (lightPct < thr);
+  return was ? (lightPct >= thr - 5) : (lightPct > thr);
+}
+
+void runRules() {
+  unsigned long now = millis();
+  for (int i = 0; i < NRELAY; i++) {
+    Rule &r = rules[i];
+    RunState &s = rs[i];
+    if (r.mode == 0 || !(senOn || srcIp.length())) continue;
+    bool trig = (r.act == 0);
+    unsigned long holdMs = (unsigned long)r.sec * 1000UL;
+
+    bool c = rawCond(i);
+    if (c != s.lastC) {
+      s.lastC = c;
+      s.since = now;
+    }
+    if (now - s.since >= 3000) s.stable = s.lastC;
+
+    if (r.mode == 1 || r.mode == 3) {
+      if (motionNow) {
+        s.t = now;
+        if (!s.active && (r.mode == 1 || s.stable)) {
+          s.active = true;
+          setRelay(i, trig);
+        }
+      }
+      if (s.active && r.sec > 0 && now - s.t > holdMs) {
+        s.active = false;
+        setRelay(i, !trig);
+      }
+    }
+
+    if (r.mode == 2 || r.mode == 4) {
+      if (s.stable && !s.active) {
+        s.active = true;
+        s.done = false;
+        s.t = now;
+        setRelay(i, trig);
+      }
+      if (s.active && !s.done && r.sec > 0 && now - s.t > holdMs) {
+        s.done = true;
+        setRelay(i, !trig);
+      }
+      if (!s.stable && s.active) {
+        s.active = false;
+        if (!s.done) setRelay(i, !trig);
+        s.done = false;
+      }
+    }
+  }
+}
+
+// ---------- IR ডিকোড (NEC) ----------
+uint32_t irDecode(uint32_t *e, int n) {
+  if (n >= 67 && n <= 72) {
+    uint32_t d0 = e[1] - e[0];
+    uint32_t d1 = e[2] - e[1];
+    if (d0 > 7000 && d0 < 11000 && d1 > 3500 && d1 < 5500) {
+      uint32_t code = 0;
+      for (int b = 0; b < 32; b++) {
+        uint32_t sp = e[4 + 2 * b] - e[3 + 2 * b];
+        if (sp > 1000) code |= (1UL << b);
+      }
+      return code ? code : 1;
+    }
+  }
+  if (n >= 12) {
+    uint32_t h = 2166136261UL;
+    for (int k = 1; k < n; k++) {
+      uint32_t d = e[k] - e[k - 1];
+      uint32_t q = (d + 250) / 500;
+      h = (h ^ q) * 16777619UL;
+    }
+    return h ? h : 1;
+  }
+  return 0;
+}
+
+void irGotCode(uint32_t code) {
+  if (code == lastIr && millis() - lastIrMs < 350) {
+    lastIrMs = millis();
+    return;
+  }
+  lastIr = code;
+  lastIrMs = millis();
+  Serial.printf("IR code: %lx\n", (unsigned long)code);
+  if (learnIdx >= 0) {
+    for (int j = 0; j < NRELAY; j++) {
+      if (irCode[j] == code) {
+        irCode[j] = 0;
+        saveIr(j);
+      }
+    }
+    irCode[learnIdx] = code;
+    saveIr(learnIdx);
+    learnIdx = -1;
+    return;
+  }
+  for (int i = 0; i < NRELAY; i++) {
+    if (irCode[i] == code) toggleRelay(i);
+  }
+}
+
+void irPoll() {
+  if (learnIdx >= 0 && millis() > learnUntil) learnIdx = -1;
+  if (irN == 0) return;
+  if (micros() - irLastUs < 25000) return;
+  uint32_t buf[100];
+  int n = irN;
+  for (int k = 0; k < n; k++) buf[k] = irEdges[k];
+  irN = 0;
+  uint32_t code = irDecode(buf, n);
+  if (code) irGotCode(code);
+}
+
+// ---------- অ্যাপ যেন ESP32-কে নিজে চিনতে পারে (UDP) ----------
+void udpPoll() {
+  if (!udpOn) return;
+  int n = udp.parsePacket();
+  if (n <= 0) return;
+  char b[40];
+  int l = udp.read(b, sizeof(b) - 1);
+  if (l <= 0) return;
+  b[l] = 0;
+  if (strncmp(b, "SENAP_DISCOVER", 14) == 0) {
+    udp.beginPacket(udp.remoteIP(), udp.remotePort());
+    udp.print("SENAP|" + boardName + "|");
+    udp.print(WiFi.localIP().toString());
+    udp.endPacket();
+  }
+}
+
+// ---------- ওয়েব ----------
+bool authed() {
+  return apiKey.length() == 0 || server.arg("k") == apiKey;
+}
+
+void onAuth(const char *path, std::function<void()> f) {
+  server.on(path, [f]() {
+    if (!authed()) {
+      server.sendHeader("Access-Control-Allow-Origin", "*");
+      server.send(401, "text/plain", "no");
       return;
     }
-    cloudList = (j.node_details || []).map(n => {
-      const online = !!(n.status && n.status.connectivity && n.status.connectivity.connected);
-      const devices = [];
-      ((n.config && n.config.devices) || []).forEach(d => {
-        const p = n.params && n.params[d.name];
-        if(p && typeof p.Power === 'boolean') devices.push({name: d.name, on: p.Power});
-      });
-      const ap = n.params && n.params['Auto Mode'];
-      const ip = ap && validIP(ap.LocalIP) ? ap.LocalIP : '';
-      return {
-        id: n.id,
-        name: (n.config && n.config.info && n.config.info.name) || n.id,
-        online: online,
-        devices: devices,
-        ip: ip
-      };
-    });
-    cloudOk = true;
-    cloudList.forEach(n => {
-      const old = cloudCache[n.id] || {};
-      cloudCache[n.id] = {name: n.name, ip: n.ip || old.ip || ''};
-      if(n.ip && !ipCache[n.ip]) addIp(n.ip, false);
-    });
-    saveCloudCache();
-  }catch(e){
-    cloudOk = false;
+    f();
+  });
+}
+
+// অন্য বোর্ডের সেন্সর পড়া (প্রতি ১ সেকেন্ডে)
+void srcPoll() {
+  if ((long)(millis() - srcNext) < 0) {
+    if (millis() - srcOkAt > 15000UL) { motionNow = false; tempOk = false; }
+    return;
+  }
+  srcNext = millis() + 1000UL;
+  if (WiFi.status() != WL_CONNECTED) return;
+  WiFiClient c;
+  if (!c.connect(srcIp.c_str(), 80, 600)) { srcNext = millis() + 4000UL; return; }
+  c.print("GET /data?k=" + apiKey + " HTTP/1.0\r\nHost: x\r\nConnection: close\r\n\r\n");
+  String b;
+  unsigned long t0 = millis();
+  while (millis() - t0 < 800 && (c.connected() || c.available())) {
+    while (c.available()) b += (char)c.read();
+    delay(1);
+  }
+  c.stop();
+  if (b.indexOf(" 200 ") > 0 && b.indexOf(" 200 ") < 14) {
+    int a;
+    if ((a = b.indexOf("\"light\":")) >= 0) lightPct = b.substring(a + 8).toInt();
+    if ((a = b.indexOf("\"pir\":")) >= 0) motionNow = b.substring(a + 6).toInt() == 1;
+    if ((a = b.indexOf("\"temp\":")) >= 0) {
+      String t = b.substring(a + 7);
+      if (t.startsWith("null")) tempOk = false;
+      else { tempC = t.toFloat(); tempOk = true; }
+    }
+    srcOkAt = millis();
+  } else {
+    srcNext = millis() + 4000UL;
   }
 }
 
-/* ---------- তালিকা বানানো ---------- */
-function localNode(cloudId, name, ip, s){
-  return {
-    id: cloudId || ('ip:' + ip), cloudId: cloudId, name: name, ip: ip,
-    online: true, local: true,
-    devices: NAMES.map((n, i) => ({name: n, on: s[i] === 1}))
-  };
+void sendText(const String &t) {
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.send(200, "text/plain", t);
 }
-function boardName(ip, fb){
-  const d = localSensors[ip], b = (d && d.bn) ? d.bn : fb;
-  const same = Object.keys(localState).filter(x => x !== ip && ((localSensors[x] && localSensors[x].bn) || fb) === b).length;
-  return same ? b + ' (' + ip + ')' : b;
-}
-function nameForIp(ip){
-  const ids = Object.keys(cloudCache);
-  for(let k = 0; k < ids.length; k++){
-    if(cloudCache[ids[k]].ip === ip) return boardName(ip, cloudCache[ids[k]].name);
-  }
-  return boardName(ip, 'SENAP BD');
-}
-function buildList(){
-  const list = [];
-  const used = {};
-  const localIps = pathMode === 'cloud' ? [] : Object.keys(localState);
 
-  if(pathMode !== 'local' && cloudList){
-    cloudList.forEach(n => {
-      const ip = nodeIp(n);
-      if(ip && localState[ip] && pathMode !== 'cloud'){
-        used[ip] = true;
-        list.push(localNode(n.id, boardName(ip, n.name), ip, localState[ip]));
-      }else{
-        list.push({id: n.id, cloudId: n.id, name: n.name, ip: ip,
-          online: cloudOk && n.online, devices: cloudOk ? n.devices.map(d => ({name: d.name, on: d.on})) : []});
+void sendJson(const String &t) {
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.send(200, "application/json", t);
+}
+
+String hex32(uint32_t v) {
+  if (!v) return String("");
+  return String((unsigned long)v, HEX);
+}
+
+String dataJson() {
+  String j = "{\"sen\":" + String(senOn ? 1 : 0) + ",\"bn\":\"" + boardName + "\",\"src\":\"" + srcIp + "\",\"tm\":[";
+  for (int i = 0; i < NRELAY; i++) {
+    long left = tmOn[i] ? (long)(tmAt[i] - millis()) / 1000 : 0;
+    j += String(left > 0 ? left : 0);
+    if (i < NRELAY - 1) j += ",";
+  }
+  j += "],\"f\":[" + String(fanMode[0]) + "," + String(fanSpeed[0]) + "," + String(fanMode[1]) + "," + String(fanSpeed[1]) + "],";
+  time_t nowT = time(nullptr);
+  j += "\"clk\":" + String(nowT > 1700000000L ? (long)nowT : 0L) + ",\"tzo\":" + String(tzOffset) + ",\"sc\":[";
+  for (int i = 0; i < NRELAY; i++) {
+    j += "[";
+    for (int k = 0; k < 3; k++) {
+      Sched &sc = sched[i][k];
+      j += String(sc.h) + "," + String(sc.m) + "," + String(sc.d) + "," + String(sc.a) + "," + String(sc.e);
+      if (k < 2) j += ",";
+    }
+    j += "]";
+    if (i < NRELAY - 1) j += ",";
+  }
+  j += "],";
+  j += "\"light\":";
+  j += String(lightPct);
+  j += ",\"pir\":";
+  j += motionNow ? "1" : "0";
+  j += ",\"temp\":";
+  j += tempOk ? String(tempC, 1) : String("null");
+  j += ",\"tt\":";
+  j += String((int)tempType);
+  j += ",\"to\":";
+  j += String(tempOffset, 1);
+  j += ",\"auto\":";
+  j += autoMode ? "1" : "0";
+  j += ",\"learn\":";
+  j += String(learnIdx);
+  j += ",\"ir\":\"";
+  j += hex32(lastIr);
+  j += "\",\"r\":[";
+  for (int i = 0; i < NRELAY; i++) {
+    j += relayState[i] ? "1" : "0";
+    if (i < NRELAY - 1) j += ",";
+  }
+  j += "],\"rules\":[";
+  for (int i = 0; i < NRELAY; i++) {
+    j += "{\"m\":";
+    j += String((int)rules[i].mode);
+    j += ",\"a\":";
+    j += String((int)rules[i].act);
+    j += ",\"s\":";
+    j += String((int)rules[i].sec);
+    j += ",\"p\":";
+    j += String((int)rules[i].pct);
+    j += ",\"c\":";
+    j += String((int)rules[i].cond);
+    j += ",\"ir\":\"";
+    j += hex32(irCode[i]);
+    j += "\"}";
+    if (i < NRELAY - 1) j += ",";
+  }
+  j += "],\"pins\":[";
+  j += String(pirPin);
+  j += ",";
+  j += String(ldrPin);
+  j += ",";
+  j += String(irPin);
+  j += ",";
+  j += String(tempPin);
+  j += "],\"perr\":";
+  j += pinErr ? "1" : "0";
+  j += ",\"dg\":{\"pl\":";
+  j += String(digitalRead(pirPin));
+  j += ",\"il\":";
+  j += String(digitalRead(irPin));
+  j += ",\"ic\":";
+  j += String((unsigned long)irTotal);
+  j += ",\"lmv\":";
+  j += String((int)ldrMvF);
+  j += ",\"lr\":";
+  j += String((int)ldrR);
+  j += ",\"tmv\":";
+  j += String((int)tempMv);
+  j += ",\"ld\":";
+  j += String((int)ldrDarkR);
+  j += ",\"lb\":";
+  j += String((int)ldrBrightR);
+  j += "}}";
+  return j;
+}
+
+const char PAGE[] PROGMEM = R"rawliteral(
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENAP BD</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#eee;margin:0 auto;padding:12px;max-width:560px}
+h2{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{flex:1 1 45%;background:#1d2a30;border-radius:10px;padding:8px 10px;font-size:13px;color:#9ab}
+.chip b{display:block;font-size:20px;color:#fff}
+.bar{height:6px;background:#334;border-radius:3px;margin-top:4px}
+.bar i{display:block;height:6px;background:#f2a900;border-radius:3px;width:0}
+.card{background:#1d2a30;border-radius:12px;padding:10px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button,select,input{font-size:16px}
+.tg{padding:12px 18px;border:0;border-radius:10px;color:#fff;background:#555;min-width:96px}
+.tg.on{background:#1b9e4b}
+.tg.au.on{background:#c77d00}
+.btn{padding:8px 12px;border:0;border-radius:8px;background:#2c4650;color:#fff}
+.pri{background:#f2a900;color:#2b1d00;font-weight:bold;margin-top:10px}
+label{display:block;margin:8px 0 2px;font-size:13px;color:#9ab}
+select,input{width:100%;padding:8px;border-radius:8px;border:1px solid #345;background:#0f1a1f;color:#eee;box-sizing:border-box}
+.two{display:flex;gap:8px;align-items:center}
+.two>*{flex:1}
+summary{cursor:pointer;margin-top:8px;color:#f2a900}
+.hint{font-size:12px;color:#9ab;margin:6px 0}
+#msg{min-height:20px;font-size:14px;color:#6fd39a}
+</style><style>.chips{display:none}</style></head><body>
+<h2>SENAP BD</h2>
+<div class="chips">
+ <div class="chip">আলো<b id="light">--</b><div class="bar"><i id="lbar"></i></div></div>
+ <div class="chip">PIR মোশন<b id="pir">--</b></div>
+ <div class="chip">তাপমাত্রা<b id="temp">--</b></div>
+ <div class="chip">শেষ IR কোড<b id="ir">--</b></div>
+</div>
+<div class="card row"><b>অটো মোড (নিয়মগুলো চালু)</b><button id="au" class="tg au" onclick="au()">--</button></div>
+<div id="msg"></div>
+<div id="relays"></div>
+<div class="card">
+ <details open><summary>বোর্ডের সেটিং</summary>
+  <label>বোর্ডের নাম</label><input id="bn" type="text" maxlength="24">
+  <label>এই বোর্ডে সেন্সর (PIR, আলো, তাপমাত্রা)</label>
+  <select id="sen"><option value="1">লাগানো আছে (চালু)</option><option value="0">নেই (বন্ধ)</option></select>
+  <button class="btn pri" onclick="saveCfg()">সেভ করুন</button>
+ </details>
+</div>
+<div class="card">
+ <details><summary>তাপমাত্রা সেন্সর সেটিং</summary>
+  <label>সেন্সরের ধরন</label>
+  <select id="tt"><option value="0">LM35</option><option value="1">NTC থার্মিস্টর (১০k)</option></select>
+  <label>সংশোধন (°C, যেমন -2 বা 1.5)</label>
+  <input id="to" type="number" step="0.1" value="0">
+  <button class="btn pri" onclick="saveTemp()">সেভ করুন</button>
+ </details>
+</div>
+<div class="card">
+ <details><summary>সেন্সর পরীক্ষা ও আলোর ক্যালিব্রেশন</summary>
+  <div class="hint" id="dg">--</div>
+  <div class="hint" id="th"></div>
+  <div class="two"><button class="btn" onclick="cal('d')">এখন অন্ধকার (০%)</button><button class="btn" onclick="cal('b')">এখন উজ্জ্বল (১০০%)</button></div>
+  <button class="btn" style="margin-top:8px" onclick="cal('reset')">ক্যালিব্রেশন রিসেট</button>
+  <div class="hint">LDR হাত দিয়ে ঢেকে অন্ধকার করে প্রথম বোতাম চাপুন। স্বাভাবিক উজ্জ্বল আলোতে দ্বিতীয় বোতাম চাপুন।</div>
+ </details>
+</div>
+<div class="card">
+ <details><summary>সেন্সরের পিন (GPIO)</summary>
+  <label>PIR</label><select id="pp"></select>
+  <label>LDR (আলো)</label><select id="pl"></select>
+  <label>IR রিসিভার</label><select id="pi"></select>
+  <label>তাপমাত্রা</label><select id="pt"></select>
+  <div class="hint">আলো ও তাপমাত্রার পিন শুধু 32, 33, 34, 35, 36, 39 হতে পারে। চারটির পিন আলাদা হতে হবে। তার বদলালে এখানেও বদলান, বোর্ড রিস্টার্ট লাগবে না।</div>
+  <button class="btn pri" onclick="savePins()">সেভ করুন</button>
+ </details>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const DL=[4,5,16,17,18,25,32,33,34,35,36,39],AL=[32,33,34,35,36,39];
+function fillSel(id,list,cur){const e=$(id);e.innerHTML='';list.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent='GPIO '+v;e.appendChild(o);});e.value=cur;}
+let D=null,built=false;
+function say(t){$('msg').textContent=t;setTimeout(()=>{if($('msg').textContent===t)$('msg').textContent='';},3000);}
+const K=new URLSearchParams(location.search).get('k')||'';
+function kq(p){return p+(p.indexOf('?')<0?'?':'&')+'k='+encodeURIComponent(K);}
+function get(p){return fetch(kq(p)).then(r=>r.json());}
+function build(){
+  const box=$('relays');box.innerHTML='';
+  for(let i=0;i<D.r.length;i++){
+    const R=D.rules[i];
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=
+    '<div class="row"><b>Relay '+(i+1)+'</b><button class="tg" id="tg'+i+'" onclick="tgl('+i+')">--</button></div>'+
+    '<details><summary>অটোমেশন ও রিমোট</summary>'+
+    '<label>IR রিমোট বাটন</label><div class="two"><span id="irl'+i+'">--</span><button class="btn" onclick="learn('+i+')">শেখান</button><button class="btn" onclick="unlearn('+i+')">মুছুন</button></div>'+
+    '<label>অটোমেশন ধরন</label><select id="m'+i+'" onchange="vis('+i+')"><option value="0">নেই</option><option value="1">PIR মোশন</option><option value="2">আলো (LDR)</option><option value="3">PIR মোশন + আলোর শর্ত</option><option value="4">তাপমাত্রা</option></select>'+
+    '<div id="box'+i+'">'+
+    '<label>শর্ত মিললে রিলে</label><select id="a'+i+'"><option value="0">চালু হবে</option><option value="1">বন্ধ হবে</option></select>'+
+    '<label>কতক্ষণ (০ = ফেরত যাবে না)</label><div class="two"><input id="s'+i+'" type="number" min="0" value="1"><select id="u'+i+'"><option value="1">সেকেন্ড</option><option value="60">মিনিট</option></select></div>'+
+    '<div id="lb'+i+'"><label>আলোর শর্ত ও সীমা (%)</label><div class="two"><select id="c'+i+'"><option value="0">আলো কম হলে</option><option value="1">আলো বেশি হলে</option></select><input id="p'+i+'" type="number" min="0" max="100" value="30"></div></div>'+
+    '<div class="hint" id="h'+i+'"></div>'+
+    '</div>'+
+    '<button class="btn pri" onclick="save('+i+')">সেভ করুন</button>'+
+    '</details>';
+    box.appendChild(c);
+    $('m'+i).value=R.m;$('a'+i).value=R.a;$('c'+i).value=R.c;$('p'+i).value=R.p;
+    if(R.s>0&&R.s%60===0){$('s'+i).value=R.s/60;$('u'+i).value=60;}else{$('s'+i).value=R.s;$('u'+i).value=1;}
+    vis(i);
+  }
+  $('tt').value=D.tt;$('to').value=D.to;$('sen').value=D.sen;$('bn').value=D.bn;
+  fillSel('pp',DL,D.pins[0]);fillSel('pl',AL,D.pins[1]);fillSel('pi',DL,D.pins[2]);fillSel('pt',AL,D.pins[3]);
+}
+function vis(i){
+  const m=$('m'+i).value;
+  $('box'+i).style.display=m==='0'?'none':'block';
+  $('lb'+i).style.display=(m==='2'||m==='3'||m==='4')?'block':'none';
+  const h={'1':'মোশন পেলে রিলে কাজ করবে। শেষ মোশনের পর নির্ধারিত সময় গেলে আগের অবস্থায় ফিরবে।',
+  '2':'আলোর শর্ত মিললে রিলে কাজ করবে, শর্ত শেষ হলে ফিরবে। সময় দিলে ওই সময় পরেই ফিরে যাবে। LDR সেন্সর ওই লাইটের আলো থেকে দূরে রাখুন, নইলে লাইট জ্বললে আলো বেড়ে লাইট নিভে যাবে।',
+  '3':'আলোর শর্ত মিললে এবং মোশন পেলে রিলে কাজ করবে (যেমন অন্ধকারে মানুষ এলে লাইট জ্বলবে)।'};
+  $('h'+i).textContent=(h[m]||'')+' অটো মোড চালু থাকতে হবে।';
+}
+function saveCfg(){get('/cfg?sen='+$('sen').value+'&bn='+encodeURIComponent($('bn').value)).then(d=>{D=d;say('সেভ হয়েছে');});}
+function update(){
+  $('light').textContent=D.light+'%';$('lbar').style.width=D.light+'%';
+  $('pir').textContent=D.pir?'মোশন আছে':'নেই';
+  $('temp').textContent=D.temp===null?'--':D.temp+'°C';
+  $('ir').textContent=D.ir||'--';
+  const a=$('au');a.className='tg au'+(D.auto?' on':'');a.textContent=D.auto?'চালু':'বন্ধ';
+  for(let i=0;i<D.r.length;i++){
+    const t=$('tg'+i);t.className='tg'+(D.r[i]?' on':'');t.textContent=D.r[i]?'চালু':'বন্ধ';
+    const ir=D.rules[i].ir;
+    $('irl'+i).textContent=D.learn===i?'রিমোটের বাটন চাপুন...':(ir?('কোড '+ir):'সেট নেই');
+  }
+  const g=D.dg;
+  $('dg').textContent='PIR পিন: '+(g.pl?'HIGH':'LOW')+' | IR পিন: '+(g.il?'HIGH':'LOW')+' (সংকেত '+g.ic+') | LDR: '+g.lmv+' mV, '+g.lr+' Ω | তাপমাত্রা পিন: '+g.tmv+' mV';
+  let h='';
+  if(D.tt===0&&g.tmv>=850)h='তাপমাত্রা পিনে '+g.tmv+' mV, LM35-এর জন্য এটা খুব বেশি। সম্ভবত NTC লাগানো আছে, ওপরে NTC বেছে সেভ করুন।';
+  else if(D.tt===1&&g.tmv<400)h='তাপমাত্রা পিনে মাত্র '+g.tmv+' mV, NTC-র জন্য কম। সম্ভবত LM35 লাগানো, অথবা তার ঢিলা।';
+  else if(g.tmv<5)h='তাপমাত্রা পিনে প্রায় ০ mV। তার ঢিলা বা সেন্সর লাগানো হয়নি।';
+  $('th').textContent=h;
+}
+function load(){get('/data').then(j=>{D=j;if(!built){build();built=true;}update();}).catch(()=>{});}
+function tgl(i){fetch(kq('/toggle?i='+i)).then(()=>load());}
+function au(){fetch(kq('/setauto?v='+(D.auto?0:1))).then(()=>load());}
+function learn(i){fetch(kq('/learn?i='+i)).then(()=>load());}
+function unlearn(i){fetch(kq('/unlearn?i='+i)).then(()=>load());}
+function save(i){
+  const s=Math.min(65535,Math.round((+$('s'+i).value||0)*(+$('u'+i).value)));
+  const p=Math.min(100,Math.max(0,+$('p'+i).value||0));
+  get('/rule?i='+i+'&m='+$('m'+i).value+'&a='+$('a'+i).value+'&s='+s+'&p='+p+'&c='+$('c'+i).value)
+   .then(j=>{D=j;update();say('Relay '+(i+1)+' সেভ হয়েছে');});
+}
+function savePins(){
+  get('/pins?p='+$('pp').value+'&l='+$('pl').value+'&i='+$('pi').value+'&t='+$('pt').value)
+   .then(j=>{D=j;update();say(j.perr?'পিন সেভ হয়নি, চারটি পিন আলাদা হতে হবে':'পিন সেভ হয়েছে');});
+}
+function cal(k){get('/ldrcal?'+k+'=1').then(j=>{D=j;update();say('আলোর ক্যালিব্রেশন হয়েছে');});}
+function saveTemp(){
+  get('/temp?tt='+$('tt').value+'&to='+(+$('to').value||0)).then(j=>{D=j;update();say('তাপমাত্রা সেটিং সেভ হয়েছে');});
+}
+load();setInterval(load,1500);
+</script></body></html>
+)rawliteral";
+
+void sysProvEvent(arduino_event_t *sys_event) {
+  switch (sys_event->event_id) {
+    case ARDUINO_EVENT_PROV_START:
+      Serial.printf("\nProvisioning started. Name: %s  PoP: %s\n", service_name, pop);
+      WiFiProv.printQR(service_name, pop, "ble");
+      break;
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+    case ARDUINO_EVENT_PROV_INIT:         WiFiProv.disableAutoStop(10000); break;
+    case ARDUINO_EVENT_PROV_CRED_SUCCESS: WiFiProv.endProvision(); break;
+#endif
+    default:;
+  }
+}
+
+void schedTick() {
+  time_t now = time(nullptr);
+  if (now < 1700000000L) return;               // ঘড়ি এখনও ঠিক হয়নি
+  time_t lt = now + tzOffset;
+  struct tm tmv;
+  gmtime_r(&lt, &tmv);
+  int key = tmv.tm_yday * 1440 + tmv.tm_hour * 60 + tmv.tm_min;
+  if (key == lastSchedKey) return;
+  lastSchedKey = key;
+  for (int i = 0; i < NRELAY; i++) {
+    for (int k = 0; k < 3; k++) {
+      Sched &sc = sched[i][k];
+      if (!sc.e || sc.h != tmv.tm_hour || sc.m != tmv.tm_min) continue;
+      if (!(sc.d & (1 << tmv.tm_wday))) continue;
+      rs[i].active = false;
+      setRelay(i, sc.a == 1);
+    }
+  }
+}
+
+void fanApply(int c) {
+  for (int k = 0; k < 3; k++) {
+    bool on = (fanMode[c] != 0 && fanSpeed[c] == k + 1);
+    bool level = RELAY_ACTIVE_LOW ? !on : on;
+    digitalWrite(fanPins[c][k], level ? HIGH : LOW);
+  }
+  if (fsw[c]) fsw[c]->updateAndReportParam(ESP_RMAKER_DEF_POWER_NAME, fanSpeed[c] > 0);
+}
+
+void fanSet(int c, int sp) {
+  if (sp < 0) sp = 0;
+  if (sp > 3) sp = 3;
+  int old = fanSpeed[c];
+  if (sp > 0) fanLast[c] = sp;
+  fanSpeed[c] = sp;
+  if (old != sp && old > 0 && sp > 0) {      // এক ধাপ থেকে আরেক ধাপে যাওয়ার আগে সব বন্ধ
+    for (int k = 0; k < 3; k++) digitalWrite(fanPins[c][k], RELAY_ACTIVE_LOW ? HIGH : LOW);
+    delay(120);
+  }
+  fanApply(c);
+}
+
+void write_callback(Device *device, Param *param, const param_val_t val, void *priv_data, write_ctx_t *ctx) {
+  const char *dn = device->getDeviceName();
+  if (strcmp(param->getParamName(), "Power") != 0) return;
+  for (int i = 0; i < NRELAY; i++) {
+    if (strcmp(dn, names[i]) == 0) {
+      rs[i].active = false;
+      setRelayCore(i, val.val.b);
+    }
+  }
+  if (strcmp(dn, names[4]) == 0) setAutoCore(val.val.b);
+  for (int c = 0; c < NFAN; c++) {
+    if (fanMode[c] && strcmp(dn, c == 0 ? "Relay 5" : "Relay 6") == 0) fanSet(c, val.val.b ? fanLast[c] : 0);
+  }
+  param->updateAndReport(val);
+}
+
+void setup() {
+  Serial.begin(115200);
+  Serial.printf("Flash size: %u MB\n", (unsigned)(ESP.getFlashChipSize() / 1048576));
+  prefs.begin("senap", false);
+  autoMode = prefs.getBool("auto", false);
+  loadRules();
+  resetRuntime();
+  for (int i = 0; i < NRELAY; i++) {
+    relayState[i] = prefs.getBool(("r" + String(i)).c_str(), false);
+    pinMode(relayPins[i], OUTPUT);
+    applyRelay(i);
+    pinMode(buttonPins[i], INPUT_PULLUP);
+    lastBtn[i] = HIGH;
+  }
+  pinMode(gpio_reset, INPUT);
+  applyPins();
+  for (int c = 0; c < NFAN; c++) {
+    if (!fanMode[c]) continue;
+    for (int k = 0; k < 3; k++) pinMode(fanPins[c][k], OUTPUT);
+    fanApply(c);
+  }
+
+  Node my_node;
+  my_node = RMaker.initNode("SENAP BD Node");
+  for (int i = 0; i < 5; i++) {
+    sw[i] = new Switch(names[i], NULL);
+    sw[i]->addCb(write_callback);
+    if (i == 4) {
+      ipParam = new Param("LocalIP", "custom.param.localip", value("0.0.0.0"), PROP_FLAG_READ);
+      sw[i]->addParam(*ipParam);
+    }
+    my_node.addDevice(*sw[i]);
+  }
+  for (int c = 0; c < NFAN; c++) {
+    if (!fanMode[c]) continue;
+    fsw[c] = new Switch(c == 0 ? "Relay 5" : "Relay 6", NULL);
+    fsw[c]->addCb(write_callback);
+    my_node.addDevice(*fsw[c]);
+  }
+  RMaker.enableTZService();
+  RMaker.enableSystemService(SYSTEM_SERV_FLAGS_ALL, 2, 2, 2);
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  WiFiProv.initProvision(PROV_SCHEME_BLE, PROV_HANDLER_FREE);
+#endif
+  RMaker.start();
+  WiFi.onEvent(sysProvEvent);
+  WiFiProv.beginProvision(PROV_SCHEME_BLE, PROV_HANDLER_FREE,
+                          PROV_SECURITY_1, pop, service_name);
+
+  for (int i = 0; i < NRELAY; i++) reportParam(i, relayState[i]);
+  reportParam(4, autoMode);
+
+  onAuth("/", []() { server.send_P(200, "text/html", PAGE); });
+  onAuth("/state", []() { sendText(stateStr()); });
+  onAuth("/data", []() { sendJson(dataJson()); });
+  onAuth("/toggle", []() {
+    if (server.hasArg("i")) {
+      int i = server.arg("i").toInt();
+      if (i >= 0 && i < NRELAY) toggleRelay(i);
+    }
+    sendText(stateStr());
+  });
+  onAuth("/set", []() {
+    if (server.hasArg("i") && server.hasArg("v")) {
+      int i = server.arg("i").toInt();
+      bool v = server.arg("v").toInt() == 1;
+      if (i >= 0 && i < NRELAY) {
+        rs[i].active = false;
+        setRelay(i, v);
       }
-    });
-    const unmatched = localIps.filter(ip => !used[ip]);
-    const cloudOnly = list.filter(x => !x.local);
-    if(unmatched.length === 1 && cloudOnly.length === 1){
-      const ip = unmatched[0];
-      const k = list.indexOf(cloudOnly[0]);
-      const node = localNode(cloudOnly[0].cloudId, cloudOnly[0].name, ip, localState[ip]);
-      list[k] = node;
-      used[ip] = true;
-      cloudCache[node.cloudId] = {name: node.name, ip: ip};
-      saveCloudCache();
     }
-  }
-  localIps.forEach(ip => {
-    if(!used[ip]) list.push(localNode(null, nameForIp(ip), ip, localState[ip]));
+    sendText(stateStr());
   });
-  return list;
-}
-function applyHold(list){
-  const now = Date.now();
-  list.forEach(n => n.devices.forEach(d => {
-    const key = n.id + '|' + d.name;
-    const h = hold[key];
-    if(!h) return;
-    if(d.on === h.val || now > h.until) delete hold[key];
-    else d.on = h.val;
-  }));
-}
-
-/* ---------- নাম বদলানো ---------- */
-function labelKeys(n, devName){
-  const ks = [n.id + '|' + devName];
-  if(n.ip) ks.push('ip:' + n.ip + '|' + devName);
-  return ks;
-}
-function labelOf(n, devName){
-  const ks = labelKeys(n, devName);
-  for(let i = 0; i < ks.length; i++){ if(labels[ks[i]]) return labels[ks[i]]; }
-  return devName;
-}
-let dlgRule = null;
-function ruleUi(){
-  const m = $('rm').value;
-  $('rbox').hidden = m === '0';
-  $('rlt').hidden = !(m === '2' || m === '3' || m === '4');
-  const t = m === '4';
-  $('ru').textContent = t ? '°C' : '%';
-  $('rcl').textContent = t ? 'তাপমাত্রার শর্ত ও সীমা' : 'আলোর শর্ত ও সীমা';
-  const c = $('rc').value || '0';
-  $('rc').innerHTML = '<option value="0">' + (t ? 'তাপমাত্রা কম হলে' : 'আলো কম হলে') + '</option><option value="1">' + (t ? 'তাপমাত্রা বেশি হলে' : 'আলো বেশি হলে') + '</option>';
-  $('rc').value = c;
-}
-function setTm(sec){ $('tmS').textContent = sec > 0 ? 'বাকি: ' + Math.ceil(sec / 60) + ' মিনিট' : 'কোনো টাইমার নেই'; }
-async function timerSet(cancel){
-  if(!dlgRule) return;
-  const m = cancel ? 0 : (parseInt($('tmM').value, 10) || 0);
-  if(!cancel && m < 1){ say('কত মিনিট পর তা লিখুন', true); return; }
-  try{ const D = JSON.parse(await getText(dlgRule.ip, '/timer?i=' + dlgRule.i + '&m=' + m + '&v=' + $('tmV').value, 2000)); setTm(D.tm[dlgRule.i]); }
-  catch(e){ say('টাইমার সেট হয়নি', true); }
-}
-function fillRule(R){
-  $('rir').textContent = R.ir ? 'শেখানো আছে' : 'শেখানো নেই';
-  $('rm').value = R.m; $('ra').value = R.a; $('rp').value = R.p; $('rs').value = R.s;
-  ruleUi(); $('rc').value = R.c;
-}
-async function openRename(n, devName){
-  dlgKey = JSON.stringify({id: n.id, ip: n.ip || '', dev: devName});
-  $('dlgOld').textContent = 'আগের নাম: ' + devName;
-  $('dlgIn').value = labelOf(n, devName) === devName ? '' : labelOf(n, devName);
-  const idx = NAMES.indexOf(devName);
-  dlgRule = null; $('rsec').hidden = true;
-  $('dlg').hidden = false;
-  if(n.local && n.ip && idx >= 0 && idx < 4){
-    try{
-      const D = JSON.parse(await getText(n.ip, '/data', 2000));
-      dlgRule = {ip: n.ip, i: idx};
-      fillRule(D.rules[idx]); setTm(D.tm ? D.tm[idx] : 0); $('rsec').hidden = false;
-    }catch(e){ say('ডিভাইসের অটোমেশন এখন খোলা যাচ্ছে না', true); }
-  }
-}
-async function learnIr(){
-  if(!dlgRule) return;
-  const r = dlgRule; $('rir').textContent = 'রিমোটের বোতাম চাপুন (২০ সেকেন্ড)...';
-  try{
-    await getText(r.ip, '/learn?i=' + r.i, 2000);
-    for(let k = 0; k < 22 && dlgRule === r; k++){
-      await new Promise(f => setTimeout(f, 1000));
-      const D = JSON.parse(await getText(r.ip, '/data', 2000));
-      if(D.learn === -1){ if(dlgRule === r) $('rir').textContent = D.rules[r.i].ir ? 'শেখানো আছে' : 'শেখানো নেই'; return; }
+  onAuth("/auto", []() {
+    setAutoCore(!autoMode);
+    reportParam(4, autoMode);
+    sendText(stateStr());
+  });
+  onAuth("/setauto", []() {
+    if (server.hasArg("v")) {
+      setAutoCore(server.arg("v").toInt() == 1);
+      reportParam(4, autoMode);
     }
-    if(dlgRule === r) $('rir').textContent = 'শেখা হয়নি, আবার চেষ্টা করুন';
-  }catch(e){ if(dlgRule === r) $('rir').textContent = 'ডিভাইসের সাথে যোগ হয়নি'; }
-}
-async function unlearnIr(){
-  if(!dlgRule) return;
-  try{ const D = JSON.parse(await getText(dlgRule.ip, '/unlearn?i=' + dlgRule.i, 2000)); $('rir').textContent = D.rules[dlgRule.i].ir ? 'শেখানো আছে' : 'শেখানো নেই'; }catch(e){ say('মোছা যায়নি', true); }
-}
-async function saveRule(){
-  if(!dlgRule || $('rsec').hidden) return true;
-  const q = '/rule?i=' + dlgRule.i + '&m=' + $('rm').value + '&a=' + $('ra').value + '&c=' + $('rc').value +
-            '&p=' + (parseInt($('rp').value, 10) || 0) + '&s=' + (parseInt($('rs').value, 10) || 0);
-  try{ await getText(dlgRule.ip, q, 2500); return true; }
-  catch(e){ say('অটোমেশন সেভ হয়নি। ডিভাইস কাছে আছে কিনা দেখুন।', true); return false; }
-}
-function closeDlg(){ $('dlg').hidden = true; dlgKey = ''; dlgRule = null; }
-async function saveRename(reset){
-  if(!dlgKey) return;
-  if(!reset && !(await saveRule())) return;
-  const o = JSON.parse(dlgKey);
-  const val = reset ? '' : $('dlgIn').value.trim();
-  const ks = [o.id + '|' + o.dev];
-  if(o.ip) ks.push('ip:' + o.ip + '|' + o.dev);
-  ks.forEach(k => { if(val) labels[k] = val; else delete labels[k]; });
-  store('senap_labels', JSON.stringify(labels));
-  closeDlg();
-  lastSig = '';
-  render();
-}
-async function allOff(n){
-  const fake = {setAttribute(){}};
-  n = lastList.find(x => x.id === n.id) || n;
-  for(const d of n.devices){
-    if(d.name !== 'Auto Mode' && d.on) await toggle(n, d.name, false, fake);
-  }
-}
-
-/* ---------- দেখানো ---------- */
-function drawNodes(list){
-  const box = $('nodes'); box.innerHTML = '';
-  if(!list.length){
-    const p=document.createElement('p'); p.className='mute';
-    p.textContent='কোনো ডিভাইস পাওয়া যায়নি। ফোনটি ডিভাইসের Wi-Fi-তে যুক্ত রাখুন অথবা উপরের ↻ বোতাম চাপুন।';
-    box.appendChild(p); return;
-  }
-  list.forEach(n=>{
-    const sec=document.createElement('section'), head=document.createElement('div');
-    head.className='nodehead';
-    const title=document.createElement('h2'); title.textContent=n.name;
-    const right=document.createElement('div'); right.className='nodebtns';
-    if(n.online && n.devices.some(d=>d.name!=='Auto Mode')){
-      const off=document.createElement('button'); off.className='mini'; off.type='button'; off.textContent='সব বন্ধ';
-      off.addEventListener('click',()=>allOff(n)); right.appendChild(off);
-    }
-    head.append(title,right); sec.appendChild(head);
-    const grid=document.createElement('div'); grid.className='relay-grid';
-    n.devices.forEach((d,idx)=>{
-      const card=document.createElement('div');
-      card.dataset.dev=d.name;
-      card.className='relay-card'+(d.on?' is-on':'')+(d.name==='Auto Mode'?' auto-card':'');
-      const top=document.createElement('div'); top.className='relay-top';
-      const info=document.createElement('div'), icon=document.createElement('div');
-      icon.className='relay-icon'; icon.textContent=d.name==='Auto Mode'?'✧':['☼','◉','▣','⌂'][idx]||'⌁';
-      const nm=document.createElement('div'); nm.className='relay-name'; nm.textContent=labelOf(n,d.name);
-      const hint=document.createElement('div'); hint.className='relay-hint'; hint.textContent=d.name==='Auto Mode'?'স্বয়ংক্রিয় নিয়ন্ত্রণ':(d.on?'চালু আছে':'বন্ধ আছে');
-      info.append(nm,hint); top.append(icon,info);
-      const sw=document.createElement('button'); sw.className='sw'; sw.type='button'; sw.setAttribute('role','switch');
-      sw.setAttribute('aria-label',d.name); sw.setAttribute('aria-checked',d.on?'true':'false'); sw.disabled=!n.online;
-      sw.addEventListener('click',()=>{
-        const cur=sw.getAttribute('aria-checked')==='true'; toggle(n,d.name,!cur,sw);
-        card.classList.toggle('is-on',!cur); hint.textContent=!cur?'চালু আছে':'বন্ধ আছে';
-      });
-      top.appendChild(sw); card.appendChild(top);
-      if(d.name!=='Auto Mode'){
-        let timer=null, sx=0, sy=0;
-        const end=()=>clearTimeout(timer);
-        card.addEventListener('pointerdown',e=>{
-          if(e.target.closest('.sw')) return;
-          sx=e.clientX; sy=e.clientY; clearTimeout(timer);
-          timer=setTimeout(()=>{ if(navigator.vibrate) navigator.vibrate(30); openRename(n,d.name); },2200);
-        });
-        card.addEventListener('pointermove',e=>{ if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>12) end(); });
-        ['pointerup','pointerleave','pointercancel'].forEach(t=>card.addEventListener(t,end));
-        card.addEventListener('contextmenu',e=>e.preventDefault());
+    sendText(stateStr());
+  });
+  onAuth("/rule", []() {
+    if (server.hasArg("i")) {
+      int i = server.arg("i").toInt();
+      if (i >= 0 && i < NRELAY) {
+        if (server.hasArg("m")) rules[i].mode = constrain(server.arg("m").toInt(), 0, 4);
+        if (server.hasArg("a")) rules[i].act = constrain(server.arg("a").toInt(), 0, 1);
+        if (server.hasArg("s")) rules[i].sec = constrain(server.arg("s").toInt(), 0, 65535);
+        if (server.hasArg("p")) rules[i].pct = constrain(server.arg("p").toInt(), 0, 100);
+        if (server.hasArg("c")) rules[i].cond = constrain(server.arg("c").toInt(), 0, 1);
+        saveRule(i);
+        resetRuntime();
       }
-      grid.appendChild(card);
-    });
-    sec.dataset.id=n.id;
-    if(n.local){
-      const p=document.createElement('div'); p.className='sensors';
-      p.innerHTML='<div>মোশন<b data-s="m">--</b></div><div>আলো<b data-s="l">--</b></div><div>তাপমাত্রা<b data-s="t">--</b></div>';
-      sec.appendChild(p);
     }
-    sec.appendChild(grid); box.appendChild(sec);
+    sendJson(dataJson());
   });
-}
-function render(){
-  const list = buildList();
-  applyHold(list);
-  lastList = list;
-  list.sort((a, b) => String(a.id).localeCompare(String(b.id)));
-  const sig = JSON.stringify([list.map(n => [n.id, n.name, n.ip, n.cloudId, n.online, !!n.local, n.devices.map(d => d.name)]), labels]);
-  if(sig !== lastSig){
-    lastSig = sig;
-    drawNodes(list);
-  }
-  list.forEach(n => {
-    const sec = [...$('nodes').children].find(x => x.dataset.id === n.id);
-    if(!sec) return;
-    n.devices.forEach(d => {
-      const card = [...sec.querySelectorAll('.relay-card')].find(c => c.dataset.dev === d.name);
-      const sw = card.querySelector('.sw');
-      if((sw.getAttribute('aria-checked') === 'true') === d.on) return;
-      sw.setAttribute('aria-checked', d.on ? 'true' : 'false');
-      card.classList.toggle('is-on', d.on);
-      if(d.name !== 'Auto Mode') card.querySelector('.relay-hint').textContent = d.on ? 'চালু আছে' : 'বন্ধ আছে';
-    });
-    const sd = localSensors[n.ip], box = sec.querySelector('.sensors');
-    if(box) box.hidden = !!sd && sd.sen === 0;
-    if(!sd || !box) return;
-    const put = (k, v) => { box.querySelector('[data-s="' + k + '"]').textContent = v; };
-    put('m', sd.pir ? 'আছে' : 'নেই');
-    put('l', sd.light === null || sd.light === undefined ? '--' : Math.round(sd.light) + '%');
-    put('t', sd.temp === null || sd.temp === undefined ? '--' : Number(sd.temp).toFixed(1) + '°C');
-  });
-  $('setBtn').disabled = false;
-  $('loginForm').hidden = loggedIn;
-  $('loggedBox').hidden = !loggedIn;
-  $('who').textContent = loggedIn ? email : '';
-  if(!list.length && !scanning && !discovering && !loggedIn && !autoOpened && (!NATIVE || discFails >= 1)){
-    $('connBox').open = true;
-    autoOpened = true;
-  }
-}
-
-/* ---------- সুইচ চালানো: ঘরে থাকলে সরাসরি, নইলে সঙ্গে সঙ্গে ইন্টারনেট ---------- */
-async function toggle(node, dev, val, b){
-  b.setAttribute('aria-checked', val ? 'true' : 'false');
-  const key = node.id + '|' + dev;
-  hold[key] = {val: val, until: Date.now() + 4000};
-  const idx = NAMES.indexOf(dev);
-
-  if(pathMode !== 'cloud' && node.local && node.ip && idx >= 0){
-    try{
-      const path = idx < 4
-        ? '/set?i=' + idx + '&v=' + (val ? 1 : 0)
-        : '/setauto?v=' + (val ? 1 : 0);
-      await getText(node.ip, path, 650);
-      say('');
-      setTimeout(localLoop, 80);
-      return;
-    }catch(e){}
-  }
-  if(pathMode === 'local'){
-    delete hold[key];
-    say('ডিভাইসে কমান্ড যায়নি। ঘরের Wi-Fi দেখুন।', true);
-    localLoop();
-    return;
-  }
-  if(!loggedIn || !node.cloudId){
-    delete hold[key];
-    say('এখন ডিভাইস পাওয়া যাচ্ছে না। ঘরের Wi-Fi বা লগইন ও ইন্টারনেট দেখুন।', true);
-    render();
-    return;
-  }
-  const payload = {};
-  payload[dev] = {Power: val};
-  try{
-    const r = await call('PUT', '/user/nodes/params', [{node_id: node.cloudId, payload: payload}]);
-    const j = await r.json().catch(() => ({}));
-    if(!r.ok || j.status === 'failure'){
-      delete hold[key];
-      say('কমান্ড যায়নি: ' + (j.description || r.status), true);
-    }else{
-      say('');
-    }
-  }catch(e){
-    delete hold[key];
-    say('সংযোগ নেই: ' + e.message, true);
-  }
-  setTimeout(() => { lastCloud = 0; cloudLoop(); }, 700);
-  setTimeout(() => { lastCloud = 0; cloudLoop(); }, 2500);
-}
-
-/* ---------- দুটি আলাদা চক্র: ঘরের পথ ও ইন্টারনেটের পথ ---------- */
-function cloudKnowsIps(){
-  return cloudOk && !!cloudList && cloudList.length > 0 && cloudList.every(n => !!nodeIp(n));
-}
-function nativeDiscover(){
-  return new Promise(resolve => {
-    let done = false;
-    const fin = list => { if(!done){ done = true; resolve(list || []); } };
-    window.__disc = fin;
-    try{ Android.discover(); }catch(e){ fin([]); }
-    setTimeout(() => fin([]), 7000);
-  });
-}
-async function runDiscover(){
-  if(discovering) return 0;
-  discovering = true;
-  lastDisc = Date.now();
-  let n = 0;
-  try{
-    const list = await nativeDiscover();
-    list.forEach(x => { if(x && validIP(x.ip)){ addIp(x.ip, false); n++; } });
-  }finally{
-    discovering = false;
-  }
-  return n;
-}
-function maybeScan(){
-  if(NATIVE){
-    // অ্যাপ নিজেই নেটওয়ার্কে ডাক দিয়ে ডিভাইস চেনে (কয়েক সেকেন্ডে), ঠিকানা ধরে ধরে খোঁজা লাগে না
-    if(discovering || scanning || Date.now() - lastDisc < 5000) return;
-    runDiscover().then(n => {
-      discFails = n ? 0 : discFails + 1;
-      setTimeout(localLoop, 100);
-      if(!n && discFails >= 4 && !scanning && Date.now() - lastScan > 120000 && !cloudKnowsIps()){
-        runScan(false).then(() => setTimeout(localLoop, 200));   // শেষ ভরসা
+  onAuth("/learn", []() {
+    if (server.hasArg("i")) {
+      int i = server.arg("i").toInt();
+      if (i >= 0 && i < NRELAY) {
+        learnIdx = i;
+        learnUntil = millis() + 20000UL;
       }
-    });
-    return;
-  }
-  if(scanning) return;
-  const gap = cloudKnowsIps() ? 180000 : 60000;
-  if(Date.now() - lastScan < gap) return;
-  runScan(false).then(() => setTimeout(localLoop, 200));
-}
-async function localLoop(){
-  if(localBusy) return;
-  localBusy = true;
-  try{
-    localState = pathMode === 'cloud' ? {} : await probeAll();
-    if(pathMode !== 'cloud' && Object.keys(localState).length === 0) maybeScan();
-    render();
-  }finally{
-    localBusy = false;
-  }
-}
-async function cloudLoop(){
-  if(cloudBusy || pathMode === 'local') return;
-  cloudBusy = true;
-  try{
-    if(!loggedIn && Date.now() - lastLoginTry > 20000){
-      lastLoginTry = Date.now();
-      loggedIn = await tryAutoLogin();
     }
-    if(loggedIn){
-      const covered = !!cloudList && cloudList.length > 0 && cloudList.every(n => {
-        const ip = nodeIp(n);
-        return ip && localState[ip];
-      });
-      if(!covered || Date.now() - lastCloud > 30000) await cloudRefresh();
-    }
-    render();
-  }finally{
-    cloudBusy = false;
-  }
-}
-
-/* ---------- সংযোগ পরীক্ষা ---------- */
-async function diagnose(){
-  const pre = $('diag');
-  pre.hidden = false;
-  pre.textContent = 'পরীক্ষা চলছে...';
-  const out = [];
-  out.push('অ্যাপের ধরন: ' + (NATIVE ? 'পূর্ণ অ্যাপ (স্বয়ংক্রিয় চেনা চালু)' : 'ব্রাউজার (স্বয়ংক্রিয় চেনা সীমিত)'));
-  if(NATIVE){ const nn = await runDiscover(); out.push('ডাক দিয়ে পাওয়া ডিভাইস: ' + nn + ' টি'); }
-  const ips = Object.keys(ipCache);
-  out.push('জানা IP: ' + (ips.length ? ips.join(', ') : 'নেই'));
-  out.push('লগইন: ' + (loggedIn ? 'আছে' : 'নেই') + ' | ইন্টারনেট: ' + (cloudOk ? 'ঠিক আছে' : 'পাওয়া যায়নি'));
-  if(cloudList) cloudList.forEach(n => out.push('অনলাইনে "' + n.name + '": ' + (nodeIp(n) || 'IP জানায়নি') + (n.online ? ' (অনলাইন)' : ' (অফলাইন)')));
-  for(const ip of ips){
-    const t0 = performance.now();
-    let res = 'সফল';
-    try{ await getText(ip, '/state', 1500); }
-    catch(e){ res = 'ব্যর্থ (' + ((e && e.name === 'AbortError') ? 'সাড়া নেই' : (e && e.message)) + ')'; }
-    const ms = Math.round(performance.now() - t0);
-    let extra = '';
-    if(res !== 'সফল'){
-      const r = await reach(ip, 800);
-      extra = r === 2 ? ' | ডিভাইস পৌঁছানো যায়, কিন্তু উত্তর পড়তে দিচ্ছে না' : (r === 1 ? ' | ডিভাইস সাড়া দিয়েছে কিন্তু বার্তা বুঝতে পারেনি' : ' | ডিভাইসে পৌঁছানো যায়নি');
-    }
-    out.push('সরাসরি ' + ip + ': ' + res + ' (' + ms + ' ms)' + extra);
-  }
-  out.push('দেখা নেটওয়ার্ক (ম্যানুয়াল): ' + (manualPrefixes.length ? manualPrefixes.join(', ') : 'নেই'));
-  if(scanInfo) out.push(scanInfo);
-  const fastEnv = await envFast();
-  out.push('অজানা ঠিকানায় সংযোগ: ' + (fastEnv ? 'সঙ্গে সঙ্গে ব্যর্থ হয় (দ্রুত নেটওয়ার্ক)' : 'সাড়া না এলে অপেক্ষা করে (সাধারণ)'));
-  const t1 = performance.now();
-  let blocked = false;
-  try{
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 600);
-    try{ await fetch('http://192.168.254.253/', {mode: 'no-cors', signal: ctl.signal}); }
-    finally{ clearTimeout(t); }
-  }catch(e){
-    blocked = (e && e.name !== 'AbortError') && (performance.now() - t1 < 40);
-  }
-  out.push(blocked
-    ? 'ঘরের নেটওয়ার্ক: অ্যাপ/ব্রাউজার বাধা দিচ্ছে (অথবা ফোনে Wi-Fi/হটস্পট নেই)'
-    : 'ঘরের নেটওয়ার্ক: বাধা নেই');
-  pre.textContent = out.join('\n');
-}
-
-/* ---------- সেটিংস (ডিভাইসের নিজস্ব পেজ) ---------- */
-function showSettings(ip){
-  $('settingsExtras').hidden = true; $('devBtn').hidden = true;
-  $('chooser').hidden = true;
-  $('sframe').hidden = false;
-  $('sname').textContent = 'সেটিংস (' + ip + ')';
-  $('sframe').src = 'http://' + ip + '/' + (read('senap_key') ? '?k=' + encodeURIComponent(read('senap_key')) : '');
-  $('setview').hidden = false;
-}
-function openSettings(){
-  $('sframe').hidden = true; $('chooser').hidden = true;
-  $('settingsExtras').hidden = false; $('devBtn').hidden = false;
-  $('sname').textContent = 'সেটিংস';
-  $('connBox').open = true; $('setview').hidden = false;
-  buildSrc();
-}
-function openDevicePage(){
-  const ips = Object.keys(localState);
-  const ch = $('chooser');
-  ch.innerHTML = '';
-  $('settingsExtras').hidden = true; $('devBtn').hidden = true;
-  if(ips.length === 1){ showSettings(ips[0]); return; }
-  if(ips.length > 1){
-    $('sframe').hidden = true;
-    $('sname').textContent = 'কোন ডিভাইসের সেটিংস?';
-    const note = document.createElement('p');
-    note.className = 'mute';
-    note.textContent = 'ডিভাইসের সেটিংস খুলতে একটি ডিভাইস নির্বাচন করুন।';
-    ch.appendChild(note);
-    ips.forEach(ip => {
-      const b = document.createElement('button');
-      b.className = 'second';
-      b.type = 'button';
-      b.textContent = nameForIp(ip);
-      b.addEventListener('click', () => showSettings(ip));
-      ch.appendChild(b);
-    });
-    ch.hidden = false;
-    return;
-  }
-  $('sframe').src = 'about:blank';
-  $('sframe').hidden = true;
-  $('sname').textContent = 'সেটিংস';
-  const note = document.createElement('p');
-  note.className = 'mute';
-  note.textContent = 'ডিভাইসের উন্নত সেটিংস দেখতে ঘরের Wi-Fi-তে সংযুক্ত হয়ে ডিভাইস খুঁজুন। আপাতত নিচের সংযোগ ও লগইন সেটিংস ব্যবহার করতে পারবেন।';
-  ch.appendChild(note);
-  ch.hidden = false;
-  if(!ips.length) { openSettings(); say('এই Wi-Fi-তে কোনো ডিভাইস পাওয়া যায়নি', true); }
-}
-function closeSettings(){
-  if($('settingsExtras').hidden){ $('sframe').src = 'about:blank'; openSettings(); return; }
-  $('sframe').src = 'about:blank';
-  $('setview').hidden = true;
-  localLoop();
-}
-
-/* ---------- বোতামের কাজ ---------- */
-async function login(){
-  const em = $('email').value.trim();
-  const pw = $('pw').value;
-  if(!em || !pw){ say('ইমেইল ও পাসওয়ার্ড লিখুন', true); return; }
-  say('লগইন হচ্ছে...');
-  try{
-    const res = await doLogin(em, pw);
-    if(!res.ok){ say('লগইন হয়নি: ' + res.msg, true); return; }
-    store('senap_email', em);
-    store('senap_refresh', refresh);
-    if($('remember').checked) store('senap_pw', pw); else drop('senap_pw');
-    $('pw').value = '';
-    loggedIn = true;
-    lastCloud = 0;
-    say('');
-    $('warn').hidden = canStore();
-    cloudLoop();
-  }catch(e){
-    say('সংযোগ হয়নি: ' + e.message, true);
-  }
-}
-function logout(){
-  token = ''; refresh = ''; loggedIn = false; cloudList = null; cloudOk = false;
-  drop('senap_refresh'); drop('senap_pw');
-  say('');
-  render();
-}
-function saveManualIp(){
-  const v = $('ip').value.trim();
-  if(validIP(v)){
-    addIp(v, true);
-    say('IP সেভ হয়েছে');
-    localLoop();
-    return;
-  }
-  if(validPrefix(v)){
-    if(manualPrefixes.indexOf(v) < 0) manualPrefixes.unshift(v);
-    store('senap_prefixes', JSON.stringify(manualPrefixes.slice(0, 5)));
-    say('নেটওয়ার্ক ' + v + '.x সেভ হয়েছে, খোঁজা হচ্ছে...');
-    runScan(false).then(() => setTimeout(localLoop, 200));
-    return;
-  }
-  say('পুরো IP (192.168.1.50) বা নেটওয়ার্কের প্রথম তিন অংশ (192.168.1) লিখুন', true);
-}
-function rescan(wide){
-  if(scanning || discovering) return;
-  say('');
-  if(NATIVE && !wide){
-    runDiscover().then(n => { say(n ? '' : 'ডিভাইস মেলেনি। ডিভাইস চালু ও একই Wi-Fi-তে আছে কিনা দেখুন।', !n); setTimeout(localLoop, 100); });
-    return;
-  }
-  runScan(!!wide).then(() => setTimeout(localLoop, 200));
-}
-
-let installer = false, taps = 0, tapT = 0;
-function pinHash(p){ let h = 5381; const t = 'senap#' + p; for(let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return String(h); }
-function buildSrc(){
-  const box = $('srcList'); box.innerHTML = '';
-  $('keyIn').value = read('senap_key') || '';
-  const ips = Object.keys(localState);
-  if(ips.length < 2){ box.innerHTML = '<small class="help">একাধিক বোর্ড পাওয়া গেলে এখানে দেখাবে।</small>'; return; }
-  ips.forEach(ip => {
-    const row = document.createElement('div'); row.className = 'srow';
-    const nm = document.createElement('span'); nm.textContent = boardName(ip, 'SENAP BD');
-    const sel = document.createElement('select');
-    sel.innerHTML = '<option value="">নিজের সেন্সর</option>' + ips.filter(x => x !== ip).map(x => '<option value="' + x + '">' + boardName(x, 'SENAP BD') + '-এর সেন্সর</option>').join('');
-    sel.value = (localSensors[ip] && localSensors[ip].src) || '';
-    sel.addEventListener('change', async () => {
-      try{ await getText(ip, '/cfg?src=' + encodeURIComponent(sel.value), 2500); say('সেভ হয়েছে'); }
-      catch(e){ say('সেভ হয়নি, বোর্ড চালু আছে কিনা দেখুন', true); }
-    });
-    row.append(nm, sel); box.appendChild(row);
+    sendJson(dataJson());
   });
-}
-async function setKey(){
-  const nk = $('keyIn').value.trim();
-  if(nk.length < 4){ say('কী কমপক্ষে ৪ অক্ষরের হতে হবে', true); return; }
-  const ips = Object.keys(localState), bad = [];
-  for(const ip of ips){
-    try{ const r = JSON.parse(await getText(ip, '/setkey?nk=' + encodeURIComponent(nk), 2500)); if(!r.ok) bad.push(ip); }
-    catch(e){ bad.push(ip); }
-  }
-  if(bad.length){ say(bad.length + ' টি বোর্ডে কী সেট হয়নি। সেগুলো চালু করে আবার চাপুন।', true); return; }
-  store('senap_key', nk); say('কী সেট হয়েছে (' + ips.length + ' টি বোর্ড)');
-}
-function setInstaller(on){
-  installer = on; $('setBtn').hidden = !on; $('instOff').hidden = !on;
-  if(!on && !$('setview').hidden){ $('sframe').src = 'about:blank'; $('setview').hidden = true; }
-}
-function askPin(){
-  const has = !!read('senap_pin');
-  $('pinTitle').textContent = has ? 'ইনস্টলার পিন' : 'নতুন ইনস্টলার পিন তৈরি করুন (কমপক্ষে ৪ অঙ্ক)';
-  $('pinIn').value = ''; $('pinDlg').hidden = false; try{ $('pinIn').focus(); }catch(e){}
-}
-function okPin(){
-  const v = $('pinIn').value.trim(), saved = read('senap_pin');
-  if(!saved){
-    if(v.length < 4){ say('পিন কমপক্ষে ৪ অঙ্কের হতে হবে', true); return; }
-    store('senap_pin', pinHash(v));
-  }else if(pinHash(v) !== saved){ say('পিন ভুল', true); return; }
-  $('pinDlg').hidden = true; setInstaller(true); say('ইনস্টলার মোড চালু');
-}
-document.querySelector('.brandmark').addEventListener('click', () => {
-  const now = Date.now(); taps = (now - tapT > 3000) ? 1 : taps + 1; tapT = now;
-  if(taps >= 7){ taps = 0; if(!installer) askPin(); }
-});
-$('pinOk').addEventListener('click', okPin); $('pinCancel').addEventListener('click', () => { $('pinDlg').hidden = true; });
-$('keyBtn').addEventListener('click', setKey);
-$('instOff').addEventListener('click', () => setInstaller(false));
-document.addEventListener('visibilitychange', () => { if(document.hidden) setInstaller(false); });
-let refreshing = false;
-async function doRefresh(){
-  if(refreshing) return;
-  refreshing = true; $('refBtn').classList.add('spin'); say('রিফ্রেশ হচ্ছে...');
-  try{
-    if(NATIVE) await runDiscover(); else await runScan(false);
-    lastCloud = 0;
-    await localLoop(); await cloudLoop();
-    lastSig = ''; render(); say('রিফ্রেশ হয়েছে');
-  }catch(e){ say('রিফ্রেশ হয়নি, আবার চেষ্টা করুন', true); }
-  refreshing = false; $('refBtn').classList.remove('spin');
-}
-let pullY = null;
-addEventListener('touchstart', e => { pullY = (scrollY <= 0 && $('setview').hidden && $('dlg').hidden) ? e.touches[0].clientY : null; }, {passive: true});
-addEventListener('touchend', e => { if(pullY !== null && e.changedTouches[0].clientY - pullY > 110) doRefresh(); pullY = null; }, {passive: true});
-function paintSeg(){
-  [...$('seg').querySelectorAll('button')].forEach((b, i) => {
-    const on = b.dataset.v === pathMode;
-    b.setAttribute('aria-checked', on ? 'true' : 'false');
-    if(on) $('seg').firstElementChild.style.transform = 'translateX(' + i * 100 + '%)';
+  onAuth("/unlearn", []() {
+    if (server.hasArg("i")) {
+      int i = server.arg("i").toInt();
+      if (i >= 0 && i < NRELAY) {
+        irCode[i] = 0;
+        saveIr(i);
+      }
+    }
+    sendJson(dataJson());
   });
+  onAuth("/temp", []() {
+    if (server.hasArg("tt")) {
+      tempType = constrain(server.arg("tt").toInt(), 0, 1);
+      prefs.putUChar("tt", tempType);
+      applyTempAtten();
+      tempOk = false;
+    }
+    if (server.hasArg("to")) {
+      tempOffset = server.arg("to").toFloat();
+      prefs.putFloat("to", tempOffset);
+    }
+    lastTemp = 0;
+    sendJson(dataJson());
+  });
+  onAuth("/pins", []() {
+    int p = server.hasArg("p") ? server.arg("p").toInt() : pirPin;
+    int l = server.hasArg("l") ? server.arg("l").toInt() : ldrPin;
+    int i = server.hasArg("i") ? server.arg("i").toInt() : irPin;
+    int t = server.hasArg("t") ? server.arg("t").toInt() : tempPin;
+    bool ok = inList(OKD, 12, p) && inList(OKD, 12, i) && inList(OKA, 6, l) && inList(OKA, 6, t);
+    if (p == l || p == i || p == t || l == i || l == t || i == t) ok = false;
+    pinErr = !ok;
+    if (ok) {
+      detachInterrupt(digitalPinToInterrupt(irPin));
+      pirPin = p;
+      ldrPin = l;
+      irPin = i;
+      tempPin = t;
+      prefs.putUChar("pp", pirPin);
+      prefs.putUChar("lp", ldrPin);
+      prefs.putUChar("ip", irPin);
+      prefs.putUChar("tp", tempPin);
+      applyPins();
+      ldrMvF = -1;
+      tempOk = false;
+      irN = 0;
+    }
+    sendJson(dataJson());
+  });
+  onAuth("/ldrcal", []() {
+    if (server.hasArg("d") && ldrR > ldrBrightR * 2) ldrDarkR = ldrR;
+    if (server.hasArg("b") && ldrR < ldrDarkR / 2) ldrBrightR = ldrR;
+    if (server.hasArg("reset")) {
+      ldrDarkR = 150000;
+      ldrBrightR = 800;
+    }
+    prefs.putFloat("ld", ldrDarkR);
+    prefs.putFloat("lb", ldrBrightR);
+    sendJson(dataJson());
+  });
+  onAuth("/cfg", []() {
+    if (server.hasArg("sen")) {
+      senOn = server.arg("sen").toInt() == 1;
+      prefs.putBool("sen", senOn);
+      resetRuntime();
+    }
+    if (server.hasArg("src")) {
+      String v = server.arg("src");
+      v.trim();
+      bool ok = v.length() <= 15;
+      for (unsigned int k = 0; k < v.length(); k++) if (!isDigit(v[k]) && v[k] != '.') ok = false;
+      if (ok) { srcIp = v; prefs.putString("src", srcIp); srcOkAt = 0; srcNext = 0; resetRuntime(); }
+    }
+    for (int c = 0; c < NFAN; c++) {
+      String an = c == 0 ? "m5" : "m6";
+      if (server.hasArg(an)) {
+        int m = constrain(server.arg(an).toInt(), 0, 2);
+        if (m != fanMode[c]) {
+          prefs.putUChar(c == 0 ? "fm0" : "fm1", m);
+          restartAt = millis() + 900;
+        }
+      }
+    }
+    if (server.hasArg("bn")) {
+      String n = server.arg("bn");
+      n.replace("\"", ""); n.replace("\\", ""); n.replace("<", ""); n.replace(">", "");
+      n.trim();
+      if (n.length() > 24) n = n.substring(0, 24);
+      if (n.length() > 0) { boardName = n; prefs.putString("bn", boardName); }
+    }
+    sendJson(dataJson());
+  });
+  onAuth("/time", []() {
+    long t = server.arg("t").toInt();
+    if (t > 1700000000L) {
+      struct timeval tv;
+      tv.tv_sec = t;
+      tv.tv_usec = 0;
+      settimeofday(&tv, NULL);
+      lastSchedKey = -1;
+    }
+    if (server.hasArg("tzo")) {
+      long z = server.arg("tzo").toInt();
+      if (z >= -43200 && z <= 50400 && z != tzOffset) {
+        tzOffset = z;
+        prefs.putLong("tzo", tzOffset);
+      }
+    }
+    sendJson(dataJson());
+  });
+  onAuth("/sched", []() {
+    int i = server.arg("i").toInt();
+    int n = server.arg("n").toInt();
+    if (i >= 0 && i < NRELAY && n >= 0 && n < 3) {
+      Sched &sc = sched[i][n];
+      sc.h = constrain(server.arg("h").toInt(), 0, 23);
+      sc.m = constrain(server.arg("m").toInt(), 0, 59);
+      sc.d = constrain(server.arg("d").toInt(), 0, 127);
+      sc.a = server.arg("a").toInt() == 1 ? 1 : 0;
+      sc.e = server.arg("e").toInt() == 1 ? 1 : 0;
+      prefs.putBytes("sc", sched, sizeof(sched));
+    }
+    sendJson(dataJson());
+  });
+  onAuth("/ch", []() {
+    int c = server.arg("c").toInt();
+    if (c >= 0 && c < NFAN && fanMode[c]) {
+      int sp = fanSpeed[c];
+      if (server.hasArg("s")) sp = server.arg("s").toInt();
+      else if (server.hasArg("v")) sp = server.arg("v").toInt() == 1 ? fanLast[c] : 0;
+      if (fanMode[c] == 1 && sp > 1) sp = 1;
+      fanSet(c, sp);
+    }
+    sendJson(dataJson());
+  });
+  onAuth("/timer", []() {
+    int i = server.arg("i").toInt();
+    long m = server.arg("m").toInt();
+    if (i >= 0 && i < NRELAY) {
+      if (m > 0 && m <= 1440) {
+        tmAt[i] = millis() + (unsigned long)m * 60000UL;
+        tmVal[i] = server.arg("v").toInt() == 1;
+        tmOn[i] = true;
+      } else {
+        tmOn[i] = false;
+      }
+    }
+    sendJson(dataJson());
+  });
+  onAuth("/setkey", []() {
+    String nk = server.arg("nk");
+    if (nk.length() < 4 || nk.length() > 32) { sendJson("{\"ok\":0}"); return; }
+    apiKey = nk;
+    prefs.putString("key", apiKey);
+    sendJson("{\"ok\":1}");
+  });
+  onAuth("/sensor", []() {
+    String t = "LDR=" + String(lightPct) + "%  PIR=" + String(motionNow ? 1 : 0);
+    sendText(t);
+  });
+  server.begin();
 }
-$('refBtn').addEventListener('click', doRefresh);
-$('tmGo').addEventListener('click', () => timerSet(false)); $('tmNo').addEventListener('click', () => timerSet(true));
-$('rm').addEventListener('change', ruleUi); $('rLearn').addEventListener('click', learnIr); $('rUn').addEventListener('click', unlearnIr);
-$('devBtn').addEventListener('click', openDevicePage);
-$('ip').addEventListener('keydown', e => { if(e.key === 'Enter') saveManualIp(); });
-$('seg').addEventListener('click', e => {
-  const v = e.target.dataset.v;
-  if(!v) return;
-  $('pm').value = v; $('pm').dispatchEvent(new Event('change')); paintSeg();
-});
 
-window.senapBack = function(){
-  if(!$('dlg').hidden){ closeDlg(); return true; }
-  if(!$('setview').hidden){ closeSettings(); return true; }
-  return false;
-};
-$('dlgOk').addEventListener('click', () => saveRename(false));
-$('dlgReset').addEventListener('click', () => saveRename(true));
-$('dlgCancel').addEventListener('click', closeDlg);
-$('loginBtn').addEventListener('click', login);
-$('outBtn').addEventListener('click', logout);
-$('ipBtn').addEventListener('click', saveManualIp);
-$('setBtn').addEventListener('click', openSettings);
-$('sback').addEventListener('click', closeSettings);
-$('pw').addEventListener('keydown', e => { if(e.key === 'Enter') login(); });
-$('pm').addEventListener('change', () => {
-  pathMode = $('pm').value;
-  store('senap_mode', pathMode);
-  localLoop();
-  cloudLoop();
-});
+void loop() {
+  server.handleClient();
+  if (restartAt && (long)(millis() - restartAt) >= 0) ESP.restart();
+  irPoll();
 
-window.addEventListener('load', () => {
-  loadAll();
-  $('settingsExtras').appendChild($('connBox'));
-  $('settingsExtras').appendChild($('warn'));
-  email = read('senap_email');
-  if(email) $('email').value = email;
-  $('pm').value = pathMode;
-  paintSeg();
-  document.body.appendChild($('msg'));
-  $('warn').hidden = canStore();
-  localLoop();
-  cloudLoop();
-  setInterval(() => { if(!document.hidden) localLoop(); }, 900);
-  setInterval(() => { if(!document.hidden) cloudLoop(); }, 5000);
-});
-</script>
-</body>
-</html>
+  // BOOT বাটন: ৩ সেকেন্ড চাপলে Wi-Fi রিসেট, ১০ সেকেন্ডে ফ্যাক্টরি রিসেট
+  if (digitalRead(gpio_reset) == LOW) {
+    delay(100);
+    unsigned long t0 = millis();
+    while (digitalRead(gpio_reset) == LOW) delay(50);
+    unsigned long held = millis() - t0;
+    if (held > 10000) {
+      Serial.println("Factory reset");
+      prefs.putString("key", "");
+      RMakerFactoryReset(2);
+    } else if (held > 3000) {
+      Serial.println("Wi-Fi reset");
+      RMakerWiFiReset(2);
+    }
+  }
+
+  if (WiFi.status() == WL_CONNECTED && !ipShown) {
+    Serial.print("Local page: http://");
+    Serial.println(WiFi.localIP());
+    ipShown = true;
+    nextIpReport = millis() + 10000;
+    ipReports = 0;
+    WiFi.setSleep(false);   // দ্রুত সাড়া ও নির্ভরযোগ্য ডিভাইস চেনার জন্য
+    udp.begin(4210);
+    udpOn = true;
+  }
+  if (WiFi.status() != WL_CONNECTED) {
+    ipShown = false;
+    udpOn = false;
+  }
+  udpPoll();
+
+  // নিজের IP ক্লাউডে জানানো (শুরুতে কয়েকবার, পরে ১০ মিনিট পরপর)
+  if (WiFi.status() == WL_CONNECTED && millis() > nextIpReport) {
+    updateLocalIp();
+    ipReports++;
+    nextIpReport = millis() + (ipReports < 4 ? 20000UL : 600000UL);
+  }
+
+  // ফিজিক্যাল বাটন
+  for (int i = 0; i < NRELAY; i++) {
+    bool b = digitalRead(buttonPins[i]);
+    if (lastBtn[i] == HIGH && b == LOW && millis() - lastPress[i] > 250) {
+      lastPress[i] = millis();
+      toggleRelay(i);
+    }
+    lastBtn[i] = b;
+  }
+
+  for (int i = 0; i < NRELAY; i++) {
+    if (tmOn[i] && (long)(millis() - tmAt[i]) >= 0) {
+      tmOn[i] = false;
+      rs[i].active = false;
+      setRelay(i, tmVal[i]);
+    }
+  }
+
+  static unsigned long lastSched = 0;
+  if (millis() - lastSched >= 500) {
+    lastSched = millis();
+    schedTick();
+  }
+
+  // সেন্সর ও নিয়ম (প্রতি ১০০ ms)
+  if (millis() - lastSense >= 100) {
+    lastSense = millis();
+    if (srcIp.length()) srcPoll(); else readSensors();
+    if (autoMode) runRules();
+  }
+  if (millis() - lastTemp >= 2000) {
+    lastTemp = millis();
+    if (!srcIp.length()) readTemp();
+  }
+
+  if (millis() - lastPrint > 5000) {
+    lastPrint = millis();
+    Serial.printf("Light=%d%%  PIR=%d  Temp=%.1f\n", lightPct, motionNow, tempOk ? tempC : -99.0);
+  }
+}
