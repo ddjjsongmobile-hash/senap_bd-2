@@ -52,7 +52,7 @@ body{overscroll-behavior-y:contain}
 .nodehead h2 .ipt{display:block;font-size:10px;font-weight:500;color:var(--muted)}
 .sensors{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 11px;background:#17315f;color:#b9cbed;border-radius:16px;padding:11px 0;font-size:10px;text-align:center}
 .sensors div+div{border-left:1px solid #ffffff22}.sensors b{display:block;color:#fff;font-size:16px;margin-top:3px}
-#msg{position:fixed;left:16px;right:16px;bottom:18px;z-index:30;margin:0;padding:12px 15px;border-radius:13px;background:#17243a;color:#fff;text-align:center;font-size:12px}#msg:empty{display:none}
+#msg{position:fixed;left:16px;right:16px;bottom:96px;z-index:30;margin:0;padding:12px 15px;border-radius:13px;background:#17243a;color:#fff;text-align:center;font-size:12px}#msg:empty{display:none}
 #settingsExtras{padding-top:2px}#connBox summary{pointer-events:none}#connBox summary:after{content:none}#connBox{padding:17px}
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;background:#e9eef7;border-radius:15px}
 .seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:12px;background:linear-gradient(135deg,#3479f3,#2058cc);box-shadow:0 4px 10px #2058cc40;transition:transform .25s}
@@ -97,7 +97,11 @@ html[data-theme=dark] .relay-card.is-on .relay-icon{background:linear-gradient(1
 .sch{margin:8px 0;padding:9px;border:1px solid var(--bd);border-radius:14px}.sch .r1{display:flex;gap:8px;align-items:center}.sch .r1 input[type=time]{flex:1}.sch .r1 select{flex:1;width:auto}.sch .se{width:20px;height:20px}
 .sch .days{display:flex;gap:4px;margin-top:8px}.sch .days button{flex:1;min-width:0;padding:7px 0;border:1px solid var(--bd);border-radius:9px;background:var(--card2);font-size:10px;font-weight:800;color:var(--ink)}.sch .days button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
 #dlg .sch .r1 select{width:auto;flex:1;min-width:0}#dlg .sch .r1 .st{width:auto;flex:1.2;min-width:0;display:block}#dlg .sch .se{flex:none}
-#micBtn[hidden]{display:none}.gear.rec{background:#e5484d;color:#fff;animation:vpulse 1s infinite}@keyframes vpulse{50%{box-shadow:0 0 0 8px #e5484d33}}
+#micBtn[hidden]{display:none}
+.fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border-radius:50%;border:0;font-size:27px;line-height:1;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 12px 26px var(--ag),0 4px 10px #0004;z-index:15;display:flex;align-items:center;justify-content:center}
+.fab.rec{background:#e5484d;animation:vpulse 1s infinite}
+body:has(#setview:not([hidden])) .fab,body:has(#dlg:not([hidden])) .fab,body:has(#pinDlg:not([hidden])) .fab{display:none}
+#nodes{padding-bottom:96px}.lockbox{margin:0 0 12px;border-color:#f0b4b4}.lockbox b{display:block;margin-bottom:8px}@keyframes vpulse{50%{box-shadow:0 0 0 8px #e5484d33}}
 #vlang button span{font-size:12px}#vlang{margin-top:10px}
 </style>
 </head>
@@ -105,12 +109,12 @@ html[data-theme=dark] .relay-card.is-on .relay-icon{background:linear-gradient(1
 <main>
   <div class="top">
     <div class="brand"><div class="brandmark">S</div><div><h1>SENAP BD</h1><small>SMART HOME</small></div></div>
-    <div class="nodebtns"><button id="micBtn" class="gear" type="button" aria-label="ভয়েস" hidden><span>🎤</span></button><button id="refBtn" class="gear" type="button" aria-label="রিফ্রেশ"><span>↻</span></button><button id="setBtn" class="gear" type="button">⚙ সেটিংস</button></div>
+    <div class="nodebtns"><button id="refBtn" class="gear" type="button" aria-label="রিফ্রেশ"><span>↻</span></button><button id="setBtn" class="gear" type="button">⚙ সেটিংস</button></div>
   </div>
   <p id="stat" hidden>ডিভাইস খোঁজা হচ্ছে...</p>
   <p id="msg" role="status"></p>
 
-  <section id="appBox"><div id="nodes"></div></section>
+  <section id="appBox"><div id="lockBox" class="card2 lockbox" hidden></div><div id="nodes"></div></section>
 
   <details id="connBox" class="card">
     <summary>সংযোগ ও লগইন</summary>
@@ -187,13 +191,14 @@ html[data-theme=dark] .relay-card.is-on .relay-icon{background:linear-gradient(1
     <b id="sname">সেটিংস</b>
   </div>
   <div id="settingsExtras"></div>
-  <div id="voiceBox" class="card2" hidden><b>ভয়েস কন্ট্রোল</b><div id="vlang" class="themes"><button type="button" data-l="bn-BD"><span>বাংলা</span></button><button type="button" data-l="en-US"><span>English</span></button></div><small class="help">উপরের 🎤 চেপে বলুন, যেমন: “রিলে ১ চালু”, “বাতি বন্ধ”, “ফ্যান ২ স্পিড”, “সব বন্ধ”। ফোনের নিজস্ব ভয়েস সেবা ব্যবহার হয়, তাই ফোনে ইন্টারনেট থাকতে হবে।</small></div>
+  <div id="appKeyBox" class="card2"><b>অ্যাপ কী</b><div class="iprow"><input id="appKeyIn" type="password" autocomplete="off"><button id="appKeyBtn" type="button">সেভ</button></div><small class="help">ডিভাইস চালাতে এই কী লাগে। অন্য ফোনে অ্যাপ নিলে ইনস্টলারের দেওয়া একই কী এখানে দিন।</small></div>
+  <div id="voiceBox" class="card2" hidden><b>ভয়েস কন্ট্রোল</b><div id="vlang" class="themes"><button type="button" data-l="bn-BD"><span>বাংলা</span></button><button type="button" data-l="en-US"><span>English</span></button></div><small class="help">উপরের 🎤 চেপে বলুন, যেমন: “রিলে ১ চালু”, “বাতি বন্ধ”, “ফ্যান ২ স্পিড”, “সব বন্ধ”। শুরুতে নাম বলা যাবে: “SENAP BD লাইট অন করো”। ফোনের নিজস্ব ভয়েস সেবা ব্যবহার হয়, তাই ফোনে ইন্টারনেট থাকতে হবে।</small></div>
   <div id="themeBox" class="card2"><b>থিম</b><div id="themes" class="themes"></div></div>
   <div id="instBox" class="card2" hidden>
-    <b>নিরাপত্তা কী (সব বোর্ডের জন্য)</b>
+    <b>নতুন নিরাপত্তা কী সব বোর্ডে বসান</b>
     <div class="iprow"><input id="keyIn" type="text" placeholder="কমপক্ষে ৪ অক্ষর"><button id="keyBtn" type="button">সেট</button></div>
-    <small class="help">কী সেট করলে কী ছাড়া কেউ বোর্ড চালাতে পারবে না। কাস্টমারের ফোনেও একই কী এখান থেকে দিতে হবে।</small>
-    <b style="display:block;margin-top:14px">কোন বোর্ড কার সেন্সর ব্যবহার করবে</b>
+    <small class="help">এটি বোর্ডগুলোর কী বদলে দেয় এবং এই ফোনেও সেভ করে। কাস্টমারের অন্য ফোনে একই কী “অ্যাপ কী” ঘরে দিতে হবে।</small>
+    <b style="display:block;margin-top:14px">কোন বোর্ডে সেন্সর আছে / কার সেন্সর ব্যবহার করবে</b>
     <div id="srcList"></div>
     <b style="display:block;margin-top:14px">বক্স ৫ ও ৬ কীসের জন্য</b>
     <div id="chList"></div>
@@ -303,6 +308,7 @@ function setStat(text, ok){
 function nodeIp(n){ return n.ip || (cloudCache[n.id] && cloudCache[n.id].ip) || ''; }
 
 /* ---------- ঘরের Wi-Fi-তে ডিভাইস (সরাসরি) ---------- */
+const needKey = {}, unclaimed = {};
 async function getText(ip, path, ms){
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms);
@@ -310,7 +316,7 @@ async function getText(ip, path, ms){
     const kk = read('senap_key') || '';
     const full = path + (kk ? (path.indexOf('?') < 0 ? '?' : '&') + 'k=' + encodeURIComponent(kk) : '');
     const r = await fetch('http://' + ip + full, {signal: ctl.signal});
-    if(!r.ok) throw new Error('http ' + r.status);
+    if(!r.ok){ const er = new Error('http ' + r.status); er.status = r.status; throw er; }
     return await r.text();
   }finally{
     clearTimeout(t);
@@ -321,6 +327,8 @@ async function probe(ip, ms){
   try{
     const d = JSON.parse(await getText(ip, '/data', ms));
     if(d && Array.isArray(d.r) && d.r.length >= 4){
+      if(d.kc === 0){ unclaimed[ip] = true; delete needKey[ip]; return null; }
+      delete unclaimed[ip]; delete needKey[ip];
       localSensors[ip] = d;
       const nowS = Math.floor(Date.now() / 1000);
       if(d.clk !== undefined && (!d.clk || Math.abs(d.clk - nowS) > 90) && Date.now() - (lastTimeSync[ip] || 0) > 60000){
@@ -330,7 +338,7 @@ async function probe(ip, ms){
       const arr = [Number(d.r[0]),Number(d.r[1]),Number(d.r[2]),Number(d.r[3]),Number(d.auto)];
       arr.f = d.f; return arr;
     }
-  }catch(e){}
+  }catch(e){ if(e && e.status === 401){ needKey[ip] = true; delete unclaimed[ip]; } }
   return null;
 }
 const missCount = {}, lastTimeSync = {};
@@ -814,6 +822,7 @@ function drawNodes(list){
   });
 }
 function render(){
+  paintLock();
   const list = buildList();
   applyHold(list);
   lastList = list;
@@ -838,7 +847,7 @@ function render(){
       if(d.name !== 'Auto Mode') card.querySelector('.relay-hint').textContent = d.on ? 'চালু আছে' : 'বন্ধ আছে';
     });
     const sd = localSensors[n.ip], box = sec.querySelector('.sensors');
-    if(box) box.hidden = !!sd && sd.sen === 0;
+    if(box) box.hidden = !sd || sd.sen !== 1 || !!sd.src;
     if(!sd || !box) return;
     const put = (k, v) => { box.querySelector('[data-s="' + k + '"]').textContent = v; };
     put('m', sd.pir ? 'আছে' : 'নেই');
@@ -1044,6 +1053,7 @@ function openSettings(){
   $('sname').textContent = 'সেটিংস';
   $('connBox').open = true; $('setview').hidden = false;
   buildSrc(); buildCh();
+  $('appKeyIn').value = ''; $('appKeyIn').placeholder = read('senap_key') ? '•••••• (সেভ করা আছে)' : 'ইনস্টলারের দেওয়া কী';
 }
 function openDevicePage(){
   const ips = Object.keys(localState);
@@ -1154,19 +1164,51 @@ THEMES.forEach(t => {
 applyTheme(read('senap_theme') || 'blue');
 let installer = false, taps = 0, tapT = 0;
 function pinHash(p){ let h = 5381; const t = 'senap#' + p; for(let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return String(h); }
+let lockSig = '';
+function paintLock(){
+  const nk = Object.keys(needKey), uc = Object.keys(unclaimed);
+  const sig = nk.length + '|' + uc.length + '|' + installer + '|' + (read('senap_key') ? 1 : 0);
+  if(sig === lockSig) return;
+  lockSig = sig;
+  const box = $('lockBox'); box.innerHTML = '';
+  if(!nk.length && !uc.length){ box.hidden = true; return; }
+  box.hidden = false;
+  const h = document.createElement('b'), p = document.createElement('small'); p.className = 'help';
+  const row = document.createElement('div'); row.className = 'iprow';
+  const inp = document.createElement('input'); inp.type = 'password'; inp.autocomplete = 'off';
+  const btn = document.createElement('button'); btn.type = 'button';
+  if(uc.length && installer){
+    h.textContent = '⚠ ' + uc.length + ' টি বোর্ডে নিরাপত্তা কী সেট করা নেই';
+    p.textContent = 'কী সেট না করা পর্যন্ত বোর্ড চালানো যাবে না। নতুন একটি কী লিখুন, সব বোর্ডে বসে যাবে।';
+    inp.placeholder = 'নতুন কী (কমপক্ষে ৪ অক্ষর)'; btn.textContent = 'সেট';
+    btn.addEventListener('click', async () => { $('keyIn').value = inp.value; await setKey(); lockSig = ''; doRefresh(); });
+  }else if(nk.length){
+    h.textContent = '🔒 ' + nk.length + ' টি ডিভাইস লক করা আছে';
+    p.textContent = read('senap_key') ? 'এই ফোনের অ্যাপ কী ঠিক নয়। সঠিক কী দিন।' : 'ডিভাইস চালাতে অ্যাপ কী লাগবে। কী ইনস্টলারের কাছ থেকে নিন।';
+    inp.placeholder = 'অ্যাপ কী'; btn.textContent = 'ঠিক আছে';
+    btn.addEventListener('click', () => { const v = inp.value.trim(); if(!v) return; store('senap_key', v); lockSig = ''; doRefresh(); });
+  }else{
+    h.textContent = '⚠ ডিভাইস এখনও সুরক্ষিত নয়';
+    p.textContent = 'ইনস্টলারকে বলুন নিরাপত্তা কী সেট করে দিতে।';
+    box.append(h, p); return;
+  }
+  row.append(inp, btn); box.append(h, row, p);
+}
 function buildSrc(){
   const box = $('srcList'); box.innerHTML = '';
   $('keyIn').value = read('senap_key') || '';
   const ips = Object.keys(localState);
-  if(ips.length < 2){ box.innerHTML = '<small class="help">একাধিক বোর্ড পাওয়া গেলে এখানে দেখাবে।</small>'; return; }
+  if(!ips.length){ box.innerHTML = '<small class="help">ডিভাইস পাওয়া গেলে এখানে দেখাবে।</small>'; return; }
   ips.forEach(ip => {
     const row = document.createElement('div'); row.className = 'srow';
     const nm = document.createElement('span'); nm.textContent = boardName(ip, 'SENAP BD');
     const sel = document.createElement('select');
-    sel.innerHTML = '<option value="">নিজের সেন্সর</option>' + ips.filter(x => x !== ip).map(x => '<option value="' + x + '">' + boardName(x, 'SENAP BD') + '-এর সেন্সর</option>').join('');
-    sel.value = (localSensors[ip] && localSensors[ip].src) || '';
+    sel.innerHTML = '<option value="-">সেন্সর নেই</option><option value="">নিজের সেন্সর আছে</option>' + ips.filter(x => x !== ip).map(x => '<option value="' + x + '">' + boardName(x, 'SENAP BD') + '-এর সেন্সর ব্যবহার করবে</option>').join('');
+    const cur = localSensors[ip];
+    sel.value = cur && cur.src ? cur.src : (cur && cur.sen === 1 ? '' : '-');
     sel.addEventListener('change', async () => {
-      try{ await getText(ip, '/cfg?src=' + encodeURIComponent(sel.value), 2500); say('সেভ হয়েছে'); }
+      const v = sel.value, q = v === '-' ? 'sen=0&src=' : (v === '' ? 'sen=1&src=' : 'sen=0&src=' + encodeURIComponent(v));
+      try{ await getText(ip, '/cfg?' + q, 2500); say('সেভ হয়েছে'); setTimeout(localLoop, 300); }
       catch(e){ say('সেভ হয়নি, বোর্ড চালু আছে কিনা দেখুন', true); }
     });
     row.append(nm, sel); box.appendChild(row);
@@ -1191,13 +1233,13 @@ function buildCh(){
 async function setKey(){
   const nk = $('keyIn').value.trim();
   if(nk.length < 4){ say('কী কমপক্ষে ৪ অক্ষরের হতে হবে', true); return; }
-  const ips = Object.keys(localState), bad = [];
+  const ips = [...new Set(Object.keys(localState).concat(Object.keys(unclaimed)))], bad = [];
   for(const ip of ips){
     try{ const r = JSON.parse(await getText(ip, '/setkey?nk=' + encodeURIComponent(nk), 2500)); if(!r.ok) bad.push(ip); }
     catch(e){ bad.push(ip); }
   }
   if(bad.length){ say(bad.length + ' টি বোর্ডে কী সেট হয়নি। সেগুলো চালু করে আবার চাপুন।', true); return; }
-  store('senap_key', nk); say('কী সেট হয়েছে (' + ips.length + ' টি বোর্ড)');
+  store('senap_key', nk); say('কী সেট হয়েছে (' + ips.length + ' টি বোর্ড)'); lockSig = '';
 }
 function setInstaller(on){
   installer = on; $('instBox').hidden = !on; $('instOff').hidden = !on; $('devBtn').hidden = !on || !$('settingsExtras') || $('settingsExtras').hidden;
@@ -1222,6 +1264,7 @@ document.querySelector('.brandmark').addEventListener('click', () => {
 });
 $('pinOk').addEventListener('click', okPin); $('pinCancel').addEventListener('click', () => { $('pinDlg').hidden = true; });
 $('keyBtn').addEventListener('click', setKey);
+$('appKeyBtn').addEventListener('click', () => { const v = $('appKeyIn').value.trim(); if(!v){ say('কী লিখুন', true); return; } store('senap_key', v); $('appKeyIn').value = ''; $('appKeyIn').placeholder = '•••••• (সেভ করা আছে)'; say('সেভ হয়েছে'); lockSig = ''; doRefresh(); });
 $('instOff').addEventListener('click', () => setInstaller(false));
 document.addEventListener('visibilitychange', () => { if(document.hidden) setInstaller(false); });
 let refreshing = false;
@@ -1258,10 +1301,15 @@ $('seg').addEventListener('click', e => {
 });
 
 /* ---------- ভয়েস কন্ট্রোল (ফোনের নিজস্ব ভয়েস শনাক্তকরণ; ডিভাইসের কোডে কিছু লাগে না) ---------- */
+const micEl = document.createElement('button');
+micEl.id = 'micBtn'; micEl.type = 'button'; micEl.className = 'fab'; micEl.hidden = true; micEl.setAttribute('aria-label', 'ভয়েস'); micEl.textContent = '🎤';
+document.body.appendChild(micEl);
 const VNATIVE = !!(window.Android && Android.voiceStart);
 const VWEB = window.SpeechRecognition || window.webkitSpeechRecognition;
 const NUMW = {'এক':1,'একটি':1,'দুই':2,'দুটি':2,'দু':2,'তিন':3,'তিনটি':3,'চার':4,'চারটি':4,'পাঁচ':5,'পাচ':5,'ছয়':6,'ছয়টি':6,
   'one':1,'two':2,'three':3,'four':4,'five':5,'six':6};
+const WAKE = ['senap bd', 'senap', 'সেনাপ বিডি', 'সেনাপ বি ডি', 'সেনাপ', 'শেনাপ'];
+const GROUPS = [['লাইট', 'বাতি', 'light', 'lamp', 'আলো'], ['ফ্যান', 'fan', 'পাখা'], ['এসি', 'ac']];
 const V_ON = ['চালু','চালাও','চালিয়ে','চালা','জ্বাল','জ্বল','খুলে','খোল','অন','on','start'];
 const V_OFF = ['বন্ধ','বন্দ','নিভ','অফ','off','stop'];
 function vNorm(t){
@@ -1279,9 +1327,10 @@ function vPos(t, list){
   return best;
 }
 function parseVoice(text){
-  const t = vNorm(text), nodes = lastList || [];
+  let t = vNorm(text); const nodes = lastList || [];
+  WAKE.forEach(w => { t = (' ' + t + ' ').split(' ' + w + ' ').join(' ').trim(); });
   if(!t) return {err: 'কিছু শোনা যায়নি'};
-  let boards = nodes.filter(n => { const nm = vNorm(n.name || ''); return nm.length > 1 && t.indexOf(nm) >= 0; });
+  let boards = nodes.filter(n => { const nm = vNorm(n.name || ''); return nm.length > 1 && nm !== 'senap bd' && t.indexOf(nm) >= 0; });
   const boardNamed = boards.length > 0;
   if(!boardNamed) boards = nodes;
   const on = vPos(t, V_ON), off = vPos(t, V_OFF);
@@ -1297,6 +1346,7 @@ function parseVoice(text){
   boards.forEach(n => n.devices.forEach(d => {
     const lab = vNorm(labelOf(n, d.name)), def = vNorm(d.name);
     if(lab !== def && lab.length > 1 && t.indexOf(lab) >= 0) hits.push({n: n, d: d, w: 3});
+    else if(lab !== def && GROUPS.some(g => g.some(w => lab.indexOf(w) >= 0) && g.some(w => t.indexOf(w) >= 0))) hits.push({n: n, d: d, w: 2});
   }));
   if(!hits.length){
     const m = t.match(/(?:relay|রিলে|রেলে|রিলেয়|বক্স|box|সুইচ|switch|বাটন|button)\s*([1-6])/);
