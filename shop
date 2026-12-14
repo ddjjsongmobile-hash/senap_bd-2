@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<title>SENAP BD - Smart Home Shop</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SENAP BD - স্মার্ট হোম অটোমেশন সিস্টেম। মুখের কথা ও ইশারায় লাইট, ফ্যান, টিভি, এসি, মোটর নিয়ন্ত্রণ। সারা বাংলাদেশে হোম ডেলিভারি।">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Open+Sans:wght@300;400;600;700&family=Volkhov:ital,wght@1,400&family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="titan.css">
+</head>
+<body class="lang-bn">
+<div id="loader"><i></i></div>
+<header id="nav"></header>
+
+<main id="home">
+  <section id="top" data-sec="slider"></section>
+  <section id="projects" data-sec="projects" data-style="items" data-tbn="নতুন প্রোডাক্ট" data-ten="Latest Products"></section>
+  <section id="banner" data-sec="banner"></section>
+  <section id="features" data-sec="features"></section>
+  <section id="faq" data-sec="faq"></section>
+  <section id="about" data-sec="about"></section>
+  <section id="contact" data-sec="contact"></section>
+</main>
+<main id="detail" hidden></main>
+<footer id="foot"></footer>
+
+<script type="module">
+import {boot,T,heroT,heroS,S,P,esc,nm,priceH,imgBig,heroPic} from "./app.js";
+var timer=null;
+boot({
+  nav:[['projects','প্রোডাক্ট','Products'],['features','কেন আমরা','Why us'],['faq','প্রশ্নোত্তর','FAQ'],['about','আমাদের সম্পর্কে','About'],['contact','যোগাযোগ','Contact']],
+  sections:{
+    slider:function(el){
+      el.className='slider';
+      var slides=[{img:S.heroImg||'',html:'<div class="kick font-alt">'+T('স্বাগতম','This is')+' '+esc(S.brand||'SENAP BD')+'</div><h1 class="hero-title">'+heroT()+'</h1><p class="hero-sub font-alt">'+heroS()+'</p><a class="btn btn-w" data-go="projects">'+T('প্রোডাক্ট দেখুন','Shop now')+'</a>'}];
+      P.slice(0,3).forEach(function(p){
+        if(!imgBig(p))return;
+        slides.push({img:imgBig(p),html:'<div class="kick font-alt">'+T('নতুন','New')+'</div><h1 class="hero-title">'+nm(p)+'</h1><p class="hero-sub font-alt">'+priceH(p)+'</p><a class="btn btn-w" href="#/p/'+p.id+'">'+T('বিস্তারিত দেখুন','View details')+'</a>'}) });
+      el.innerHTML=slides.map(function(s,i){return '<div class="slide'+(i===0?' on':'')+'"'+(s.img?' style="background-image:url(\''+s.img+'\')"':'')+'><div class="hero-in">'+s.html+'</div></div>'}).join('')+
+        (slides.length>1?'<div class="dots">'+slides.map(function(s,i){return '<b data-i="'+i+'"'+(i===0?' class="on"':'')+'></b>'}).join('')+'</div>':'')},
+    banner:function(el){
+      el.className='banner';
+      if(heroPic())el.style.backgroundImage="url('"+heroPic()+"')";
+      el.innerHTML='<h3>'+T('আপনার ঘর হোক আরও স্মার্ট, জীবন হোক আরও সহজ','Make your home smarter and your life easier')+'</h3>'}
+  },
+  after:function(){
+    var el=document.querySelector('.slider'),sl=el.querySelectorAll('.slide'),dots=el.querySelectorAll('.dots b'),cur=0;
+    if(sl.length<2)return;
+    var show=function(i){cur=i;sl.forEach(function(s,k){s.classList.toggle('on',k===i)});dots.forEach(function(d,k){d.classList.toggle('on',k===i)})};
+    dots.forEach(function(d){d.onclick=function(){show(+d.dataset.i);clearInterval(timer);timer=setInterval(next,6000)}});
+    var next=function(){show((cur+1)%sl.length)};
+    timer=setInterval(next,6000)}
+});
+</script>
+</body>
+</html>
