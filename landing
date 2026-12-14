@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<title>SENAP BD - Smart Home Automation</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SENAP BD - স্মার্ট হোম অটোমেশন সিস্টেম। মুখের কথা ও ইশারায় লাইট, ফ্যান, টিভি, এসি, মোটর নিয়ন্ত্রণ। সারা বাংলাদেশে হোম ডেলিভারি।">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Open+Sans:wght@300;400;600;700&family=Volkhov:ital,wght@1,400&family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="titan.css">
+</head>
+<body class="lang-bn">
+<div id="loader"><i></i></div>
+<header id="nav"></header>
+
+<main id="home">
+  <section id="top" data-sec="lhero"></section>
+  <section id="welcome" data-sec="lwelcome"></section>
+  <section id="why" data-sec="lwhy"></section>
+  <section id="features" data-sec="lfeatures"></section>
+  <section id="projects" data-sec="projects" data-style="items" data-soft="1"></section>
+  <section id="order" data-sec="lcta"></section>
+  <section id="talk" data-sec="ltalk"></section>
+  <section id="faq" data-sec="faq"></section>
+  <section id="contact" data-sec="contact"></section>
+</main>
+<main id="detail" hidden></main>
+<footer id="foot"></footer>
+
+<script type="module">
+import {boot,T,heroT,heroS,S,P,esc,brand,waLink,waNum,hlItems,shortAbout,aboutT,heroPic,imgBig,ph} from "./app.js";
+function pic2(){var p=P[0];return (p&&p.imgs&&p.imgs[1])||heroPic()}
+function pic3(){var p=P[1]||P[0];return (p&&p.imgs&&p.imgs[0])||pic2()}
+boot({
+  nav:[['why','আমরা','Why us'],['features','ফিচার','Features'],['projects','প্রজেক্ট','Projects'],['faq','প্রশ্নোত্তর','FAQ'],['contact','যোগাযোগ','Contact']],
+  sections:{
+    lhero:function(el){
+      el.className='l-hero';
+      var pic=heroPic();
+      el.innerHTML='<h1 class="hero-title">'+heroT()+'</h1><p class="hero-sub font-alt">'+heroS()+'</p><a class="btn btn-w btn-round" data-go="projects"><i class="fa-solid fa-cart-shopping"></i> '+T('এখনই অর্ডার করুন','Order now')+'</a>'+
+        (pic?'<div class="l-shot"><img src="'+pic+'" alt=""></div>':'<div style="height:90px"></div>');
+      if(!pic)el.nextElementSibling&&el.nextElementSibling.classList.remove('l-wel')},
+    lwelcome:function(el){
+      el.className='sec center'+(heroPic()?' l-wel':'');
+      el.innerHTML='<div class="wrap narrow"><h2 class="m-title font-alt">'+T('স্বাগতম','Welcome to')+' '+esc(brand())+'</h2><p class="serif big">'+shortAbout()+'</p>'+
+        '<div class="seg"><a data-go="projects">'+T('প্রজেক্ট','Projects')+'</a><a href="'+waLink('আসসালামু আলাইকুম')+'" target="_blank" rel="noopener">WhatsApp</a><a data-go="contact">'+T('যোগাযোগ','Contact')+'</a></div></div>'},
+    lwhy:function(el){
+      el.className='l-why';
+      var im=pic2();
+      el.innerHTML='<div class="wrap">'+(im?'<img src="'+im+'" alt="">':'<div class="ph" style="aspect-ratio:4/3">'+'<i class="fa-solid fa-house-signal"></i></div>')+
+        '<div><h2>'+T('কেন '+esc(brand())+' সেরা','Why '+esc(brand())+' is best')+'</h2><p class="serif">'+T('আপনার বাসাকে করুন আরও স্মার্ট ও আরামদায়ক।','Make your home smarter and more comfortable.')+'</p><p>'+aboutT()+'</p><a class="btn btn-w" data-go="projects">'+T('প্রজেক্ট দেখুন','See projects')+'</a></div></div>'},
+    lfeatures:function(el){
+      if(S.showHl===false){el.hidden=true;return}
+      el.className='sec';
+      var items=hlItems(),half=Math.ceil(items.length/2);
+      var col=function(arr){return arr.map(function(a){return '<div class="l-item"><div class="ic">'+esc(a[0])+'</div><div><h4>'+T(esc(a[1]),esc(a[3]||a[1]))+'</h4><p>'+T(esc(a[2]),esc(a[4]||a[2]))+'</p></div></div>'}).join('')};
+      var im=pic3();
+      el.innerHTML='<div class="wrap"><h2 class="m-title font-alt">'+T('আমাদের ফিচার','Our Features')+'</h2><p class="m-sub serif">'+T('যা যা পাচ্ছেন আপনার স্মার্ট হোম সিস্টেমে','Everything you get with your smart home system')+'</p>'+
+        '<div class="l-feat"><div>'+col(items.slice(0,half))+'</div><div class="l-mid">'+(im?'<img src="'+im+'" alt="">':'<div class="ph"><i class="fa-solid fa-mobile-screen"></i></div>')+'</div><div>'+col(items.slice(half))+'</div></div></div>'},
+    lcta:function(el){
+      el.className='band band-ac band-c';
+      el.innerHTML='<div class="wrap band-in"><h3>'+T('আজই আপনার <span class="hl">স্মার্ট হোম</span> শুরু করুন','Start your <span class="hl">smart home</span> today')+'</h3><p class="small font-alt" style="font-size:12px">'+T('অর্ডার করুন বা প্রশ্ন জানান, আমরা সাহায্য করব।','Order now or ask us anything, we will help.')+'</p><a class="btn btn-ac btn-round" href="'+waLink('আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।')+'" target="_blank" rel="noopener">'+T('WhatsApp এ অর্ডার','Order on WhatsApp')+'</a></div>'},
+    ltalk:function(el){
+      el.className='sec';
+      var im=pic3();
+      el.innerHTML='<div class="wrap l-talk"><div><h2>'+T('আমাদের সাথে কথা বলুন','Keep the conversation going')+'</h2><p style="margin-bottom:22px">'+T('সেটআপ, দাম বা ডেলিভারি নিয়ে যেকোনো প্রশ্ন থাকলে আমরা সরাসরি উত্তর দেব।','Questions about setup, price or delivery? We answer directly.')+'</p><a class="btn btn-d btn-round" data-go="contact">'+T('মেসেজ পাঠান','Send a message')+'</a></div>'+(im?'<img src="'+im+'" alt="">':'')+'</div>'}
+  }
+});
+</script>
+</body>
+</html>
